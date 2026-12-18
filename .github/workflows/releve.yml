@@ -1,0 +1,59 @@
+# Relevé horaire du site Cendres MC, SANS Claude (GitHub Action gratuite : le dépôt est public).
+# Fichier FABRIQUÉ : la source est tools/site40/action/releve.yml dans le dépôt du serveur ; pages.py le recopie ici.
+# Toutes les heures : joueurs par jeu (donnees/etat.json) et tuiles de la carte de la survie qui ont changé.
+# Le planning (donnees/dispos.json) n'est pas fait ici : il vient de la feuille Google, lue par Claude.
+# Secret nécessaire (Settings > Secrets and variables > Actions) : ONEHEBERGE_API_KEY. Sans lui, l'Action ne fait rien.
+name: Releve horaire du site
+on:
+  schedule:
+    - cron: '23 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: releve-site
+  cancel-in-progress: false
+jobs:
+  releve:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Bibliotheques
+        run: pip install --quiet numpy pillow
+      - name: Releve
+        env:
+          ONEHEBERGE_API_KEY: ${{ secrets.ONEHEBERGE_API_KEY }}
+          SITE_CARTE_DIR: ${{ github.workspace }}/.etat-carte
+        run: |
+          if [ -z "$ONEHEBERGE_API_KEY" ]; then echo "RELEVE_RIEN pas de clé ONEHEBERGE_API_KEY dans les secrets"; exit 0; fi
+          python3 -I .outils/site40/maj.py --sortie "$RUNNER_TEMP/maj" | tee "$RUNNER_TEMP/maj.txt"
+          tail -1 "$RUNNER_TEMP/maj.txt" | grep -q '^MAJ_OK ' || { echo "RELEVE_ECHEC"; exit 1; }
+          python3 -I - "$RUNNER_TEMP/maj.txt" <<'PY'
+          import json, os, shutil, sys
+          d = json.loads(open(sys.argv[1], encoding='utf-8').read().strip().splitlines()[-1][7:])
+          for f in d['fichiers']:
+              os.makedirs(os.path.dirname(f['as']) or '.', exist_ok=True)
+              shutil.copyfile(f['path'], f['as'])
+          print('copiés :', len(d['fichiers']))
+          PY
+          if ls "$RUNNER_TEMP/maj/carte" >/dev/null 2>&1; then python3 -I .outils/site40/maj.py --publie; fi
+      - name: Envoi
+        run: |
+          git config user.name "Cendres MC (releve automatique)"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A donnees carte .etat-carte
+          if git diff --cached --quiet; then echo "RELEVE_RIEN rien de neuf"; exit 0; fi
+          git commit -q -m "Relevé automatique du $(TZ=Europe/Paris date '+%d/%m %H h %M')"
+          for i in 1 2 3 4; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep $((i*5)); [ $i = 4 ] && { echo "RELEVE_ECHEC push"; exit 1; }; done
+          # Un envoi fait par l'Action ne relance pas GitHub Pages tout seul : on le demande.
+          curl -sf -o /dev/null -X POST -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${{ github.repository }}/pages/builds" && echo "RELEVE_OK (site reconstruit)" || echo "RELEVE_OK (envoyé, reconstruction du site non demandée)"
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
