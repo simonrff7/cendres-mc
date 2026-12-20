@@ -2678,7 +2678,7 @@ html.js .panneau:not(.on){display:none}
   </header>
 
   <aside class="soiree" id="soiree" aria-label="Soirée test">
-    <b id="soiree-quand">Soirées test mercredi 23 et dimanche 27 décembre, 20 h</b>
+    <b>Soirée test mercredi 23 décembre, 20 h</b>
     <span>Une grande partie d'essai à plusieurs, sur PC et téléphone. Viens comme tu es, on se retrouve sur le Discord.</span>
     <a class="btn braise petit" href="https://discord.gg/XNAFCwQxMy">Rejoindre le Discord</a>
   </aside>
@@ -2793,6 +2793,7 @@ html.js .panneau:not(.on){display:none}
       <ol class="etapes-jeu">
         <li><img class="px" src="img/objets/diamond_sword.png" alt=""><div><b>Duels</b><span>Une manche, le même équipement pour les deux, dans quatre arènes.</span></div></li>
         <li><img class="px" src="img/objets/oak_boat.png" alt=""><div><b>Course de bateaux</b><span>Deux tours d'un circuit de glace. Vise la médaille d'or.</span></div></li>
+        <li><img class="px" src="img/objets/lantern.png" alt=""><div><b>Danse des couleurs</b><span>Quand la musique s'arrête, cours sur la couleur annoncée : les autres carreaux tombent. Dernier debout gagne.</span></div></li>
         <li><img class="px" src="img/objets/water_bucket.png" alt=""><div><b>Dé à coudre</b><span>Saute de la Falaise aux cascades dans un bassin qui change de forme. 3 vies, le dernier qui reste gagne.</span></div></li>
         <li><img class="px" src="img/objets/feather.png" alt=""><div><b>Parcours</b><span>Le même dans chaque salle d'attente, avec un seul classement.</span></div></li>
       </ol>
@@ -2890,7 +2891,7 @@ html.js .panneau:not(.on){display:none}
       <header><h3 id="route-titre">La feuille de route</h3><span>mise à jour le 20 décembre</span></header>
       <div class="colonnes">
         <div class="col a"><h4>En ce moment</h4><ul><li>Des tributs qu'on prend pour de vrais joueurs</li><li>Des parties plus solides, moins de bugs</li><li>Une vidéo ou deux chaque semaine</li></ul></div>
-        <div class="col b"><h4>Ensuite</h4><ul><li>Deux grandes parties d'essai, les 23 et 27 décembre</li><li>L'ouverture à tous</li><li>Brez Wars, la suite</li></ul></div>
+        <div class="col b"><h4>Ensuite</h4><ul><li>Une grande partie d'essai le 23 décembre</li><li>L'ouverture à tous</li><li>Brez Wars, la suite</li></ul></div>
         <div class="col"><h4>Plus tard</h4><ul><li>De nouveaux mini-jeux</li><li>Du neuf pour les Ash Games</li><li>Le troisième grand jeu</li></ul></div>
       </div>
     </div>
@@ -2916,6 +2917,7 @@ html.js .panneau:not(.on){display:none}
     </div>
     <div id="nouveautes" class="revele"><h2>Nouveautés</h2>
       <div class="nouveaute"><b>20 décembre</b><p>Nouveau : le Skyblock. Une île à toi dans le ciel, un coffre pour démarrer, des défis, et jusqu'à 4 amis par île. Menu > Jouer > Skyblock, ou /ile.</p></div>
+      <div class="nouveaute"><b>20 décembre</b><p>Nouveau mini-jeu : la Danse des couleurs au Bal des lanternes. Et dans les mini-jeux, on peut maintenant rejoindre une partie déjà commencée.</p></div>
       <div class="nouveaute"><b>20 décembre</b><p>Nouveau mini-jeu : le Dé à coudre. Saute de la Falaise aux cascades dans un bassin qui change de forme à chaque partie, avec un classement du mois.</p></div>
       <div class="nouveaute"><b>20 décembre</b><p>Les règles du serveur sont en jeu : tape /regles, ou ouvre le guide. Le guide est à jour avec les six terrains.</p></div>
       <div class="nouveaute"><b>19 décembre</b><p>La Prairie, sixième terrain des Ash Games : une vallée en fleurs entre des pics, avec la Fleur de fer et ses 9 coffres au centre.</p></div>
@@ -2997,9 +2999,8 @@ html.js .panneau:not(.on){display:none}
       setTimeout(() => { b.textContent = avant; }, 1800);
     });
   }
-  // le bandeau « soirée test » : après le 23, il ne parle plus que du 27 ; il disparaît de lui-même après le 27
-  if (Date.now() > Date.parse('2026-12-28T02:00:00+01:00')) { const s = $('#soiree'); if (s) s.remove(); }
-  else if (Date.now() > Date.parse('2026-12-24T02:00:00+01:00')) { const q = $('#soiree-quand'); if (q) q.textContent = 'Soirée test dimanche 27 décembre, 20 h'; }
+  // le bandeau « soirée test » disparaît de lui-même une fois le week-end passé
+  if (Date.now() > Date.parse('2026-12-24T02:00:00+01:00')) { const s = $('#soiree'); if (s) s.remove(); }
 
   // ---------------------------------------------------------------- onglets (les jeux, puis les formulaires)
   function onglets(liste, montrer) {

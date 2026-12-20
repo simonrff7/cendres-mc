@@ -164,6 +164,11 @@ def main(a):
                 maj_carte = json.load(open(os.path.join(PERSO, 'releves', 'suivi.json'))).get('carte')
             except (OSError, ValueError):
                 pass
+    else:  # la carte est faite ailleurs (l'Action du dépôt du site) : on garde seulement sa date pour etat.json
+        try:
+            maj_carte = json.load(open(os.path.join(PERSO, 'releves', 'suivi.json'), encoding='utf-8')).get('carte')
+        except (OSError, ValueError):
+            pass
     if csv:
         d = donnees.dispos(csv, os.path.join(sortie, 'donnees'))
         fichiers.append({'as': 'donnees/dispos.json', 'path': os.path.join(sortie, 'donnees', 'dispos.json')})
