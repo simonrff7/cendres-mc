@@ -59,7 +59,7 @@ h1,h2,h3{font-weight:400;text-wrap:balance}
 
 /* Le haut : grand cadre de lumière */
 .hero{position:relative;border-radius:36px;overflow:hidden;min-height:700px;background:#160B12;isolation:isolate}
-.hero .fond{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:30% 0%;z-index:-2}
+.hero .fond{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 48%;z-index:-2}
 .hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(14,12,11,.94) 0%,rgba(14,12,11,.6) 22%,rgba(14,12,11,0) 46%)}
 .nav{position:absolute;top:20px;left:20px;right:20px;display:flex;align-items:center;justify-content:space-between;gap:16px}
 .verre{background:rgba(14,12,11,.74);border:1.5px solid rgba(241,233,220,.12);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
@@ -199,9 +199,25 @@ h2 em{font-style:normal;color:var(--braise)}
 @media (prefers-reduced-motion:reduce){.toast{transition:none}}
 
 /* Bandeau de la soirée test */
-.soiree{max-width:1240px;margin:22px auto 0;display:flex;align-items:center;gap:18px;padding:14px 16px 14px 22px;border-radius:22px;background:#2A1810;border:1.5px solid #5A2814}
-.soiree b{font:400 26px/1 var(--titre);text-transform:uppercase;letter-spacing:.02em;color:var(--or);white-space:nowrap}
-.soiree span{flex:1;color:#E6DCCD;font-size:17px;line-height:1.4}
+.soiree{max-width:1240px;margin:22px auto 0;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:34px;align-items:center;padding:34px 34px 34px 40px;border-radius:32px;background:radial-gradient(ellipse 70% 90% at 85% 40%,#3A1A0E,#1A1210 70%);border:1.5px solid #5A2814;scroll-margin-top:20px}
+.soiree .etiquette{display:inline-block;padding:5px 12px;border-radius:8px;background:var(--braise);color:#fff;font:400 18px/1 var(--titre);text-transform:uppercase;letter-spacing:.04em}
+.soiree h2{font:400 54px/1.02 var(--titre);text-transform:uppercase;margin-top:14px}
+.soiree h2 em{font-style:normal;color:var(--or)}
+.soiree-dates{list-style:none;display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.soiree-dates li{display:flex;align-items:baseline;gap:10px;padding:12px 18px;border-radius:16px;background:rgba(14,12,11,.55);border:1.5px solid #6A3018}
+.soiree-dates b{font:400 34px/1 var(--titre);text-transform:uppercase;color:var(--or)}
+.soiree-dates span{color:#E6DCCD;font-weight:600}
+.soiree-croise{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:18px;font-size:18px;color:#E6DCCD}
+.badge{display:inline-block;padding:4px 10px;border-radius:7px;font:400 20px/1 var(--titre);text-transform:uppercase;letter-spacing:.03em;color:#fff}
+.badge.java{background:#C93F1E}.badge.bedrock{background:#3B6E9E}
+.soiree-croise .plus{font:400 22px/1 var(--titre);color:var(--or)}
+.soiree-etapes{list-style:none;display:grid;gap:8px;margin-top:18px;color:#E6DCCD}
+.soiree-etapes li{display:flex;align-items:center;gap:12px}
+.soiree-etapes b{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:9px;background:#2E1A12;border:1.5px solid #6A3018;color:var(--or);font:400 18px/1 var(--titre)}
+.soiree-note{margin-top:14px;color:var(--doux);font-size:16px}
+.soiree .btn{margin-top:20px}
+.soiree-image{width:300px;height:400px;object-fit:cover;border-radius:22px;border:1.5px solid #6A3018;box-shadow:0 24px 40px rgba(0,0,0,.45);transform:rotate(1.5deg)}
+.soiree-puce{color:var(--or-clair);border:1.5px solid rgba(242,179,61,.45)}
 
 /* Questions : la réponse */
 .question p a,.nouveaute p a,.notes a{color:var(--or);border-bottom:1.5px solid rgba(242,179,61,.4)}
@@ -216,7 +232,7 @@ h2 em{font-style:normal;color:var(--braise)}
   body{font-size:17px}
   .page{padding:10px 12px 0}
   .hero{border-radius:26px;min-height:0;overflow:hidden}
-  .hero .fond{height:330px;object-position:36% 0%}
+  .hero .fond{height:330px;object-position:50% 36%;-webkit-mask-image:linear-gradient(180deg,#000 62%,transparent 97%);mask-image:linear-gradient(180deg,#000 62%,transparent 97%)}
   .hero::after{height:332px;bottom:auto;background:linear-gradient(0deg,var(--noir) 0%,rgba(14,12,11,.35) 34%,rgba(14,12,11,0) 60%)}
   .hero{background:var(--noir);border:1.5px solid var(--trait)}
   .nav{top:10px;left:10px;right:10px}
@@ -287,11 +303,11 @@ h2 em{font-style:normal;color:var(--braise)}
 }
 
 /* ------------------------------------------------------------------ Les jeux, en onglets */
-.onglets-jeux{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) minmax(0,.72fr);gap:10px;margin-bottom:14px}
+.onglets-jeux{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-bottom:14px}
 .onglets-jeux button{position:relative;display:flex;align-items:center;gap:12px;min-height:78px;padding:12px 16px 12px 14px;border-radius:22px;background:var(--cadre);border:1.5px solid var(--trait);text-align:left;color:var(--doux);transition:background .2s ease,border-color .2s ease,transform .15s ease}
 .onglets-jeux button:hover{border-color:#5A4A3E;transform:translateY(-2px)}
-.onglets-jeux img{width:48px;height:48px;flex:none}
-.onglets-jeux b{display:block;font:400 26px/1 var(--titre);text-transform:uppercase;letter-spacing:.01em;color:var(--os)}
+.onglets-jeux img{width:40px;height:40px;flex:none}
+.onglets-jeux b{display:block;font:400 23px/1 var(--titre);text-transform:uppercase;letter-spacing:.01em;color:var(--os)}
 .onglets-jeux small{display:block;font-size:13.5px;font-weight:600;margin-top:4px}
 .onglets-jeux button[aria-selected="true"]{background:linear-gradient(180deg,#33190F,#1E130E);border-color:var(--braise);box-shadow:inset 0 -4px 0 var(--braise);color:#F4C9A8}
 .onglets-jeux .mystere{border-style:dashed;background:#110F0D}
@@ -322,6 +338,11 @@ html.js .panneau:not(.on){display:none}
 .faits b{display:block;font-size:16px;font-weight:700;color:var(--os)}
 .faits span{font-size:14.5px;line-height:1.25;color:var(--doux)}
 .affiche .btn{margin-top:24px}
+.affiche.sans-photo{min-height:460px;background:radial-gradient(ellipse 55% 85% at 80% 50%,#3A1A0E,#14110F 72%)}
+.affiche.sans-photo::before{display:none}
+.affiche.ciel{background:radial-gradient(ellipse 55% 85% at 80% 50%,#1D3346,#111518 72%)}
+.grande-icone{position:absolute;right:8%;top:50%;width:min(300px,34%);height:auto;transform:translateY(-50%);filter:drop-shadow(0 0 50px rgba(226,82,43,.35))}
+.affiche.ciel .grande-icone{filter:drop-shadow(0 0 50px rgba(120,190,255,.3))}
 .affiche.mystere{min-height:380px;border-style:dashed;border-color:#4A4038;background:radial-gradient(ellipse 60% 90% at 78% 50%,#241A14,#110F0D 70%)}
 .affiche.mystere::before{display:none}
 .affiche.mystere .nom-jeu{color:var(--doux)}
@@ -429,14 +450,17 @@ html.js .panneau:not(.on){display:none}
 .route-section{padding-top:22px}
 
 @media (max-width:1100px){
-  .onglets-jeux{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .onglets-jeux{grid-template-columns:repeat(3,minmax(0,1fr))}
   .onglets-jeux button{flex-direction:column;align-items:flex-start;gap:8px}
   .nom-jeu{font-size:96px}
   .atelier{grid-template-columns:1fr}
 }
 @media (max-width:760px){
-  .soiree{flex-direction:column;align-items:flex-start;gap:10px;margin-top:12px;padding:16px;border-radius:20px}
-  .soiree b{white-space:normal;font-size:24px}
+  .soiree{grid-template-columns:1fr;gap:20px;margin-top:12px;padding:22px 18px;border-radius:24px}
+  .soiree h2{font-size:38px}
+  .sur.soiree-puce{height:40px}
+  .soiree-dates b{font-size:28px}
+  .soiree-image{width:100%;height:260px;transform:none;order:-1}
   .enligne{height:32px;font-size:13px;padding:0 11px}
   .onglets-jeux{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -16px 12px;padding:2px 16px 6px;gap:8px}
   .onglets-jeux::-webkit-scrollbar{display:none}
@@ -456,6 +480,9 @@ html.js .panneau:not(.on){display:none}
   .affiche.mystere{min-height:300px;justify-content:center}
   .affiche.mystere .affiche-texte{margin-top:0;padding-top:28px}
   .point-q{font-size:200px;right:2%;top:30%}
+  .affiche.sans-photo{min-height:0;padding-top:150px}
+  .affiche.sans-photo .affiche-texte{margin-top:0}
+  .grande-icone{top:24px;right:50%;width:110px;transform:translateX(50%)}
   .etapes-jeu{grid-template-columns:1fr;gap:8px}
   .etapes-jeu li{padding:14px 16px 14px 12px;border-radius:20px}
   .etapes-jeu b{font-size:22px}
@@ -480,7 +507,7 @@ html.js .panneau:not(.on){display:none}
 
 <main>
   <header class="hero" id="top">
-    <img class="fond px" src="img/couchant.png" alt="Un joueur de dos, sur une falaise, face au soleil couchant">
+    <img class="fond" src="img/vrai/haut.webp" width="1080" height="920" alt="Une vraie partie d'Ash Games au coucher du soleil : un champ de roses rouges, une montagne, et la Fleur de fer géante au centre de l'arène">
     <canvas class="braises" aria-hidden="true"></canvas>
     <nav class="nav" aria-label="Le site">
       <a class="marque verre" href="#top"><img class="px" src="img/logo-icone.svg" alt=""><b>CENDRES<i>MC</i></b></a>
@@ -489,7 +516,7 @@ html.js .panneau:not(.on){display:none}
     </nav>
     <div class="hero-bas">
       <div class="hero-texte">
-        <div class="hero-sur"><span class="sur verre">Serveur Minecraft gratuit<span class="large"> · PC, téléphone, tablette</span></span><span class="enligne verre" data-total hidden></span></div>
+        <div class="hero-sur"><span class="sur verre">Serveur Minecraft gratuit<span class="large"> · PC, téléphone, tablette</span></span><span class="enligne verre" data-total hidden></span><a class="sur verre soiree-puce" href="#soiree" data-soiree>Soirées test · mer. 23 et dim. 27, 20 h</a></div>
         <h1 class="titre-blocs" aria-label="Cendres MC"><span class="grand"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 912 237">
 <g fill="#140D08" stroke="#140D08" stroke-width="8.0" stroke-linejoin="round">
 <polygon points="66.0,96.0 86.0,96.0 104.5,116.4 85.5,116.4"/>
@@ -2661,7 +2688,7 @@ html.js .panneau:not(.on){display:none}
 </g>
 </svg></span></h1>
         <p class="accroche">Seul ou <em>entre potes</em> !</p>
-        <p class="sous">Trois grands jeux, des mini-jeux et une survie qui ne s'arrête jamais. Même seul, la partie est pleine : les tributs prennent les places libres.</p>
+        <p class="sous">Trois grands jeux, un Skyblock, des mini-jeux et une survie qui ne s'arrête jamais. Même seul, la partie est pleine : les tributs prennent les places libres.</p>
       </div>
       <div class="rejoindre verre">
         <p class="etq">Tu joues sur quoi ?</p>
@@ -2677,11 +2704,25 @@ html.js .panneau:not(.on){display:none}
     </div>
   </header>
 
-  <aside class="soiree" id="soiree" aria-label="Soirée test">
-    <b>Soirée test mercredi 23 décembre, 20 h</b>
-    <span>Une grande partie d'essai à plusieurs, sur PC et téléphone. Viens comme tu es, on se retrouve sur le Discord.</span>
-    <a class="btn braise petit" href="https://discord.gg/XNAFCwQxMy">Rejoindre le Discord</a>
-  </aside>
+  <section class="soiree" id="soiree" aria-labelledby="soiree-titre" data-soiree>
+    <div class="soiree-texte">
+      <p class="etiquette">Soirées test</p>
+      <h2 id="soiree-titre">On joue <em>ensemble</em>, à 20 h</h2>
+      <ul class="soiree-dates">
+        <li data-fin="2026-12-24T02:00:00+01:00"><b>Mer. 23</b><span>décembre · 20 h</span></li>
+        <li data-fin="2026-12-28T02:00:00+01:00"><b>Dim. 27</b><span>décembre · 20 h</span></li>
+      </ul>
+      <p class="soiree-croise"><span class="badge java">Java</span><span class="plus">+</span><span class="badge bedrock">Bedrock</span><span>dans la <b>même partie</b> : PC, téléphone, tablette.</span></p>
+      <ol class="soiree-etapes">
+        <li><b>1</b><span>Rejoins le Discord pour ne rien rater.</span></li>
+        <li><b>2</b><span>Ajoute l'adresse du serveur (<a class="lien" href="#rejoindre">en 3 étapes</a>).</span></li>
+        <li><b>3</b><span>Connecte-toi à 20 h : on lance les parties tous ensemble.</span></li>
+      </ol>
+      <p class="soiree-note">Gratuit, sans mod ni pack. Même seul, tu as ta place : les tributs complètent les parties.</p>
+      <a class="btn braise" href="https://discord.gg/XNAFCwQxMy">Rejoindre le Discord</a>
+    </div>
+    <img class="soiree-image" src="img/vrai/soiree.webp" width="720" height="960" loading="lazy" alt="Une vraie partie à plusieurs au coucher du soleil, dans le champ de roses autour de la Fleur de fer">
+  </section>
 
   <section class="raisons revele" id="pourquoi" aria-label="Pourquoi Cendres MC">
     <div class="raison"><img class="px" src="img/tetes/skeleton.webp" alt=""><h3>Jamais seul</h3><p>Les tributs jouent comme de vrais joueurs et prennent les places libres.</p></div>
@@ -2692,20 +2733,21 @@ html.js .panneau:not(.on){display:none}
 
   <!-- ====================================================================== LES JEUX, EN ONGLETS -->
   <section class="section jeux" id="jeux">
-    <div class="tete-section revele"><h2>Les <em>jeux</em></h2><p>Dans le hall, passe sous l'arche de ton jeu. Tout se joue seul, ou à plusieurs dès 2 joueurs.</p></div>
+    <div class="tete-section revele"><h2>Les <em>jeux</em></h2><p>Dans le hall, prends le pont de ton jeu. Tout se joue seul, ou à plusieurs dès 2 joueurs.</p></div>
 
     <div class="onglets-jeux" role="tablist" aria-label="Les jeux">
       <button type="button" role="tab" id="o-ash" aria-controls="jeu-ash-games" aria-selected="true" data-jeu="ash-games"><img class="px" src="img/icones/ash.svg" alt=""><span><b>Ash Games</b><small>Grand jeu</small></span><i class="compte" data-mode="ash" hidden></i></button>
       <button type="button" role="tab" id="o-brez" aria-controls="jeu-brez-wars" aria-selected="false" tabindex="-1" data-jeu="brez-wars"><img class="px" src="img/icones/brez.svg" alt=""><span><b>Brez Wars</b><small>Grand jeu</small></span><i class="compte" data-mode="brez" hidden></i></button>
+      <button type="button" role="tab" id="o-flame" aria-controls="jeu-flame-raid" aria-selected="false" tabindex="-1" data-jeu="flame-raid"><img class="px" src="img/icones/flamme.svg" alt=""><span><b>Flame Raid</b><small>Grand jeu</small></span></button>
       <button type="button" role="tab" id="o-survie" aria-controls="jeu-survie" aria-selected="false" tabindex="-1" data-jeu="survie"><img class="px" src="img/icones/survie.svg" alt=""><span><b>Survie</b><small>Toujours ouverte</small></span><i class="compte" data-mode="survie" hidden></i></button>
+      <button type="button" role="tab" id="o-sky" aria-controls="jeu-skyblock" aria-selected="false" tabindex="-1" data-jeu="skyblock"><img class="px" src="img/objets/oak_sapling.png" alt=""><span><b>Skyblock</b><small>Ton île</small></span></button>
       <button type="button" role="tab" id="o-mini" aria-controls="jeu-mini-jeux" aria-selected="false" tabindex="-1" data-jeu="mini-jeux"><img class="px" src="img/icones/mini.svg" alt=""><span><b>Mini-jeux</b><small>En bonus</small></span><i class="compte" data-mode="mini" hidden></i></button>
-      <button type="button" role="tab" id="o-bientot" aria-controls="jeu-bientot" aria-selected="false" tabindex="-1" data-jeu="bientot" class="mystere"><img class="px" src="img/icones/mystere.svg" alt=""><span><b>???</b><small>Bientôt</small></span></button>
     </div>
 
     <!-- Ash Games -->
     <div class="panneau on" role="tabpanel" id="jeu-ash-games" aria-labelledby="o-ash">
       <div class="affiche braise">
-        <img class="fond-jeu px" src="img/jeux/ash.webp" width="1600" height="900" alt="Une montagne de la carte au coucher du soleil, ses pentes de pierre rouge et d'herbe en blocs">
+        <img class="fond-jeu" src="img/vrai/ash.webp" width="1080" height="650" alt="Le début d'une vraie partie vu du ciel : les champs de fleurs rangés par couleur, et la Fleur de fer au centre de l'arène">
         <div class="affiche-texte">
           <p class="genre">Grand jeu · <span>façon Hunger Games</span></p>
           <h3 class="nom-jeu">Ash Games</h3>
@@ -2727,8 +2769,8 @@ html.js .panneau:not(.on){display:none}
 
     <!-- Brez Wars -->
     <div class="panneau" role="tabpanel" id="jeu-brez-wars" aria-labelledby="o-brez">
-      <div class="affiche nuit">
-        <img class="fond-jeu px" src="img/jeux/brez.webp" width="1600" height="900" loading="lazy" alt="La carte la nuit : une rivière sous la lune, et les lueurs des feux de camp des équipes sur les rives">
+      <div class="affiche jour">
+        <img class="fond-jeu" src="img/vrai/brez.webp" width="1080" height="650" loading="lazy" alt="Une vraie base de Brez Wars vue du ciel : l'équipe autour de ses établis, sur les collines">
         <div class="affiche-texte">
           <p class="genre">Grand jeu · <span>en équipe</span></p>
           <h3 class="nom-jeu">Brez Wars</h3>
@@ -2745,6 +2787,28 @@ html.js .panneau:not(.on){display:none}
         <li><img class="px" src="img/objets/iron_pickaxe.png" alt=""><div><b>Prépare ta base</b><span>10 minutes à l'abri : mine, équipe-toi, protège ton feu.</span></div></li>
         <li><img class="px" src="img/objets/emerald.png" alt=""><div><b>Le centre s'ouvre</b><span>Minerais riches et quatre marchands. Paie en Braise et Braise d'or.</span></div></li>
         <li><img class="px" src="img/objets/water_bucket.png" alt=""><div><b>Éteins les feux</b><span>Un seau d'eau éteint un feu pour de bon. La dernière équipe gagne.</span></div></li>
+      </ol>
+    </div>
+
+    <!-- Flame Raid -->
+    <div class="panneau" role="tabpanel" id="jeu-flame-raid" aria-labelledby="o-flame">
+      <div class="affiche sans-photo flamme">
+        <div class="affiche-texte">
+          <p class="genre">Grand jeu · <span>deux camps</span></p>
+          <h3 class="nom-jeu">Flame Raid</h3>
+          <p class="pitch">Deux forteresses au bout d'une vallée. Vole la Flamme de l'autre camp et ramène-la chez toi. <b>Défends la tienne.</b></p>
+          <ul class="faits">
+            <li><img class="px" src="img/tetes/skeleton.webp" alt=""><span><b>Seul</b>avec une équipe de tributs</span></li>
+            <li><img class="px" src="img/objets/lead.png" alt=""><span><b>À plusieurs</b>deux camps, dès 2 joueurs</span></li>
+            <li><img class="px" src="img/objets/clock.png" alt=""><span><b>2 manches</b>de 10 minutes</span></li>
+          </ul>
+        </div>
+        <img class="grande-icone px" src="img/icones/flamme.svg" width="16" height="16" alt="">
+      </div>
+      <ol class="etapes-jeu">
+        <li><img class="px" src="img/objets/bow.png" alt=""><div><b>Choisis ton rôle</b><span>Éclaireur au grappin, Archer, Guerrier ou l'Ancien et sa lance.</span></div></li>
+        <li><img class="px" src="img/objets/iron_door.png" alt=""><div><b>Entre chez eux</b><span>Casse leur porte, qui se fissure à chaque coup, ou prends le long détour par la galerie.</span></div></li>
+        <li><img class="px" src="img/objets/blaze_powder.png" alt=""><div><b>Ramène la Flamme</b><span>Pose-la sur ton socle. La Forge, au milieu de la vallée, répare la porte du camp qui la tient.</span></div></li>
       </ol>
     </div>
 
@@ -2774,14 +2838,36 @@ html.js .panneau:not(.on){display:none}
       </div>
     </div>
 
+    <!-- Skyblock -->
+    <div class="panneau" role="tabpanel" id="jeu-skyblock" aria-labelledby="o-sky">
+      <div class="affiche sans-photo ciel">
+        <div class="affiche-texte">
+          <p class="genre">Toujours ouvert · <span>ton île dans le ciel</span></p>
+          <h3 class="nom-jeu">Skyblock</h3>
+          <p class="pitch">Une île ronde rien qu'à toi, un coffre pour démarrer, et le vide tout autour. <b>À toi de la faire vivre.</b></p>
+          <ul class="faits">
+            <li><img class="px" src="img/tetes/skeleton.webp" alt=""><span><b>Seul</b>ton île, à ton rythme</span></li>
+            <li><img class="px" src="img/objets/lead.png" alt=""><span><b>À plusieurs</b>jusqu'à 4 amis par île</span></li>
+            <li><img class="px" src="img/objets/compass.png" alt=""><span><b>Pour y aller</b>le pont de droite, ou /ile</span></li>
+          </ul>
+        </div>
+        <img class="grande-icone px" src="img/objets/oak_sapling.png" width="16" height="16" alt="">
+      </div>
+      <ol class="etapes-jeu">
+        <li><img class="px" src="img/objets/oak_sapling.png" alt=""><div><b>Ton île</b><span>16 × 16 blocs pour tout le monde. Un anneau de verre bleu montre où elle s'arrête.</span></div></li>
+        <li><img class="px" src="img/objets/writable_book.png" alt=""><div><b>Des défis</b><span>Relève-les pour faire monter le niveau de ton île.</span></div></li>
+        <li><img class="px" src="img/objets/spyglass.png" alt=""><div><b>La Place des îles</b><span>Va voir les îles des autres joueurs. Le marché entre les îles arrive plus tard.</span></div></li>
+      </ol>
+    </div>
+
     <!-- Mini-jeux -->
     <div class="panneau" role="tabpanel" id="jeu-mini-jeux" aria-labelledby="o-mini">
-      <div class="affiche jour">
-        <img class="fond-jeu px" src="img/jeux/mini.webp" width="1600" height="900" loading="lazy" alt="Une rivière qui serpente entre les forêts, en plein jour, sous un soleil carré">
+      <div class="affiche nuit">
+        <img class="fond-jeu" src="img/vrai/duel.webp" width="1080" height="650" loading="lazy" alt="Un vrai duel vu du ciel, dans l'arène de la Forge entourée de remparts">
         <div class="affiche-texte">
           <p class="genre">En bonus · <span>quelques minutes</span></p>
           <h3 class="nom-jeu">Mini-jeux</h3>
-          <p class="pitch">Passe l'arche dorée du hall : sur la Place des jeux, <b>tout se lance en un clic.</b></p>
+          <p class="pitch">Prends le pont des mini-jeux, derrière la place du hall : <b>tout se lance en un clic.</b></p>
           <p class="direct" data-mode-texte="mini" hidden></p>
           <ul class="faits">
             <li><img class="px" src="img/tetes/skeleton.webp" alt=""><span><b>Seul</b>contre un tribut ou la montre</span></li>
@@ -2798,19 +2884,6 @@ html.js .panneau:not(.on){display:none}
         <li><img class="px" src="img/objets/water_bucket.png" alt=""><div><b>Dé à coudre</b><span>Saute d'une des trois falaises dans un bassin qui change de forme. 3 vies, le dernier qui reste gagne.</span></div></li>
         <li><img class="px" src="img/objets/feather.png" alt=""><div><b>Parcours</b><span>Le même dans chaque salle d'attente, avec un seul classement.</span></div></li>
       </ol>
-    </div>
-
-    <!-- Le troisième grand jeu -->
-    <div class="panneau" role="tabpanel" id="jeu-bientot" aria-labelledby="o-bientot">
-      <div class="affiche mystere">
-        <div class="affiche-texte">
-          <p class="genre">La troisième arche</p>
-          <h3 class="nom-jeu">Bientôt</h3>
-          <p class="pitch">Un troisième grand jeu se prépare. <b>Tu as une idée de ce qu'il devrait être ?</b></p>
-          <a class="btn braise" href="#participer" data-form="idee">Proposer une idée</a>
-        </div>
-        <div class="point-q" aria-hidden="true">?</div>
-      </div>
     </div>
   </section>
 
@@ -2832,7 +2905,7 @@ html.js .panneau:not(.on){display:none}
         </ol>
         <p class="notes">Sur console (Xbox, PlayStation, Switch), Minecraft ne permet pas d'ajouter un serveur comme celui-ci.</p>
       </div>
-      <aside class="arrivee revele"><img src="img/hall-rond.webp" width="1280" height="720" loading="lazy" alt="Le hall du serveur : une grande salle ronde en pierre sombre, des lanternes sur chaînes, et au fond les trois arches des jeux côte à côte avec leur nom"><h3>Tu arrives dans le hall</h3><p>Une courte visite guidée te montre les arches et le puits de la survie. Tu peux la passer.</p></aside>
+      <aside class="arrivee revele"><img src="img/hall-ponts.webp" width="1200" height="675" loading="lazy" alt="Le hall du serveur : une place ronde au crépuscule, et un pont de bois vers chaque jeu, avec son nom sur un grand portail"><h3>Tu arrives dans le hall</h3><p>Un pont de bois mène à chaque jeu : Brez Wars, Ash Games et Flame Raid devant toi, la survie à gauche, le Skyblock à droite, les mini-jeux derrière.</p></aside>
     </div>
   </section>
 
@@ -2861,7 +2934,7 @@ html.js .panneau:not(.on){display:none}
       <form class="forme" id="form-bug" role="tabpanel" aria-labelledby="f-bug" data-type="Signaler un bug" hidden novalidate>
         <label class="ligne"><span>Ton pseudo</span><input id="bug-pseudo" name="pseudo" autocomplete="nickname" maxlength="40" placeholder="Ton pseudo Minecraft" required></label>
         <fieldset class="ligne"><legend>Où ?</legend>
-          <div class="puces" data-lieu><label><input type="radio" name="lieu-bug" id="bug-ash" value="Ash Games"><span>Ash Games</span></label><label><input type="radio" name="lieu-bug" id="bug-brez" value="Brez Wars"><span>Brez Wars</span></label><label><input type="radio" name="lieu-bug" id="bug-survie" value="Survie"><span>Survie</span></label><label><input type="radio" name="lieu-bug" id="bug-mini" value="Mini-jeux"><span>Mini-jeux</span></label><label><input type="radio" name="lieu-bug" id="bug-hall" value="Hall"><span>Hall</span></label><label><input type="radio" name="lieu-bug" id="bug-autre" value="Autre"><span>Autre</span></label></div>
+          <div class="puces" data-lieu><label><input type="radio" name="lieu-bug" id="bug-ash" value="Ash Games"><span>Ash Games</span></label><label><input type="radio" name="lieu-bug" id="bug-brez" value="Brez Wars"><span>Brez Wars</span></label><label><input type="radio" name="lieu-bug" id="bug-flame" value="Flame Raid"><span>Flame Raid</span></label><label><input type="radio" name="lieu-bug" id="bug-survie" value="Survie"><span>Survie</span></label><label><input type="radio" name="lieu-bug" id="bug-sky" value="Skyblock"><span>Skyblock</span></label><label><input type="radio" name="lieu-bug" id="bug-mini" value="Mini-jeux"><span>Mini-jeux</span></label><label><input type="radio" name="lieu-bug" id="bug-hall" value="Hall"><span>Hall</span></label><label><input type="radio" name="lieu-bug" id="bug-autre" value="Autre"><span>Autre</span></label></div>
         </fieldset>
         <label class="ligne"><span>Que s'est-il passé ?</span><textarea id="bug-texte" name="texte" rows="3" maxlength="1500" placeholder="Ce que tu faisais, ce qui s'est passé" required></textarea></label>
         <div class="envoi"><a class="btn braise" id="bug-envoyer" href="#participer" target="_blank" rel="noopener">Envoyer</a><p class="retour" aria-live="polite"></p></div>
@@ -2871,7 +2944,7 @@ html.js .panneau:not(.on){display:none}
       <form class="forme" id="form-idee" role="tabpanel" aria-labelledby="f-idee" data-type="Proposer une idée" hidden novalidate>
         <label class="ligne"><span>Ton pseudo</span><input id="idee-pseudo" name="pseudo" autocomplete="nickname" maxlength="40" placeholder="Ton pseudo Minecraft" required></label>
         <fieldset class="ligne"><legend>Pour quoi ?</legend>
-          <div class="puces" data-lieu><label><input type="radio" name="lieu-idee" id="idee-ash" value="Ash Games"><span>Ash Games</span></label><label><input type="radio" name="lieu-idee" id="idee-brez" value="Brez Wars"><span>Brez Wars</span></label><label><input type="radio" name="lieu-idee" id="idee-survie" value="Survie"><span>Survie</span></label><label><input type="radio" name="lieu-idee" id="idee-mini" value="Mini-jeux"><span>Mini-jeux</span></label><label><input type="radio" name="lieu-idee" id="idee-nouveau" value="Le 3e grand jeu"><span>Le 3e grand jeu</span></label><label><input type="radio" name="lieu-idee" id="idee-autre" value="Autre"><span>Autre</span></label></div>
+          <div class="puces" data-lieu><label><input type="radio" name="lieu-idee" id="idee-ash" value="Ash Games"><span>Ash Games</span></label><label><input type="radio" name="lieu-idee" id="idee-brez" value="Brez Wars"><span>Brez Wars</span></label><label><input type="radio" name="lieu-idee" id="idee-flame" value="Flame Raid"><span>Flame Raid</span></label><label><input type="radio" name="lieu-idee" id="idee-survie" value="Survie"><span>Survie</span></label><label><input type="radio" name="lieu-idee" id="idee-sky" value="Skyblock"><span>Skyblock</span></label><label><input type="radio" name="lieu-idee" id="idee-mini" value="Mini-jeux"><span>Mini-jeux</span></label><label><input type="radio" name="lieu-idee" id="idee-autre" value="Autre"><span>Autre</span></label></div>
         </fieldset>
         <label class="ligne"><span>Ton idée</span><textarea id="idee-texte" name="texte" rows="3" maxlength="1500" placeholder="Dis-la simplement" required></textarea></label>
         <div class="envoi"><a class="btn braise" id="idee-envoyer" href="#participer" target="_blank" rel="noopener">Envoyer</a><p class="retour" aria-live="polite"></p></div>
@@ -2892,8 +2965,8 @@ html.js .panneau:not(.on){display:none}
       <header><h3 id="route-titre">La feuille de route</h3><span>mise à jour le 21 décembre</span></header>
       <div class="colonnes">
         <div class="col a"><h4>En ce moment</h4><ul><li>Des tributs qu'on prend pour de vrais joueurs</li><li>Des parties plus solides, moins de bugs</li><li>Une vidéo ou deux chaque semaine</li></ul></div>
-        <div class="col b"><h4>Ensuite</h4><ul><li>Une grande partie d'essai le 23 décembre</li><li>L'ouverture à tous</li><li>Brez Wars, la suite</li></ul></div>
-        <div class="col"><h4>Plus tard</h4><ul><li>De nouveaux mini-jeux</li><li>Du neuf pour les Ash Games</li><li>Flame Raid, la suite</li></ul></div>
+        <div class="col b"><h4>Ensuite</h4><ul><li>Deux soirées test : les 23 et 27 décembre</li><li>L'ouverture à tous</li><li>Brez Wars, la suite</li></ul></div>
+        <div class="col"><h4>Plus tard</h4><ul><li>De nouveaux mini-jeux</li><li>Du neuf pour les Ash Games</li><li>Le marché du Skyblock</li></ul></div>
       </div>
     </div>
   </section>
@@ -2913,10 +2986,11 @@ html.js .panneau:not(.on){display:none}
       <details class="question"><summary>Faut-il s'inscrire quelque part ?</summary><p>Non. Tu ajoutes l'adresse du serveur dans Minecraft et tu joues. Le Discord est conseillé pour trouver des joueurs, mais pas obligatoire.</p></details>
       <details class="question"><summary>Et sur console ?</summary><p>Sur Xbox, PlayStation et Switch, Minecraft ne permet pas d'ajouter un serveur comme celui-ci. Il faut un PC, un téléphone ou une tablette.</p></details>
       <details class="question"><summary>Comment changer de jeu une fois connecté ?</summary><p>Ouvre le Menu : c'est la boussole, toujours rangée dans ta dernière case (ou la touche F sur PC). Depuis la survie, tape /hall et reste immobile 5 secondes.</p></details>
-      <details class="question"><summary>Y a-t-il un classement ?</summary><p>Oui, pour tout : victoires aux Ash Games, en Brez Wars et en duel, records de course et de parcours. Il s'affiche dans le hall, depuis le début et pour la semaine en cours.</p></details>
+      <details class="question"><summary>Y a-t-il un classement ?</summary><p>Oui, pour tout : victoires aux Ash Games, en Brez Wars, en Flame Raid et en duel, records de course et de parcours. Il s'affiche dans le hall, depuis le début et pour la semaine en cours.</p></details>
       <details class="question"><summary>Le nombre de joueurs est-il en direct ?</summary><p>Presque : il est relevé toutes les heures, et l'heure du relevé est toujours écrite à côté. La carte de la survie suit le même rythme : ce que vous construisez y apparaît.</p></details>
     </div>
     <div id="nouveautes" class="revele"><h2>Nouveautés</h2>
+      <div class="nouveaute"><b>21 décembre</b><p>Nouveau hall : une place ronde et un pont de bois vers chaque jeu. Brez Wars, Ash Games et Flame Raid devant, la survie à gauche, le Skyblock à droite, les mini-jeux derrière. Le Menu est rangé pareil.</p></div>
       <div class="nouveaute"><b>21 décembre</b><p>Flame Raid refait : une vallée entre de vraies montagnes, un seul détour par une longue galerie, des portes de 100 PV qui se fissurent, une Forge visible de loin et des tributs qui poursuivent celui qui porte leur Flamme. On peut aussi rejoindre une partie en cours.</p></div>
       <div class="nouveaute"><b>21 décembre</b><p>Skyblock : ton île est ronde et un anneau de verre bleu montre sa limite (16 × 16 pour tout le monde, des îles plus grandes viendront plus tard).</p></div>
       <div class="nouveaute"><b>21 décembre</b><p>Skyblock : la Place des îles. Chaque joueur a son île unique, 16 × 16 pour commencer : elle grandira avec des niveaux. Le marché entre les îles arrive bientôt.</p></div>
@@ -3007,7 +3081,9 @@ html.js .panneau:not(.on){display:none}
     });
   }
   // le bandeau « soirée test » disparaît de lui-même une fois le week-end passé
-  if (Date.now() > Date.parse('2026-12-24T02:00:00+01:00')) { const s = $('#soiree'); if (s) s.remove(); }
+  // Soirées test : chaque date disparaît le lendemain à 2 h ; le bloc et la pastille du haut, après la dernière.
+  document.querySelectorAll('.soiree-dates li[data-fin]').forEach(li => { if (Date.now() > Date.parse(li.dataset.fin)) li.remove(); });
+  if (!document.querySelector('.soiree-dates li')) document.querySelectorAll('[data-soiree]').forEach(e => e.remove());
 
   // ---------------------------------------------------------------- onglets (les jeux, puis les formulaires)
   function onglets(liste, montrer) {
@@ -3051,7 +3127,7 @@ html.js .panneau:not(.on){display:none}
   onglets(tabsJeux, montrerJeu);
 
   // L'ancre de l'adresse peut désigner un jeu (#survie) : on ouvre son onglet. Les liens de l'ancien site marchent encore.
-  const ANCIENS = {'hunger-games': 'ash-games', 'modes': 'jeux', 'classement': 'questions'};
+  const ANCIENS = {'hunger-games': 'ash-games', 'modes': 'jeux', 'classement': 'questions', 'bientot': 'flame-raid'};
   function route(debut) {
     let id = '';
     try { id = decodeURIComponent(location.hash.slice(1)); } catch (e) {}
