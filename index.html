@@ -133,6 +133,11 @@ h2 em{font-style:normal;color:var(--braise)}
 .arrivee img{margin:0 auto;border-radius:18px;filter:drop-shadow(0 20px 22px rgba(0,0,0,.55))}
 .arrivee h3{font:400 30px/1.1 var(--titre);text-transform:uppercase;margin-top:18px}
 .arrivee p{color:var(--doux);font-size:17px;margin-top:6px}
+.arrivee .salles{margin-top:22px;padding-top:20px;border-top:1.5px solid var(--trait)}
+.salles-images{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.salles-images img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:14px;filter:drop-shadow(0 12px 14px rgba(0,0,0,.5))}
+.arrivee h4{font:400 22px/1.1 var(--titre);text-transform:uppercase;margin-top:14px;color:var(--or)}
+.arrivee .salles p{font-size:16px}
 
 /* Participer */
 .atelier{margin-top:96px;border-radius:36px;background:#15110F;border:1.5px solid var(--trait);padding:64px 56px;display:grid;grid-template-columns:1fr 1.08fr;gap:56px;align-items:start}
@@ -2848,7 +2853,7 @@ html.js .panneau:not(.on){display:none}
           <ul class="faits">
             <li><img class="px" src="img/tetes/skeleton.webp" alt=""><span><b>Seul</b>ton île, à ton rythme</span></li>
             <li><img class="px" src="img/objets/lead.png" alt=""><span><b>À plusieurs</b>jusqu'à 4 amis par île</span></li>
-            <li><img class="px" src="img/objets/compass.png" alt=""><span><b>Pour y aller</b>le pont de droite, ou /ile</span></li>
+            <li><img class="px" src="img/objets/compass.png" alt=""><span><b>Pour y aller</b>le Village du hall, ou /ile</span></li>
           </ul>
         </div>
         <img class="grande-icone px" src="img/objets/oak_sapling.png" width="16" height="16" alt="">
@@ -2867,7 +2872,7 @@ html.js .panneau:not(.on){display:none}
         <div class="affiche-texte">
           <p class="genre">En bonus · <span>quelques minutes</span></p>
           <h3 class="nom-jeu">Mini-jeux</h3>
-          <p class="pitch">Prends le pont des mini-jeux, derrière la place du hall : <b>tout se lance en un clic.</b></p>
+          <p class="pitch">Dans le hall, passe par le Village, derrière le grand arbre : <b>tout se lance en un clic.</b></p>
           <p class="direct" data-mode-texte="mini" hidden></p>
           <ul class="faits">
             <li><img class="px" src="img/tetes/skeleton.webp" alt=""><span><b>Seul</b>contre un tribut ou la montre</span></li>
@@ -2905,7 +2910,9 @@ html.js .panneau:not(.on){display:none}
         </ol>
         <p class="notes">Sur console (Xbox, PlayStation, Switch), Minecraft ne permet pas d'ajouter un serveur comme celui-ci.</p>
       </div>
-      <aside class="arrivee revele"><img src="img/hall-ponts.webp" width="1200" height="675" loading="lazy" alt="Le hall du serveur : une place ronde au crépuscule, et un pont de bois vers chaque jeu, avec son nom sur un grand portail"><h3>Tu arrives dans le hall</h3><p>Un pont de bois mène à chaque jeu : Brez Wars, Ash Games et Flame Raid devant toi, la survie à gauche, le Skyblock à droite, les mini-jeux derrière.</p></aside>
+      <aside class="arrivee revele"><img src="img/hall-iles.webp" width="1200" height="675" loading="lazy" alt="Le hall du serveur au-dessus des nuages : un cerisier géant sur une île, et des ponts de bois vers les îles Ash Games, Brez Wars et Flame Raid"><h3>Tu arrives dans le hall</h3><p>Un cerisier géant au-dessus des nuages, et quatre îles reliées par des ponts, sans un saut : Ash Games devant toi, Brez Wars à gauche, Flame Raid à droite, et le Village derrière (Skyblock, Survie, Mini-jeux).</p>
+        <div class="salles"><div class="salles-images"><img src="img/salle-ile.webp" width="744" height="440" loading="lazy" alt="Une salle d'attente : une petite île ronde dans le ciel, avec des cerisiers et un bassin au milieu"><img src="img/salle-arrivee.webp" width="766" height="412" loading="lazy" alt="L'arrivée dans une salle d'attente : un bassin, des lanternes et les tableaux du jeu au fond"></div><h4>Avant chaque partie</h4><p>Tu attends sur une petite île flottante : cerisiers à lanternes, bassin, tableaux du jeu et un parcours pour patienter.</p></div>
+      </aside>
     </div>
   </section>
 
@@ -2990,6 +2997,8 @@ html.js .panneau:not(.on){display:none}
       <details class="question"><summary>Le nombre de joueurs est-il en direct ?</summary><p>Presque : il est relevé toutes les heures, et l'heure du relevé est toujours écrite à côté. La carte de la survie suit le même rythme : ce que vous construisez y apparaît.</p></details>
     </div>
     <div id="nouveautes" class="revele"><h2>Nouveautés</h2>
+      <div class="nouveaute"><b>22 décembre</b><p>Nouveau hall : un cerisier géant et quatre îles au-dessus des nuages, reliées par des ponts sans saut. Ash Games devant, Brez Wars à gauche, Flame Raid à droite, et le Village derrière (Skyblock, Survie, Mini-jeux).</p></div>
+      <div class="nouveaute"><b>22 décembre</b><p>Les salles d'attente prennent le style du hall : chacune sur sa petite île flottante, avec des cerisiers à lanternes, un bassin et le parcours pour patienter.</p></div>
       <div class="nouveaute"><b>21 décembre</b><p>Nouveau hall : une place ronde et un pont de bois vers chaque jeu. Brez Wars, Ash Games et Flame Raid devant, la survie à gauche, le Skyblock à droite, les mini-jeux derrière. Le Menu est rangé pareil.</p></div>
       <div class="nouveaute"><b>21 décembre</b><p>Flame Raid refait : une vallée entre de vraies montagnes, un seul détour par une longue galerie, des portes de 100 PV qui se fissurent, une Forge visible de loin et des tributs qui poursuivent celui qui porte leur Flamme. On peut aussi rejoindre une partie en cours.</p></div>
       <div class="nouveaute"><b>21 décembre</b><p>Skyblock : ton île est ronde et un anneau de verre bleu montre sa limite (16 × 16 pour tout le monde, des îles plus grandes viendront plus tard).</p></div>
