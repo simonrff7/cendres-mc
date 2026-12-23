@@ -52,7 +52,7 @@ h1,h2,h3{font-weight:400;text-wrap:balance}
 
 /* Boutons */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:16px;font-weight:700;font-size:18px;white-space:nowrap}
-.btn.braise{background:var(--braise);color:#fff;box-shadow:inset 0 -4px 0 var(--braise-sombre),inset 0 2px 0 rgba(255,255,255,.22)}
+.btn.braise{background:var(--braise);color:var(--noir)}
 .btn.clair{background:rgba(241,233,220,.08);border:1.5px solid rgba(241,233,220,.22);color:var(--os)}
 .btn.petit{min-height:44px;padding:0 18px;font-size:16px;border-radius:14px}
 .lien{color:var(--or);font-weight:600;border-bottom:2px solid rgba(242,179,61,.4);padding-bottom:1px}
@@ -508,6 +508,72 @@ body.barre-vue .toast{top:84px}
 .note-jeu b{color:var(--os)}
 /* le chapeau du Î ne touche pas la ligne du dessus */
 #jeu-iles-de-cendre .nom-jeu{margin-top:calc(12px + .16em)}
+
+/* ==== Style « braise et basalte » (essai du 23/12, mis en ligne avec l'accord de Simon le 23/12) ====
+   Direction artistique : https://claude.ai/artifact/KYhqhVMgqX6cUfC5HhG78Y
+   Une seule lumière chaude, coins vifs, pas de verre flou, pas de pastilles, une vraie image du serveur. */
+:root{--basalte:#1E1C20;--basalte-trait:#34313A;--crepuscule:#2A2140;--braise-vive:#FF7A3D;--lilas:#9A86B8}
+.page *,.page *::before,.page *::after{border-radius:2px !important}
+.page img,.page canvas,.hero{border-radius:0 !important}
+.enligne::before,.compte::before,.direct::before{border-radius:50% !important}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.verre{background:rgba(30,28,32,.94);border:1px solid var(--basalte-trait);backdrop-filter:none;-webkit-backdrop-filter:none}
+p,li{text-wrap:pretty}
+.btn.braise:hover{background:var(--braise-vive);box-shadow:0 0 18px rgba(255,122,61,.55)}
+.envoi .btn.pas-pret{filter:none;background:var(--basalte-trait);color:var(--doux)}
+.btn.braise:disabled,.btn.braise[aria-disabled="true"]{background:var(--basalte-trait);color:var(--doux);box-shadow:none;opacity:1}
+.btn.clair{background:none;border:0;box-shadow:inset 0 -2px 0 var(--os);padding:0 2px;min-height:40px;color:var(--os)}
+.forme input::placeholder,.forme textarea::placeholder,input::placeholder,textarea::placeholder{color:var(--doux)}
+/* le héros : image de cinéma pleine largeur, le titre posé en bas à gauche */
+.hero{margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw);min-height:0;height:clamp(660px,calc(100vw / 2.39 + 140px),920px);background:var(--noir)}
+.hero .fond{object-position:60% 40%}
+.hero::after{background:linear-gradient(90deg,rgba(14,12,11,.74) 0%,rgba(14,12,11,.34) 40%,rgba(14,12,11,0) 60%),linear-gradient(0deg,rgba(14,12,11,.94) 0%,rgba(14,12,11,.55) 34%,rgba(14,12,11,0) 58%)}
+.hero .braises{display:none}
+.nav{top:28px;left:max(48px,calc(50vw - 640px));right:max(48px,calc(50vw - 640px))}
+.marque{background:none;border:0;padding:0;height:auto;min-height:44px}
+.marque b{letter-spacing:.06em}
+.pastilles{background:none;border:0;padding:0;gap:32px;height:auto}
+.pastilles a{padding:4px 0;color:var(--os);font-weight:400;font-size:16px;letter-spacing:.04em}
+.pastilles a:hover,.pastilles a.ici{background:none;color:var(--os);box-shadow:inset 0 -2px 0 var(--braise-vive)}
+.hero-bas{left:max(48px,calc(50vw - 640px));right:max(48px,calc(50vw - 640px));bottom:64px}
+.sur{background:none !important;border:0 !important;padding:0;height:auto;font-weight:300;font-size:14px;letter-spacing:.42em;text-transform:uppercase;color:var(--os)}
+.sur::before{display:none}
+.accroche em{color:var(--braise-vive)}
+.choix button[aria-pressed="true"]{box-shadow:inset 0 -3px 0 var(--braise-vive)}
+.champ{background:none;border:0;box-shadow:inset 0 -2px 0 var(--basalte-trait);padding:6px 0 10px}
+.champ code{min-width:0}
+/* la fissure de braise : la rive entre l'image et la page */
+.fissure{position:relative;z-index:2;height:34px;margin:-17px calc(50% - 50vw) 0;background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 960 40%22 preserveAspectRatio=%22none%22%3E%3Cpath d=%22M0,18.4 L22,26.2 L52,32.4 L74,31.4 L104,33.2 L134,25.6 L146,33.2 L176,31.8 L216,32.8 L228,25.2 L250,22.2 L262,14.2 L292,19.6 L332,23.6 L340,26.8 L362,23.8 L402,29.8 L432,31.6 L444,30.8 L452,32.8 L482,24.8 L490,15.6 L502,9.6 L532,5.2 L554,3.6 L576,5.6 L588,8.8 L600,13.2 L616,11.4 L624,13.8 L632,14.4 L672,12.2 L694,13.8 L702,17.8 L718,13.6 L730,14.8 L746,6.8 L754,11.2 L762,10.2 L770,16.8 L786,15.8 L794,6.6 L834,4.4 L846,5.2 L854,2.8 L876,8.4 L898,7.4 L906,8.6 L946,5.2 L960,5.2 L960,6.8 L946,6.8 L906,13.4 L898,10.6 L876,11.6 L854,9.2 L846,6.8 L834,7.6 L794,11.4 L786,18.2 L770,19.2 L762,11.8 L754,12.8 L746,13.2 L730,21.2 L718,18.4 L702,20.2 L694,16.2 L672,13.8 L632,17.6 L624,20.2 L616,14.6 L600,14.8 L588,11.2 L576,10.4 L554,8.4 L532,6.8 L502,14.4 L490,20.4 L482,27.2 L452,35.2 L444,37.2 L432,36.4 L402,32.2 L362,30.2 L340,29.2 L332,28.4 L292,24.4 L262,15.8 L250,23.8 L228,26.8 L216,35.2 L176,34.2 L146,34.8 L134,30.4 L104,34.8 L74,34.6 L52,35.6 L22,27.8 L0,21.6 Z%22 fill=%22%23FF7A3D%22/%3E%3Cpath d=%22M104,34 l7,-9 l9,-2 M332,26 l11,9 l7,-5 M502,12 l8,6 l9,-4 M672,13 l9,-10 l5,-3%22 fill=%22none%22 stroke=%22%23E2522B%22 stroke-width=%221.5%22/%3E%3C/svg%3E") center/100% 100% no-repeat;filter:drop-shadow(0 0 5px rgba(255,122,61,.65))}
+@media (max-width:760px){
+  .hero{height:82svh;min-height:620px}
+  .hero .fond{object-position:74% 40%}
+  .hero::after{background:linear-gradient(0deg,rgba(14,12,11,.96) 0%,rgba(14,12,11,.78) 42%,rgba(14,12,11,0) 66%)}
+  .accroche{font-size:34px}
+  .nav{left:20px;right:20px;top:18px}
+  .hero-bas{left:20px;right:20px;bottom:28px}
+  .fissure{height:22px;margin-top:-11px}
+  .champ code,.etapes .champ code{font-size:clamp(18px,5.2vw,25px)}
+}
+/* le panneau pour rejoindre quitte l'image : une bande juste sous la fissure */
+.bande-rejoindre{max-width:1280px;margin:20px auto 0;padding:0 48px}
+.bande-rejoindre .rejoindre{width:auto;display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr) minmax(0,320px);column-gap:48px;align-items:end;padding:24px 0 8px;background:none;border:0}
+.bande-rejoindre .rejoindre>.etq:first-child{grid-column:1;grid-row:1}
+.bande-rejoindre .choix{grid-column:1;grid-row:2}
+.bande-rejoindre .adresse{grid-column:2;grid-row:1/3;margin:0}
+.bande-rejoindre .aide{grid-column:3;grid-row:1/3;align-self:center;margin:0;color:var(--doux)}
+@media (max-width:1000px){
+  .bande-rejoindre{padding:0 20px}
+  .bande-rejoindre .rejoindre{grid-template-columns:1fr;row-gap:16px}
+  .bande-rejoindre .rejoindre>.etq:first-child,.bande-rejoindre .choix,.bande-rejoindre .adresse,.bande-rejoindre .aide{grid-column:1;grid-row:auto}
+}
+/* le texte du héros reste dans la moitié gauche, l'image garde le hall */
+.titre-blocs .grand{width:min(100%,640px)}
+.titre-blocs .mc{width:88px}
+.accroche{font-size:52px}
+.sous{max-width:520px}
+/* les traits d'un seul côté restent droits (sinon ils lisent comme des onglets) */
+.raison,.champ,summary.lien,.pastilles a{border-radius:0 !important}
+.planning{background:none;border:0;padding:0}
 </style>
 </head>
 <body>
@@ -515,16 +581,16 @@ body.barre-vue .toast{top:84px}
 
 <main>
   <header class="hero" id="top">
-    <img class="fond" src="img/vrai/haut.webp" width="1080" height="920" alt="Une vraie partie d'Ash Games au coucher du soleil : un champ de roses rouges, une montagne, et la Fleur de fer géante au centre de l'arène">
+    <img class="fond" src="img/hall-couchant.webp" width="2400" height="1200" alt="Le vrai hall de Cendres au coucher du soleil : des îles reliées par des ponts, au-dessus d’une mer de brume et de nuages">
     <canvas class="braises" aria-hidden="true"></canvas>
     <nav class="nav" aria-label="Le site">
-      <a class="marque verre" href="#top"><img class="px" src="img/logo-icone.svg" alt=""><b>CENDRES<i>MC</i></b></a>
-      <div class="pastilles verre"><a href="#jeux">Les jeux</a><a href="#iles-de-cendre">Îles de cendre</a><a href="#participer">Participer</a><a href="#nouveautes">Nouveautés</a></div>
-      <div class="actions"><a class="btn clair petit verre" href="https://discord.gg/XNAFCwQxMy">Discord</a><a class="btn braise petit" href="#rejoindre">Rejoindre</a></div>
+      <a class="marque" href="#top"><img class="px" src="img/logo-icone.svg" alt=""><b>CENDRES<i>MC</i></b></a>
+      <div class="pastilles"><a href="#jeux">Les jeux</a><a href="#iles-de-cendre">Îles de cendre</a><a href="#participer">Participer</a><a href="#nouveautes">Nouveautés</a></div>
+      <div class="actions"><a class="btn clair petit" href="https://discord.gg/XNAFCwQxMy">Discord</a><a class="btn braise petit" href="#rejoindre">Rejoindre</a></div>
     </nav>
     <div class="hero-bas">
       <div class="hero-texte">
-        <div class="hero-sur"><span class="sur verre">Serveur Minecraft gratuit<span class="large"> · PC, téléphone, tablette</span></span><span class="enligne verre" data-total hidden></span></div>
+        <div class="hero-sur"><span class="sur">Serveur Minecraft gratuit<span class="large"> · PC, téléphone, tablette</span></span><span class="enligne verre" data-total hidden></span></div>
         <h1 class="titre-blocs" aria-label="Cendres MC"><span class="grand"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 912 237">
 <g fill="#140D08" stroke="#140D08" stroke-width="8.0" stroke-linejoin="round">
 <polygon points="66.0,96.0 86.0,96.0 104.5,116.4 85.5,116.4"/>
@@ -2698,20 +2764,24 @@ body.barre-vue .toast{top:84px}
         <p class="accroche">Seul ou <em>entre potes</em> !</p>
         <p class="sous">Trois grands jeux, ton île de cendre à faire grandir, des mini-jeux et une survie. Même seul, la partie est pleine : les tributs prennent les places libres.</p>
       </div>
-      <div class="rejoindre verre">
-        <p class="etq">Tu joues sur quoi ?</p>
-        <div class="choix" role="group" aria-label="Ton appareil"><button type="button" data-choix="java" aria-pressed="true"><b>PC</b><span><i class="large">Minecraft </i>Java</span></button><button type="button" data-choix="bedrock" aria-pressed="false"><b>Téléphone</b><span>ou tablette<i class="large"> · Bedrock</i></span></button></div>
-        <div class="adresse pour-j"><p class="etq">Adresse du serveur</p>
-          <div class="champ"><code>cendres-hg.one-mc.com</code><button type="button" class="btn braise petit" data-copie="cendres-hg.one-mc.com" data-quoi="Adresse copiée">Copier</button></div></div>
-        <div class="adresse pour-b"><p class="etq">Adresse du serveur</p>
-          <div class="champ"><code>109.238.10.59</code><button type="button" class="btn braise petit" data-copie="109.238.10.59" data-quoi="Adresse copiée">Copier</button></div>
-          <div class="champ port"><span class="etq">Port</span><code>2716</code><button type="button" class="btn braise petit" data-copie="2716" data-quoi="Port copié">Copier</button></div></div>
-        <p class="aide pour-j">Dans Minecraft : Multijoueur, puis Ajouter un serveur. <a class="lien" href="#rejoindre">Voir les 3 étapes</a></p>
-        <p class="aide pour-b">Dans Minecraft : Jouer, onglet Serveurs, puis Ajouter un serveur. <a class="lien" href="#rejoindre">Voir les 3 étapes</a></p>
-      </div>
     </div>
   </header>
+  <div class="fissure" aria-hidden="true"></div>
+  <section class="bande-rejoindre" aria-label="Rejoindre le serveur">
+    <div class="rejoindre">
+      <p class="etq">Tu joues sur quoi ?</p>
+      <div class="choix" role="group" aria-label="Ton appareil"><button type="button" data-choix="java" aria-pressed="true"><b>PC</b><span><i class="large">Minecraft </i>Java</span></button><button type="button" data-choix="bedrock" aria-pressed="false"><b>Téléphone</b><span>ou tablette<i class="large"> · Bedrock</i></span></button></div>
+      <div class="adresse pour-j"><p class="etq">Adresse du serveur</p>
+        <div class="champ"><code>cendres-hg.one-mc.com</code><button type="button" class="btn braise petit" data-copie="cendres-hg.one-mc.com" data-quoi="Adresse copiée">Copier</button></div></div>
+      <div class="adresse pour-b"><p class="etq">Adresse du serveur</p>
+        <div class="champ"><code>109.238.10.59</code><button type="button" class="btn braise petit" data-copie="109.238.10.59" data-quoi="Adresse copiée">Copier</button></div>
+        <div class="champ port"><span class="etq">Port</span><code>2716</code><button type="button" class="btn braise petit" data-copie="2716" data-quoi="Port copié">Copier</button></div></div>
+      <p class="aide pour-j">Dans Minecraft : Multijoueur, puis Ajouter un serveur. <a class="lien" href="#rejoindre">Voir les 3 étapes</a></p>
+      <p class="aide pour-b">Dans Minecraft : Jouer, onglet Serveurs, puis Ajouter un serveur. <a class="lien" href="#rejoindre">Voir les 3 étapes</a></p>
+    </div>
+  </section>
 
+  <h2 class="vh">Pourquoi Cendres MC</h2>
   <section class="raisons revele" id="pourquoi" aria-label="Pourquoi Cendres MC">
     <div class="raison"><img class="px" src="img/tetes/skeleton.webp" alt=""><h3>Jamais seul</h3><p>Les tributs jouent comme de vrais joueurs et prennent les places libres.</p></div>
     <div class="raison"><img class="px" src="img/objets/filled_map.png" alt=""><h3>Tous ensemble</h3><p>PC, téléphone, tablette : Java et Bedrock dans les mêmes parties.</p></div>
