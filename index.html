@@ -112,12 +112,6 @@ h2 em{font-style:normal;color:var(--braise)}
 .tete-section p{max-width:440px;color:var(--doux);font-size:19px}
 
 /* Quatre raisons */
-.raisons{max-width:1240px;margin:0 auto;padding:44px 0 0;display:grid;grid-template-columns:repeat(4,1fr)}
-.raison{padding:4px 28px;border-left:1.5px solid var(--trait)}
-.raison:first-child{border-left:0;padding-left:0}
-.raison img{width:44px;height:44px}
-.raison h3{font:400 26px/1.1 var(--titre);text-transform:uppercase;letter-spacing:.02em;margin-top:12px}
-.raison p{font-size:17px;color:var(--doux);margin-top:6px;line-height:1.42}
 
 /* Rejoindre */
 .venir{display:grid;grid-template-columns:1.12fr .88fr;gap:44px;align-items:start}
@@ -129,32 +123,11 @@ h2 em{font-style:normal;color:var(--braise)}
 .etapes p{color:var(--doux);font-size:17px;margin-top:3px}
 .etapes .champ{max-width:470px;margin-top:12px}
 .notes{color:var(--faible);font-size:15.5px;margin-top:14px;line-height:1.5}
-.arrivee{border:1.5px solid var(--trait);border-radius:30px;background:radial-gradient(ellipse 80% 60% at 50% 40%,#2A1D16,#14110F 80%);padding:30px 26px 26px;text-align:center}
-.arrivee img{margin:0 auto;border-radius:18px;filter:drop-shadow(0 20px 22px rgba(0,0,0,.55))}
-.arrivee h3{font:400 30px/1.1 var(--titre);text-transform:uppercase;margin-top:18px}
-.arrivee p{color:var(--doux);font-size:17px;margin-top:6px}
-.arrivee .salles{margin-top:22px;padding-top:20px;border-top:1.5px solid var(--trait)}
-.salles-images{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.salles-images img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:14px;filter:drop-shadow(0 12px 14px rgba(0,0,0,.5))}
-.arrivee h4{font:400 22px/1.1 var(--titre);text-transform:uppercase;margin-top:14px;color:var(--or)}
-.arrivee .salles p{font-size:16px}
 
 /* Participer */
 .atelier{margin-top:96px;border-radius:36px;background:#15110F;border:1.5px solid var(--trait);padding:64px 56px;display:grid;grid-template-columns:1fr 1.08fr;gap:56px;align-items:start}
 .atelier h2{font-size:64px;margin-top:10px}
 .atelier .intro{color:#D9CFC1;font-size:20px;margin-top:18px;max-width:500px}
-.route{border-radius:28px;background:var(--noir);border:1.5px solid var(--trait);padding:26px}
-.route header{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
-.route header h3{font:400 30px/1 var(--titre);text-transform:uppercase}
-.route header span{font:400 19px/1 var(--pixel);color:var(--faible)}
-.colonnes{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px}
-.col h4{font-size:14px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;display:flex;align-items:center;gap:8px;color:var(--doux)}
-.col h4::before{content:"";width:11px;height:11px;border:2px solid var(--faible)}
-.col.a h4{color:var(--os)}.col.a h4::before{background:var(--braise);border-color:var(--braise)}
-.col.b h4::before{border-color:var(--or)}
-.col ul{list-style:none;display:grid;gap:8px;margin-top:12px}
-.col li{padding:12px 14px;border-radius:14px;background:var(--cadre);font-size:16px;line-height:1.35;color:#E6DCCD}
-.col.a li{background:#2A1810;border:1.5px solid #5A2814}
 
 /* La légende */
 .legende{max-width:1240px;margin:0 auto;padding:104px 0 8px;display:grid;grid-template-columns:260px 1fr;gap:56px;align-items:center}
@@ -240,9 +213,6 @@ h2 em{font-style:normal;color:var(--braise)}
   .champ code,.etapes .champ code{font-size:25px}
   .choix .large{display:none}
   .sur .large{display:none}
-  .raisons{grid-template-columns:1fr 1fr;gap:26px 0;padding:36px 4px 0}
-  .raison{padding:0 0 0 16px}.raison:nth-child(odd){border-left:0;padding:0 16px 0 0}
-  .raison h3{font-size:22px}.raison p{font-size:15.5px}
   .section{padding:64px 4px 0}
   .tete-section{flex-direction:column;align-items:flex-start;gap:12px;margin-bottom:24px}
   h2{font-size:46px}
@@ -250,10 +220,8 @@ h2 em{font-style:normal;color:var(--braise)}
   .venir{grid-template-columns:1fr;gap:26px}
   .etapes li{grid-template-columns:54px 1fr}.etapes li>b{font-size:48px}
   .etapes h3{font-size:19px}
-  .route{padding:18px;border-radius:22px}
   .atelier{margin-top:64px;border-radius:26px;padding:30px 16px 18px;gap:26px}
   .atelier h2{font-size:42px}
-  .colonnes{grid-template-columns:1fr;gap:18px}
   .legende{grid-template-columns:1fr;gap:18px;padding:64px 4px 0;text-align:left}
   .legende img{width:168px;height:168px}
   .legende p{font-size:21px}.legende .devise{font-size:38px}
@@ -290,18 +258,6 @@ h2 em{font-style:normal;color:var(--braise)}
 }
 
 /* ------------------------------------------------------------------ Les jeux, en onglets */
-.onglets-jeux{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-bottom:14px}
-.onglets-jeux button{position:relative;display:flex;align-items:center;gap:12px;min-height:78px;padding:12px 16px 12px 14px;border-radius:22px;background:var(--cadre);border:1.5px solid var(--trait);text-align:left;color:var(--doux);transition:background .2s ease,border-color .2s ease,transform .15s ease}
-.onglets-jeux button:hover{border-color:#5A4A3E;transform:translateY(-2px)}
-.onglets-jeux img{width:40px;height:40px;flex:none}
-.onglets-jeux b{display:block;font:400 23px/1 var(--titre);text-transform:uppercase;letter-spacing:.01em;color:var(--os)}
-.onglets-jeux small{display:block;font-size:14.5px;font-weight:600;margin-top:4px}
-.onglets-jeux button[aria-selected="true"]{background:linear-gradient(180deg,#33190F,#1E130E);border-color:var(--braise);box-shadow:inset 0 -4px 0 var(--braise);color:#F4C9A8}
-.onglets-jeux .mystere{border-style:dashed;background:#110F0D}
-.onglets-jeux .mystere b{color:var(--doux)}
-.onglets-jeux .mystere[aria-selected="true"]{background:#1B1714;border-color:var(--doux);box-shadow:inset 0 -4px 0 var(--doux)}
-.compte{position:absolute;top:10px;right:12px;display:inline-flex;align-items:center;gap:6px;font:400 19px/1 var(--pixel);font-style:normal;color:#9BE7A6}
-.compte.calme{color:var(--faible)}
 
 [hidden]{display:none !important}
 html.js .panneau:not(.on){display:none}
@@ -317,10 +273,10 @@ html.js .panneau:not(.on){display:none}
 .affiche.braise .nom-jeu{color:#FFF3E4}
 .pitch{font-size:22px;line-height:1.42;color:#EDE4D6;margin-top:14px;max-width:540px}
 .pitch b{color:#fff;font-weight:700}
-.direct{display:inline-flex;align-items:center;gap:9px;margin-top:16px;min-height:38px;padding:6px 14px;border-radius:12px;background:rgba(14,12,11,.72);border:1.5px solid rgba(241,233,220,.14);font-weight:600;font-size:16px}
+.direct{display:inline-flex;align-items:center;gap:9px;margin-top:16px;font-weight:600;font-size:16px}
 .direct[hidden]{display:none}
 .faits{list-style:none;display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
-.faits li{display:flex;align-items:center;gap:11px;padding:9px 16px 9px 10px;border-radius:16px;background:rgba(14,12,11,.7);border:1.5px solid rgba(241,233,220,.13);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.faits li{display:flex;align-items:center;gap:11px;padding:0 22px 0 0;margin-right:22px;box-shadow:inset -1px 0 0 rgba(241,233,220,.2);border-radius:0 !important}
 .faits img{width:32px;height:32px;flex:none}
 .faits b{display:block;font-size:16px;font-weight:700;color:var(--os)}
 .faits span{font-size:14.5px;line-height:1.25;color:var(--doux)}
@@ -330,32 +286,18 @@ html.js .panneau:not(.on){display:none}
 .affiche.ciel{background:radial-gradient(ellipse 55% 85% at 80% 50%,#1D3346,#111518 72%)}
 .grande-icone{position:absolute;right:8%;top:50%;width:min(300px,34%);height:auto;transform:translateY(-50%);filter:drop-shadow(0 0 50px rgba(226,82,43,.35))}
 .affiche.ciel .grande-icone{filter:drop-shadow(0 0 50px rgba(120,190,255,.3))}
-.affiche.mystere{min-height:380px;border-style:dashed;border-color:#4A4038;background:radial-gradient(ellipse 60% 90% at 78% 50%,#241A14,#110F0D 70%)}
-.affiche.mystere::before{display:none}
-.affiche.mystere .nom-jeu{color:var(--doux)}
-.point-q{position:absolute;right:9%;top:50%;transform:translateY(-50%);font:400 300px/1 var(--titre);color:#2E2824;text-shadow:0 0 60px rgba(226,82,43,.18)}
 @media (prefers-reduced-motion:no-preference){
-  .point-q{animation:vacille 4s ease-in-out infinite}
   .panneau.entre .fond-jeu{animation:recule 1.4s cubic-bezier(.2,.8,.2,1) both}
   .panneau.entre .affiche-texte>*{animation:monte .7s cubic-bezier(.2,.8,.2,1) both}
   .panneau.entre .affiche-texte>:nth-child(2){animation-delay:.07s}
   .panneau.entre .affiche-texte>:nth-child(3){animation-delay:.14s}
   .panneau.entre .affiche-texte>:nth-child(n+4){animation-delay:.21s}
-  .panneau.entre .etapes-jeu li,.panneau.entre .carte-survie{animation:monte .7s .18s cubic-bezier(.2,.8,.2,1) both}
-  .panneau.entre .etapes-jeu li:nth-child(2){animation-delay:.26s}
-  .panneau.entre .etapes-jeu li:nth-child(3){animation-delay:.34s}
 }
 @keyframes recule{from{transform:scale(1.08);filter:brightness(.6)}to{transform:none;filter:none}}
-@keyframes vacille{0%,100%{color:#2E2824}50%{color:#3D332D;text-shadow:0 0 80px rgba(226,82,43,.3)}}
 
-.etapes-jeu{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
-.etapes-jeu li{display:grid;grid-template-columns:48px minmax(0,1fr);gap:14px;align-items:center;padding:18px 20px 18px 16px;border-radius:22px;background:var(--cadre);border:1.5px solid var(--trait)}
-.etapes-jeu img{width:46px;height:46px}
-.etapes-jeu b{display:block;font:400 25px/1.05 var(--titre);text-transform:uppercase;letter-spacing:.01em}
-.etapes-jeu span{display:block;color:var(--doux);font-size:16px;line-height:1.38;margin-top:4px}
 
 /* La carte de la survie */
-.carte-survie{margin-top:12px;padding:22px;border-radius:30px;background:var(--cadre);border:1.5px solid var(--trait)}
+.carte-survie{margin-top:28px}
 .carte-tete{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:16px}
 .carte-tete h4{font:400 34px/1 var(--titre);text-transform:uppercase;letter-spacing:.01em}
 .carte-tete p{color:var(--doux);font-size:16px;margin-top:6px;max-width:600px}
@@ -416,7 +358,7 @@ html.js .panneau:not(.on){display:none}
 .discret{margin-top:18px}
 .astuce code{font:400 20px/1 var(--pixel);color:var(--or-clair)}
 
-.planning{display:flex;flex-direction:column;border-radius:28px;background:var(--noir);border:1.5px solid var(--trait);padding:28px}
+.planning{display:flex;flex-direction:column}
 .planning header{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
 .planning header h3{font:400 34px/1 var(--titre);text-transform:uppercase}
 .planning header span{font:400 19px/1 var(--pixel);color:var(--faible)}
@@ -428,28 +370,20 @@ html.js .panneau:not(.on){display:none}
 .grille .h{font-size:14px;font-weight:700;color:var(--doux);line-height:1.15}
 .cellule{display:flex;align-items:center;justify-content:center;height:80px;border-radius:14px;background:var(--cadre);border:1.5px solid var(--trait);font:400 30px/1 var(--titre);color:#4A4038}
 .cellule.n1{background:#2A1810;border-color:#5A2814;color:#F1E9DC}
-.cellule.n2{background:#8A3114;border-color:#C2471D;color:#fff;box-shadow:0 0 22px rgba(226,82,43,.28)}
-.cellule.n4{background:var(--braise);border-color:#FF7A4F;color:#fff;box-shadow:0 0 30px rgba(226,82,43,.45)}
+.cellule.n2{background:#8A3114;border-color:#C2471D;color:#fff}
+.cellule.n4{background:var(--braise);border-color:#FF7A4F;color:#fff}
 .cellule.rien{background:transparent;border-color:transparent;color:transparent;position:relative}.cellule.rien::before{content:"";width:14px;height:3px;border-radius:2px;background:#3A322C}
 .cellule.passe{opacity:.35}
 .planning-meilleur{margin-top:18px;font-size:18px;color:#E6DCCD}
 .planning-meilleur b{color:var(--or)}
-.route-section{padding-top:22px}
+.route-section{padding-top:64px}
 
 @media (max-width:1100px){
-  .onglets-jeux{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .onglets-jeux button{flex-direction:column;align-items:flex-start;gap:8px}
   .nom-jeu{font-size:96px}
   .atelier{grid-template-columns:1fr}
 }
 @media (max-width:760px){
   .enligne{height:32px;font-size:13px;padding:0 11px}
-  .onglets-jeux{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -16px 12px;padding:2px 16px 6px;gap:8px}
-  .onglets-jeux::-webkit-scrollbar{display:none}
-  .onglets-jeux button{flex:0 0 auto;min-width:150px;scroll-snap-align:start;flex-direction:row;align-items:center;min-height:66px;padding:10px 14px 10px 10px;border-radius:18px}
-  .onglets-jeux img{width:32px;height:32px}
-  .onglets-jeux b{font-size:22px}
-  .onglets-jeux .compte{position:static;margin-left:4px}
   .affiche{flex-direction:column;align-items:stretch;justify-content:flex-end;min-height:0;border-radius:26px}
   .fond-jeu{position:relative;height:230px;z-index:-2;object-position:60% 50%}
   .affiche::before{background:linear-gradient(0deg,#14110F 0%,#14110F calc(100% - 232px),rgba(20,17,15,.4) calc(100% - 170px),rgba(20,17,15,0) calc(100% - 110px)) !important}
@@ -458,17 +392,9 @@ html.js .panneau:not(.on){display:none}
   .nom-jeu{font-size:64px;margin-top:8px}
   .pitch{font-size:18px}
   .faits{flex-direction:column;gap:8px;margin-top:18px}
-  .faits li{padding:8px 12px 8px 8px}
-  .affiche.mystere{min-height:300px;justify-content:center}
-  .affiche.mystere .affiche-texte{margin-top:0;padding-top:28px}
-  .point-q{font-size:200px;right:2%;top:30%}
   .affiche.sans-photo{min-height:0;padding-top:150px}
   .affiche.sans-photo .affiche-texte{margin-top:0}
   .grande-icone{top:24px;right:50%;width:110px;transform:translateX(50%)}
-  .etapes-jeu{grid-template-columns:1fr;gap:8px}
-  .etapes-jeu li{padding:14px 16px 14px 12px;border-radius:20px}
-  .etapes-jeu b{font-size:22px}
-  .carte-survie{padding:14px;border-radius:24px}
   .carte-tete{flex-direction:column;align-items:flex-start;gap:10px}
   .carte-tete h4{font-size:28px}
   .carte-info{flex-direction:row;gap:14px;font-size:18px}
@@ -479,7 +405,6 @@ html.js .panneau:not(.on){display:none}
   .semaine-choix .h,.grille .h{font-size:13.5px;hyphens:auto}
   .case span,.semaine-choix .rien{height:44px;border-radius:10px}
   .cellule{height:52px;border-radius:10px;font-size:24px}
-  .planning{padding:18px;border-radius:22px}
   .planning header h3{font-size:28px}
 }
 
@@ -504,7 +429,7 @@ body.barre-vue .toast{top:84px}
   .barre .court{display:inline}.barre .long{display:none}
 }
 @media (prefers-reduced-motion:reduce){.barre{transition:none}}
-.note-jeu{margin-top:12px;padding:14px 18px;border-radius:18px;background:var(--cadre);border:1.5px dashed var(--trait);color:var(--doux);font-size:16px}
+.note-jeu{margin-top:22px;padding:14px 0 0;box-shadow:inset 0 1px 0 var(--basalte-trait);border-radius:0 !important;color:var(--doux);font-size:16px}
 .note-jeu b{color:var(--os)}
 /* le chapeau du Î ne touche pas la ligne du dessus */
 #jeu-iles-de-cendre .nom-jeu{margin-top:calc(12px + .16em)}
@@ -512,7 +437,7 @@ body.barre-vue .toast{top:84px}
 /* ==== Style « braise et basalte » (essai du 23/12, mis en ligne avec l'accord de Simon le 23/12) ====
    Direction artistique : https://claude.ai/artifact/KYhqhVMgqX6cUfC5HhG78Y
    Une seule lumière chaude, coins vifs, pas de verre flou, pas de pastilles, une vraie image du serveur. */
-:root{--basalte:#1E1C20;--basalte-trait:#34313A;--crepuscule:#2A2140;--braise-vive:#FF7A3D;--lilas:#9A86B8}
+:root{--fissure:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 960 40%22 preserveAspectRatio=%22none%22%3E%3Cpath d=%22M0,18.4 L22,26.2 L52,32.4 L74,31.4 L104,33.2 L134,25.6 L146,33.2 L176,31.8 L216,32.8 L228,25.2 L250,22.2 L262,14.2 L292,19.6 L332,23.6 L340,26.8 L362,23.8 L402,29.8 L432,31.6 L444,30.8 L452,32.8 L482,24.8 L490,15.6 L502,9.6 L532,5.2 L554,3.6 L576,5.6 L588,8.8 L600,13.2 L616,11.4 L624,13.8 L632,14.4 L672,12.2 L694,13.8 L702,17.8 L718,13.6 L730,14.8 L746,6.8 L754,11.2 L762,10.2 L770,16.8 L786,15.8 L794,6.6 L834,4.4 L846,5.2 L854,2.8 L876,8.4 L898,7.4 L906,8.6 L946,5.2 L960,5.2 L960,6.8 L946,6.8 L906,13.4 L898,10.6 L876,11.6 L854,9.2 L846,6.8 L834,7.6 L794,11.4 L786,18.2 L770,19.2 L762,11.8 L754,12.8 L746,13.2 L730,21.2 L718,18.4 L702,20.2 L694,16.2 L672,13.8 L632,17.6 L624,20.2 L616,14.6 L600,14.8 L588,11.2 L576,10.4 L554,8.4 L532,6.8 L502,14.4 L490,20.4 L482,27.2 L452,35.2 L444,37.2 L432,36.4 L402,32.2 L362,30.2 L340,29.2 L332,28.4 L292,24.4 L262,15.8 L250,23.8 L228,26.8 L216,35.2 L176,34.2 L146,34.8 L134,30.4 L104,34.8 L74,34.6 L52,35.6 L22,27.8 L0,21.6 Z%22 fill=%22%23FF7A3D%22/%3E%3Cpath d=%22M104,34 l7,-9 l9,-2 M332,26 l11,9 l7,-5 M502,12 l8,6 l9,-4 M672,13 l9,-10 l5,-3%22 fill=%22none%22 stroke=%22%23E2522B%22 stroke-width=%221.5%22/%3E%3C/svg%3E");--basalte:#1E1C20;--basalte-trait:#34313A;--crepuscule:#2A2140;--braise-vive:#FF7A3D;--lilas:#9A86B8}
 .page *,.page *::before,.page *::after{border-radius:2px !important}
 .page img,.page canvas,.hero{border-radius:0 !important}
 .enligne::before,.compte::before,.direct::before{border-radius:50% !important}
@@ -543,7 +468,7 @@ p,li{text-wrap:pretty}
 .champ{background:none;border:0;box-shadow:inset 0 -2px 0 var(--basalte-trait);padding:6px 0 10px}
 .champ code{min-width:0}
 /* la fissure de braise : la rive entre l'image et la page */
-.fissure{position:relative;z-index:2;height:34px;margin:-17px calc(50% - 50vw) 0;background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 960 40%22 preserveAspectRatio=%22none%22%3E%3Cpath d=%22M0,18.4 L22,26.2 L52,32.4 L74,31.4 L104,33.2 L134,25.6 L146,33.2 L176,31.8 L216,32.8 L228,25.2 L250,22.2 L262,14.2 L292,19.6 L332,23.6 L340,26.8 L362,23.8 L402,29.8 L432,31.6 L444,30.8 L452,32.8 L482,24.8 L490,15.6 L502,9.6 L532,5.2 L554,3.6 L576,5.6 L588,8.8 L600,13.2 L616,11.4 L624,13.8 L632,14.4 L672,12.2 L694,13.8 L702,17.8 L718,13.6 L730,14.8 L746,6.8 L754,11.2 L762,10.2 L770,16.8 L786,15.8 L794,6.6 L834,4.4 L846,5.2 L854,2.8 L876,8.4 L898,7.4 L906,8.6 L946,5.2 L960,5.2 L960,6.8 L946,6.8 L906,13.4 L898,10.6 L876,11.6 L854,9.2 L846,6.8 L834,7.6 L794,11.4 L786,18.2 L770,19.2 L762,11.8 L754,12.8 L746,13.2 L730,21.2 L718,18.4 L702,20.2 L694,16.2 L672,13.8 L632,17.6 L624,20.2 L616,14.6 L600,14.8 L588,11.2 L576,10.4 L554,8.4 L532,6.8 L502,14.4 L490,20.4 L482,27.2 L452,35.2 L444,37.2 L432,36.4 L402,32.2 L362,30.2 L340,29.2 L332,28.4 L292,24.4 L262,15.8 L250,23.8 L228,26.8 L216,35.2 L176,34.2 L146,34.8 L134,30.4 L104,34.8 L74,34.6 L52,35.6 L22,27.8 L0,21.6 Z%22 fill=%22%23FF7A3D%22/%3E%3Cpath d=%22M104,34 l7,-9 l9,-2 M332,26 l11,9 l7,-5 M502,12 l8,6 l9,-4 M672,13 l9,-10 l5,-3%22 fill=%22none%22 stroke=%22%23E2522B%22 stroke-width=%221.5%22/%3E%3C/svg%3E") center/100% 100% no-repeat;filter:drop-shadow(0 0 5px rgba(255,122,61,.65))}
+.fissure{position:relative;z-index:2;height:34px;margin:-17px calc(50% - 50vw) 0;background:var(--fissure) center/100% 100% no-repeat;filter:drop-shadow(0 0 5px rgba(255,122,61,.65))}
 @media (max-width:760px){
   .hero{height:82svh;min-height:620px}
   .hero .fond{object-position:74% 40%}
@@ -573,7 +498,202 @@ p,li{text-wrap:pretty}
 .sous{max-width:520px}
 /* les traits d'un seul côté restent droits (sinon ils lisent comme des onglets) */
 .raison,.champ,summary.lien,.pastilles a{border-radius:0 !important}
-.planning{background:none;border:0;padding:0}
+
+
+/* ==== Refonte du 23/12 : « le site se parcourt comme le hall » ====
+   Moins de choses à la fois : un plan du hall pour choisir son jeu, un seul texte affiché par bloc (« pas »),
+   un schéma animé par jeu qui montre la règle. Tout s'arrête si l'appareil demande moins d'animations. */
+
+/* --- « pas » : plusieurs titres, un seul texte à la fois */
+.pas-tetes{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
+.pas-tetes button{position:relative;display:flex;align-items:center;gap:10px;min-height:56px;padding:10px 14px 12px 0;text-align:left;color:var(--doux);box-shadow:inset 0 -2px 0 var(--basalte-trait);border-radius:0 !important;transition:color .2s ease}
+.pas-tetes button:hover{color:var(--os)}
+.pas-tetes button b{font:400 21px/1.08 var(--titre);text-transform:uppercase;letter-spacing:.02em}
+.pas-tetes button img{width:32px;height:32px;flex:none}
+.pas-tetes button i{font:400 22px/1 var(--pixel);font-style:normal;color:var(--faible)}
+.pas-tetes button::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--braise-vive);transform:scaleX(0);transform-origin:0 50%;border-radius:0 !important}
+.pas.pret .pas-tetes button[aria-selected="true"]{color:var(--os)}
+.pas.pret .pas-tetes button[aria-selected="true"] i{color:var(--or)}
+.pas.pret .pas-tetes button[aria-selected="true"]::after{transform:scaleX(1)}
+.pas-titre{font-weight:300;font-size:14px;letter-spacing:.42em;text-transform:uppercase;color:var(--doux);margin-bottom:4px}
+.pas-corps p{font-size:19px;line-height:1.45;color:#E6DCCD;padding-top:16px;max-width:600px}
+.pas.pret .pas-corps{display:grid}
+.pas.pret .pas-corps>*{grid-area:1/1;opacity:0;visibility:hidden}
+.pas.pret .pas-corps>.on{opacity:1;visibility:visible}
+@media (prefers-reduced-motion:no-preference){
+  .pas.pret .pas-corps>*{transform:translateY(8px);transition:opacity .45s ease,transform .45s cubic-bezier(.2,.8,.2,1),visibility 0s .45s}
+  .pas.pret .pas-corps>.on{transform:none;transition-delay:0s}
+  .pas.court .pas-tetes button[aria-selected="true"]::after{animation:remplit 5.2s linear both}
+}
+@keyframes remplit{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+
+/* --- les quatre raisons : quatre titres, une phrase */
+.raisons{max-width:1240px;margin:0 auto;padding:40px 0 0}
+.raisons .pas-tetes button{min-height:64px}
+.raisons .pas-tetes button img{width:36px;height:36px}
+.raisons .pas-tetes button b{font-size:24px}
+.raisons .pas-corps p{font-size:21px;max-width:none}
+
+/* --- les jeux : le plan du hall à gauche, l'affiche du jeu à droite */
+.scene-jeux{display:grid;grid-template-columns:360px minmax(0,1fr);gap:52px;align-items:start}
+.rail{position:sticky;top:88px}
+.tete-rail p{color:var(--doux);font-size:17px;line-height:1.5;margin-top:14px}
+.panneaux{min-width:0}
+.hall-plan{position:relative;width:100%;max-width:360px;aspect-ratio:360/384;margin-top:22px}
+.ponts{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.pont{fill:none;stroke:#4A4550;stroke-width:2;stroke-dasharray:2 4;transition:stroke .3s ease}
+.braise-pont{fill:none;stroke:#FFD9A0;stroke-width:3;stroke-dasharray:14 86;stroke-dashoffset:14;opacity:0}
+.hall-plan[data-ici="ash-games"] .pont[data-vers="ash-games"],.hall-plan[data-ici="brez-wars"] .pont[data-vers="brez-wars"],.hall-plan[data-ici="flame-raid"] .pont[data-vers="flame-raid"],.hall-plan[data-ici="iles-de-cendre"] .pont[data-vers="iles-de-cendre"],.hall-plan[data-ici="mini-jeux"] .pont[data-vers="mini-jeux"],.hall-plan[data-ici="survie"] .pont[data-vers="survie"]{stroke:var(--braise);stroke-dasharray:none}
+.hall-plan[data-ici="ash-games"] .braise-pont[data-vers="ash-games"],.hall-plan[data-ici="brez-wars"] .braise-pont[data-vers="brez-wars"],.hall-plan[data-ici="flame-raid"] .braise-pont[data-vers="flame-raid"],.hall-plan[data-ici="iles-de-cendre"] .braise-pont[data-vers="iles-de-cendre"],.hall-plan[data-ici="mini-jeux"] .braise-pont[data-vers="mini-jeux"],.hall-plan[data-ici="survie"] .braise-pont[data-vers="survie"]{opacity:1}
+.dalle{fill:var(--dalle,#4A4550);transition:fill .25s ease}
+.dessous{fill:var(--roc,#232027)}
+.lueur{fill:var(--lueur,#70402A);transition:fill .25s ease}
+.arbre{position:absolute;left:50%;top:52.083%;transform:translate(-50%,-45px);display:flex;flex-direction:column;align-items:center;pointer-events:none;--dalle:#6B6470;--lueur:#FF9A4D}
+.cerisier{display:block;width:56px;height:45.5px;margin-bottom:-.5px}
+.arbre .roc{display:block;width:92px;height:34.5px}
+.arbre span,.village{position:absolute;white-space:nowrap;font:400 18px/1 var(--pixel);letter-spacing:.04em}
+.arbre span{right:calc(50% + 12px);top:-40px;color:var(--or-clair)}
+.village{left:calc(50% + 12px);top:65.6%;color:var(--doux);text-transform:uppercase}
+.ile{position:absolute;display:flex;flex-direction:column;align-items:center;width:104px;margin:-32px 0 0 -52px;padding-bottom:4px;color:var(--doux);--dalle:#4A4550;--lueur:#70402A}
+.ile .flotte{display:flex;flex-direction:column;align-items:center}
+.ile .flotte img{width:30px;height:30px;margin-bottom:2px}
+.ile .roc{display:block;width:80px;height:30px;transition:filter .25s ease}
+.ile .nom b{display:block;margin-top:6px;font:400 17px/1 var(--titre);text-transform:uppercase;letter-spacing:.04em;text-align:center;color:#D9CFC1;transition:color .2s ease}
+.ile .nom small{display:none}
+.ile:hover{--dalle:var(--or)}
+.ile:hover .nom b{color:var(--os)}
+.ile[aria-selected="true"]{--dalle:var(--braise-vive);--lueur:#FFC27A}
+.ile[aria-selected="true"] .nom b{color:#fff}
+.ile[aria-selected="true"] .roc{filter:drop-shadow(0 0 9px rgba(255,122,61,.6))}
+.i-ash{left:50%;top:11.98%}
+.i-brez{left:15.556%;top:46.875%}
+.i-flame{left:84.444%;top:46.875%}
+.i-iles{left:15.556%;top:79.69%}
+.i-mini{left:50%;top:83.33%}
+.i-survie{left:84.444%;top:79.69%}
+.compte{position:absolute;top:-8px;right:0;display:inline-flex;align-items:center;gap:5px;font:400 18px/1 var(--pixel);font-style:normal;color:#9BE7A6}
+.compte.calme{color:var(--faible)}
+@media (prefers-reduced-motion:no-preference){
+.hall-plan[data-ici="ash-games"] .braise-pont[data-vers="ash-games"],.hall-plan[data-ici="brez-wars"] .braise-pont[data-vers="brez-wars"],.hall-plan[data-ici="flame-raid"] .braise-pont[data-vers="flame-raid"],.hall-plan[data-ici="iles-de-cendre"] .braise-pont[data-vers="iles-de-cendre"],.hall-plan[data-ici="mini-jeux"] .braise-pont[data-vers="mini-jeux"],.hall-plan[data-ici="survie"] .braise-pont[data-vers="survie"]{animation:court-pont 1.9s linear infinite}
+  .ile .flotte{animation:flotte 6.5s ease-in-out infinite}
+  .i-brez .flotte{animation-delay:-1.3s}.i-flame .flotte{animation-delay:-3.1s}.i-iles .flotte{animation-delay:-4.4s}.i-mini .flotte{animation-delay:-2.2s}.i-survie .flotte{animation-delay:-5.3s}
+  .hall-plan.hors .braise-pont,.hall-plan.hors .flotte{animation-play-state:paused}
+}
+@keyframes court-pont{from{stroke-dashoffset:14}to{stroke-dashoffset:-86}}
+@keyframes flotte{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+
+/* --- l'affiche d'un jeu : l'image respire, les trois faits sur une ligne sans cadre */
+.affiche{min-height:540px}
+.nom-jeu{font-size:clamp(64px,7.2vw,104px)}
+.faits{gap:0;margin-top:26px;padding-top:16px;box-shadow:inset 0 1px 0 rgba(241,233,220,.26)}
+.faits li:last-child{box-shadow:none;margin-right:0;padding-right:0}
+.faits span{color:#D9CFC1}
+@keyframes recule{from{transform:scale(1.1);filter:brightness(.6)}to{transform:scale(1.02);filter:none}}
+@keyframes derive{from{transform:scale(1.02) translate3d(0,0,0)}to{transform:scale(1.1) translate3d(-1.2%,-1%,0)}}
+@media (prefers-reduced-motion:no-preference){
+  html.js .panneau.on .fond-jeu{animation:derive 26s ease-in-out infinite alternate}
+  html.js .panneau.entre .fond-jeu{animation:recule 1.4s cubic-bezier(.2,.8,.2,1) both,derive 26s 1.4s ease-in-out infinite alternate}
+  .panneau.entre .temps{animation:monte .7s .2s cubic-bezier(.2,.8,.2,1) both}
+}
+
+/* --- sous l'affiche : le schéma animé de la règle, et les trois temps d'une partie */
+.temps{display:grid;grid-template-columns:270px minmax(0,1fr);gap:40px;align-items:start;margin-top:28px}
+.temps.sans-schema{grid-template-columns:minmax(0,1fr)}
+.schema{margin:0}
+.schema svg{display:block;width:100%;height:auto;border-radius:0 !important;box-shadow:inset 0 0 0 1px var(--basalte-trait)}
+.schema figcaption{margin-top:10px;font:400 19px/1.15 var(--pixel);letter-spacing:.02em;color:var(--or)}
+.schema .terrain{fill:#3B3734}
+.schema .zone{fill:#141215;stroke:var(--braise-vive);stroke-width:2}
+.schema .t{fill:var(--os)}
+.schema .toi,.schema .or{fill:var(--or)}
+.schema .gagne{fill:none;stroke:var(--or);stroke-width:1.5}
+.schema .trait{fill:none;stroke:#57515E;stroke-width:1.5}
+.schema .tiret{stroke-dasharray:3 4}
+.schema .fond-trait{stroke:#34313A}
+.schema .toi-trait{stroke:var(--or)}
+.schema .fort{fill:#2A2630;stroke:var(--os);stroke-width:1.5}
+.schema .fort.eux{stroke:var(--braise)}
+.schema .feu{fill:var(--braise-vive)}
+.schema .eau{fill:var(--os)}
+.schema .ile-qui-grandit{fill:#2A2630;stroke:var(--braise-vive);stroke-width:2}
+.schema .mesure{font:400 17px/1 var(--pixel);fill:var(--or-clair)}
+.pas.six .pas-tetes button{flex-direction:column;align-items:flex-start;gap:6px;padding-right:10px}
+.pas.six .pas-tetes button b{font-size:18px}
+.carte-boite{height:560px}
+
+/* --- rejoindre : ce que tu vois en arrivant, une image à la fois */
+.arrivee{margin:0}
+.arrivee figure{margin:0}
+.arrivee img{width:100%;aspect-ratio:16/10;object-fit:cover}
+.arrivee figcaption{padding-top:16px}
+.arrivee h3{font:400 30px/1.1 var(--titre);text-transform:uppercase}
+.arrivee p{color:var(--doux);font-size:17px;line-height:1.45;margin-top:6px;padding:0}
+.arrivee .pas-tetes{margin-top:16px}
+.arrivee .pas-tetes button{min-height:48px;padding:8px 10px 10px 0}
+.arrivee .pas-tetes button b{font-size:17px}
+.arrivee figure+figure{margin-top:24px}
+.arrivee.pret figure+figure{margin-top:0}
+
+/* --- la feuille de route : trois moments sur une ligne, un seul ouvert */
+.route{padding:0;background:none;border:0}
+.route header{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:26px}
+.route header h3{font:400 34px/1 var(--titre);text-transform:uppercase}
+.route header span{font:400 19px/1 var(--pixel);color:var(--faible)}
+.chemin .pas-tetes button{min-height:56px;padding:22px 14px 8px 0;box-shadow:inset 0 2px 0 var(--basalte-trait)}
+.chemin .pas-tetes button::after{top:0;bottom:auto}
+.chemin .pas-tetes button::before{content:"";position:absolute;z-index:1;left:0;top:-5px;width:12px;height:12px;background:var(--noir);box-shadow:inset 0 0 0 2px var(--faible);border-radius:0 !important}
+.chemin.pret .pas-tetes button[aria-selected="true"]::before{background:var(--braise-vive);box-shadow:none}
+.chemin h4{font-size:14px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--doux);margin-top:18px}
+.chemin.pret h4{display:none}
+.chemin ul{list-style:none;display:flex;flex-wrap:wrap;gap:10px 34px;padding-top:18px}
+.chemin li{position:relative;padding-left:18px;font-size:18px;line-height:1.4;color:#E6DCCD}
+.chemin li::before{content:"";position:absolute;left:0;top:.52em;width:7px;height:7px;background:var(--braise);border-radius:0 !important}
+
+/* --- la fissure : un éclat de lumière la parcourt de temps en temps */
+.fissure::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,226,176,0),#FFE2B0 50%,rgba(255,226,176,0)) -40% 0/20% 100% no-repeat;-webkit-mask:var(--fissure) center/100% 100% no-repeat;mask:var(--fissure) center/100% 100% no-repeat;border-radius:0 !important}
+@media (prefers-reduced-motion:no-preference){.fissure::after{animation:eclat 8s ease-in-out 1.5s infinite}}
+@keyframes eclat{0%{background-position:-40% 0}45%,100%{background-position:140% 0}}
+
+@media (max-width:1100px){
+  .scene-jeux{grid-template-columns:minmax(0,1fr);gap:30px}
+  .rail{position:static}
+  .hall-plan{margin:22px auto 0}
+}
+@media (max-width:760px){
+  .raisons{padding:30px 4px 0}
+  .raisons .pas-tetes{grid-auto-flow:row;grid-template-columns:1fr 1fr;column-gap:14px}
+  .raisons .pas-tetes button{min-height:56px}
+  .raisons .pas-tetes button img{width:30px;height:30px}
+  .raisons .pas-tetes button b{font-size:20px}
+  .raisons .pas-corps p{font-size:18px}
+  .tete-rail p{font-size:17px}
+  .ile{width:96px;margin-left:-48px}
+  .ile .nom b{font-size:16px}
+  .affiche{min-height:0}
+  .faits{flex-direction:column;gap:10px;margin-top:18px;padding-top:14px}
+  .faits li{box-shadow:none;margin:0;padding:0}
+  .faits img{width:26px;height:26px}
+  .faits b{display:inline;margin-right:6px}
+  .temps{grid-template-columns:minmax(0,1fr);gap:22px;margin-top:22px}
+  .schema{display:grid;grid-template-columns:150px minmax(0,1fr);gap:14px;align-items:center}
+  .schema figcaption{margin:0;font-size:20px}
+  .pas-tetes button b{font-size:17px}
+  .pas.trois .pas-tetes button{flex-direction:column;align-items:flex-start;gap:6px;padding-right:8px}
+  .pas.trois .pas-tetes button i{display:none}
+  .pas.trois .pas-tetes button img,.pas.six .pas-tetes button img{width:28px;height:28px}
+  .pas.six .pas-tetes{grid-auto-flow:row;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:10px}
+  .pas.six .pas-tetes button b{font-size:16px}
+  .pas-corps p{font-size:17.5px}
+  .carte-boite{height:440px}
+  .carte-info{flex-wrap:wrap;gap:4px 14px;white-space:normal}
+  .arrivee h3{font-size:26px}
+  .route header h3{font-size:28px}
+  .chemin .pas-tetes button b{font-size:16px}
+  .chemin ul{flex-direction:column;gap:8px}
+  .chemin li{font-size:17px}
+}
+/* l'ancre des îles de cendre mène en haut des jeux (l'onglet s'ouvre tout seul) */
+.ancre{display:block;height:0}
 </style>
 </head>
 <body>
@@ -2762,7 +2882,7 @@ p,li{text-wrap:pretty}
 </g>
 </svg></span></h1>
         <p class="accroche">Seul ou <em>entre potes</em> !</p>
-        <p class="sous">Trois grands jeux, ton île de cendre à faire grandir, des mini-jeux et une survie. Même seul, la partie est pleine : les tributs prennent les places libres.</p>
+        <p class="sous">Trois grands jeux, ton île à faire grandir, des mini-jeux et une survie. Même seul, la partie est pleine.</p>
       </div>
     </div>
   </header>
@@ -2782,25 +2902,56 @@ p,li{text-wrap:pretty}
   </section>
 
   <h2 class="vh">Pourquoi Cendres MC</h2>
-  <section class="raisons revele" id="pourquoi" aria-label="Pourquoi Cendres MC">
-    <div class="raison"><img class="px" src="img/tetes/skeleton.webp" alt=""><h3>Jamais seul</h3><p>Les tributs jouent comme de vrais joueurs et prennent les places libres.</p></div>
-    <div class="raison"><img class="px" src="img/objets/filled_map.png" alt=""><h3>Tous ensemble</h3><p>PC, téléphone, tablette : Java et Bedrock dans les mêmes parties.</p></div>
-    <div class="raison"><img class="px" src="img/objets/compass.png" alt=""><h3>Tout se clique</h3><p>De gros boutons et des tableaux, à la souris, au doigt ou à la manette.</p></div>
-    <div class="raison"><img class="px" src="img/objets/golden_apple.png" alt=""><h3>Gratuit</h3><p>Rien à acheter, aucun avantage payant. Les pièces se gagnent en jouant.</p></div>
+  <section class="raisons pas revele" id="pourquoi" aria-label="Pourquoi Cendres MC" data-pas="auto">
+    <div class="pas-tetes" aria-label="Pourquoi Cendres MC">
+      <button type="button"><img class="px" src="img/tetes/skeleton.webp" alt=""><b>Jamais seul</b></button>
+      <button type="button"><img class="px" src="img/objets/filled_map.png" alt=""><b>Tous ensemble</b></button>
+      <button type="button"><img class="px" src="img/objets/compass.png" alt=""><b>Tout se clique</b></button>
+      <button type="button"><img class="px" src="img/objets/golden_apple.png" alt=""><b>Gratuit</b></button>
+    </div>
+    <div class="pas-corps">
+      <p>Les tributs jouent comme de vrais joueurs et prennent les places libres.</p>
+      <p>PC, téléphone, tablette : Java et Bedrock dans les mêmes parties.</p>
+      <p>De gros boutons et des tableaux, à la souris, au doigt ou à la manette.</p>
+      <p>Rien à acheter, aucun avantage payant. Les pièces se gagnent en jouant.</p>
+    </div>
   </section>
 
   <!-- ====================================================================== LES JEUX, EN ONGLETS -->
+  <span id="iles-de-cendre" class="ancre" aria-hidden="true"></span>
   <section class="section jeux" id="jeux">
-    <div class="tete-section revele"><h2>Les <em>jeux</em></h2><p>Dans le hall, prends le pont de ton jeu. Tout se joue seul, ou à plusieurs dès 2 joueurs.</p></div>
-
-    <div class="onglets-jeux" role="tablist" aria-label="Les jeux">
-      <button type="button" role="tab" id="o-ash" aria-controls="jeu-ash-games" aria-selected="true" data-jeu="ash-games"><img class="px" src="img/icones/ash.svg" alt=""><span><b>Ash Games</b><small>Grand jeu</small></span><i class="compte" data-mode="ash" hidden></i></button>
-      <button type="button" role="tab" id="o-brez" aria-controls="jeu-brez-wars" aria-selected="false" tabindex="-1" data-jeu="brez-wars"><img class="px" src="img/icones/brez.svg" alt=""><span><b>Brez Wars</b><small>Grand jeu</small></span><i class="compte" data-mode="brez" hidden></i></button>
-      <button type="button" role="tab" id="o-flame" aria-controls="jeu-flame-raid" aria-selected="false" tabindex="-1" data-jeu="flame-raid"><img class="px" src="img/icones/flamme.svg" alt=""><span><b>Flame Raid</b><small>Grand jeu</small></span></button>
-      <button type="button" role="tab" id="o-iles" aria-controls="jeu-iles-de-cendre" aria-selected="false" tabindex="-1" data-jeu="iles-de-cendre"><img class="px" src="img/objets/oak_sapling.png" alt=""><span><b>Îles de cendre</b><small>Ton île</small></span></button>
-      <button type="button" role="tab" id="o-mini" aria-controls="jeu-mini-jeux" aria-selected="false" tabindex="-1" data-jeu="mini-jeux"><img class="px" src="img/icones/mini.svg" alt=""><span><b>Mini-jeux</b><small>En bonus</small></span><i class="compte" data-mode="mini" hidden></i></button>
-      <button type="button" role="tab" id="o-survie" aria-controls="jeu-survie" aria-selected="false" tabindex="-1" data-jeu="survie"><img class="px" src="img/icones/survie.svg" alt=""><span><b>Survie</b><small>Toujours ouverte</small></span><i class="compte" data-mode="survie" hidden></i></button>
+    <div class="scene-jeux">
+    <div class="rail">
+      <div class="tete-rail revele"><h2>Les <em>jeux</em></h2><p>Le site se parcourt comme le hall : tu arrives sous le cerisier, chaque pont mène à un jeu. Tout se joue seul, ou à plusieurs dès 2 joueurs.</p></div>
+      <div class="hall-plan revele" data-ici="ash-games">
+        <svg class="ponts" viewBox="0 0 360 384" aria-hidden="true">
+          <defs><symbol id="ile" viewBox="0 0 80 30"><rect class="dalle" width="80" height="5"/><path class="dessous" d="M4 5h72v5h-10v5h-10v5h-8v5h-6v5h-6v-5h-6v-5h-8v-5h-10v-5h-10z"/><path class="lueur" d="M20 11h3v3h-3zM52 12h3v3h-3zM38 19h3v3h-3z"/></symbol></defs>
+          <path class="pont" data-vers="ash-games" d="M180 150 L180 104"/>
+          <path class="pont" data-vers="brez-wars" d="M134 200 L98 182"/>
+          <path class="pont" data-vers="flame-raid" d="M226 200 L262 182"/>
+          <path class="pont" data-vers="iles-de-cendre" d="M180 228 L180 260 L98 306"/>
+          <path class="pont" data-vers="mini-jeux" d="M180 228 L180 288"/>
+          <path class="pont" data-vers="survie" d="M180 228 L180 260 L262 306"/>
+          <path class="braise-pont" data-vers="ash-games" pathLength="100" d="M180 150 L180 104"/>
+          <path class="braise-pont" data-vers="brez-wars" pathLength="100" d="M134 200 L98 182"/>
+          <path class="braise-pont" data-vers="flame-raid" pathLength="100" d="M226 200 L262 182"/>
+          <path class="braise-pont" data-vers="iles-de-cendre" pathLength="100" d="M180 228 L180 260 L98 306"/>
+          <path class="braise-pont" data-vers="mini-jeux" pathLength="100" d="M180 228 L180 288"/>
+          <path class="braise-pont" data-vers="survie" pathLength="100" d="M180 228 L180 260 L262 306"/>
+        </svg>
+        <div class="arbre" aria-hidden="true"><svg class="cerisier" viewBox="0 0 16 13" shape-rendering="crispEdges"><path fill="#B9779A" d="M5 0h5v1h3v1h1v2h2v3h-1v1h-3v1h-2v-1h-4v1h-2v-1h-3v-1h-1v-3h1v-2h2v-1h2z"/><path fill="#8E5676" d="M3 6h1v1h-1zM5 7h2v1h-2zM9 7h1v1h-1zM11 6h1v1h-1zM5 5h1v1h-1zM9 5h1v1h-1z"/><path fill="#E3A9C3" d="M6 1h2v1h-2zM3 3h2v1h-2zM10 2h2v1h-2zM8 4h2v1h-2z"/><path fill="#3B2B2E" d="M7 7h2v6h-2zM6 11h1v2h-1zM9 12h1v1h-1z"/><path fill="#FF9A4D" d="M4 9h1v1h-1zM12 8h1v1h-1zM10 10h1v1h-1z"/></svg><svg class="roc" viewBox="0 0 80 30"><use href="#ile"/></svg><span>Tu arrives ici</span></div>
+        <span class="village" aria-hidden="true">Le Village</span>
+        <div class="onglets-jeux" role="tablist" aria-label="Les jeux">
+        <button type="button" role="tab" id="o-ash" aria-controls="jeu-ash-games" aria-selected="true" data-jeu="ash-games" class="ile i-ash"><span class="flotte"><img class="px" src="img/icones/ash.svg" alt=""><svg class="roc" viewBox="0 0 80 30" aria-hidden="true"><use href="#ile"/></svg></span><span class="nom"><b>Ash Games</b><small>Grand jeu</small></span><i class="compte" data-mode="ash" hidden></i></button>
+        <button type="button" role="tab" id="o-brez" aria-controls="jeu-brez-wars" aria-selected="false" tabindex="-1" data-jeu="brez-wars" class="ile i-brez"><span class="flotte"><img class="px" src="img/icones/brez.svg" alt=""><svg class="roc" viewBox="0 0 80 30" aria-hidden="true"><use href="#ile"/></svg></span><span class="nom"><b>Brez Wars</b><small>Grand jeu</small></span><i class="compte" data-mode="brez" hidden></i></button>
+        <button type="button" role="tab" id="o-flame" aria-controls="jeu-flame-raid" aria-selected="false" tabindex="-1" data-jeu="flame-raid" class="ile i-flame"><span class="flotte"><img class="px" src="img/icones/flamme.svg" alt=""><svg class="roc" viewBox="0 0 80 30" aria-hidden="true"><use href="#ile"/></svg></span><span class="nom"><b>Flame Raid</b><small>Grand jeu</small></span></button>
+        <button type="button" role="tab" id="o-iles" aria-controls="jeu-iles-de-cendre" aria-selected="false" tabindex="-1" data-jeu="iles-de-cendre" class="ile i-iles"><span class="flotte"><img class="px" src="img/objets/oak_sapling.png" alt=""><svg class="roc" viewBox="0 0 80 30" aria-hidden="true"><use href="#ile"/></svg></span><span class="nom"><b>Îles de cendre</b><small>Ton île</small></span></button>
+        <button type="button" role="tab" id="o-mini" aria-controls="jeu-mini-jeux" aria-selected="false" tabindex="-1" data-jeu="mini-jeux" class="ile i-mini"><span class="flotte"><img class="px" src="img/icones/mini.svg" alt=""><svg class="roc" viewBox="0 0 80 30" aria-hidden="true"><use href="#ile"/></svg></span><span class="nom"><b>Mini-jeux</b><small>En bonus</small></span><i class="compte" data-mode="mini" hidden></i></button>
+        <button type="button" role="tab" id="o-survie" aria-controls="jeu-survie" aria-selected="false" tabindex="-1" data-jeu="survie" class="ile i-survie"><span class="flotte"><img class="px" src="img/icones/survie.svg" alt=""><svg class="roc" viewBox="0 0 80 30" aria-hidden="true"><use href="#ile"/></svg></span><span class="nom"><b>Survie</b><small>Toujours ouverte</small></span><i class="compte" data-mode="survie" hidden></i></button>
+        </div>
+      </div>
     </div>
+    <div class="panneaux">
 
     <!-- Ash Games -->
     <div class="panneau on" role="tabpanel" id="jeu-ash-games" aria-labelledby="o-ash">
@@ -2818,11 +2969,22 @@ p,li{text-wrap:pretty}
           </ul>
         </div>
       </div>
-      <ol class="etapes-jeu">
-        <li><img class="px" src="img/objets/stone_sword.png" alt=""><div><b>Choisis ton kit</b><span>Guerrier, Archer, Éclaireur… un kit pour chaque style.</span></div></li>
-        <li><img class="px" src="img/objets/golden_apple.png" alt=""><div><b>Pille et survis</b><span>Coffres, épreuves, domaines gardés. La nuit, gare aux monstres.</span></div></li>
-        <li><img class="px" src="img/objets/blaze_powder.png" alt=""><div><b>Fuis les cendres</b><span>La zone se resserre. Le dernier debout l'emporte.</span></div></li>
-      </ol>
+      <div class="temps">
+        <figure class="schema"><div role="img" aria-label="La zone de cendres se resserre : reste dedans, le dernier en vie gagne"><svg viewBox="0 0 240 150" data-fige="5"><path class="terrain" d="M84 9h72l34 30v72l-34 30h-72l-34-30v-72z"/><circle class="zone" cx="120" cy="75" r="64"><animate attributeName="r" values="64;64;13;13;64" keyTimes="0;.1;.78;.96;1" dur="10s" repeatCount="indefinite"/></circle><rect class="t" x="62" y="52" width="6" height="6"><animate attributeName="opacity" values="1;1;0;0;1" keyTimes="0;0.18;0.20;.96;1" dur="10s" repeatCount="indefinite"/></rect><rect class="t" x="155" y="40" width="6" height="6"><animate attributeName="opacity" values="1;1;0;0;1" keyTimes="0;0.29;0.31;.96;1" dur="10s" repeatCount="indefinite"/></rect><rect class="t" x="109" y="114" width="6" height="6"><animate attributeName="opacity" values="1;1;0;0;1" keyTimes="0;0.38;0.40;.96;1" dur="10s" repeatCount="indefinite"/></rect><rect class="t" x="148" y="90" width="6" height="6"><animate attributeName="opacity" values="1;1;0;0;1" keyTimes="0;0.47;0.49;.96;1" dur="10s" repeatCount="indefinite"/></rect><rect class="t" x="92" y="86" width="6" height="6"><animate attributeName="opacity" values="1;1;0;0;1" keyTimes="0;0.57;0.59;.96;1" dur="10s" repeatCount="indefinite"/></rect><rect class="t" x="113" y="50" width="6" height="6"><animate attributeName="opacity" values="1;1;0;0;1" keyTimes="0;0.66;0.68;.96;1" dur="10s" repeatCount="indefinite"/></rect><rect class="t" x="128" y="83" width="6" height="6"><animate attributeName="opacity" values="1;1;0;0;1" keyTimes="0;0.74;0.76;.96;1" dur="10s" repeatCount="indefinite"/></rect><circle class="gagne" cx="120" cy="75" r="9" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.78;.82;.96;1" dur="10s" repeatCount="indefinite"/></circle><rect class="toi" x="116.5" y="71.5" width="7" height="7"/></svg></div><figcaption>La zone se resserre</figcaption></figure>
+        <div class="pas trois" data-pas="auto">
+          <p class="pas-titre">Une partie en trois temps</p>
+          <div class="pas-tetes" aria-label="Une partie en trois temps">
+            <button type="button"><i>1</i><img class="px" src="img/objets/stone_sword.png" alt=""><b>Choisis ton kit</b></button>
+            <button type="button"><i>2</i><img class="px" src="img/objets/golden_apple.png" alt=""><b>Pille et survis</b></button>
+            <button type="button"><i>3</i><img class="px" src="img/objets/blaze_powder.png" alt=""><b>Fuis les cendres</b></button>
+          </div>
+          <div class="pas-corps">
+            <p>Guerrier, Archer, Éclaireur… un kit pour chaque style.</p>
+            <p>Coffres, épreuves, domaines gardés. La nuit, gare aux monstres.</p>
+            <p>La zone se resserre. Le dernier debout l'emporte.</p>
+          </div>
+        </div>
+      </div>
     </div>
 
     <!-- Brez Wars -->
@@ -2841,11 +3003,22 @@ p,li{text-wrap:pretty}
           </ul>
         </div>
       </div>
-      <ol class="etapes-jeu">
-        <li><img class="px" src="img/objets/iron_pickaxe.png" alt=""><div><b>Prépare ta base</b><span>10 minutes à l'abri : mine, équipe-toi, protège ton feu.</span></div></li>
-        <li><img class="px" src="img/objets/emerald.png" alt=""><div><b>Le centre s'ouvre</b><span>Minerais riches et quatre marchands. Paie en Braise et Braise d'or.</span></div></li>
-        <li><img class="px" src="img/objets/water_bucket.png" alt=""><div><b>Éteins les feux</b><span>Un seau d'eau éteint un feu pour de bon. La dernière équipe gagne.</span></div></li>
-      </ol>
+      <div class="temps">
+        <figure class="schema"><div role="img" aria-label="Quatre camps autour du centre : les feux s’éteignent un à un, le dernier allumé gagne"><svg viewBox="0 0 240 150" data-fige="5"><path class="trait tiret" d="M70 50l32 16M170 50l-32 16M70 100l32-16M170 100l-32-16"/><path class="trait" d="M120 57l18 18-18 18-18-18z"/><rect class="or" x="117" y="72" width="6" height="6"/><rect class="trait toi-trait" x="32" y="14" width="34" height="34"/><path class="feu" d="M46 37h6v-6h-2v-4h-2v4h-2z"/><circle class="gagne" cx="49" cy="32" r="12" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.68;.72;.96;1" dur="10s" repeatCount="indefinite"/></circle><rect class="trait" x="174" y="14" width="34" height="34"/><path class="feu" d="M188 37h6v-6h-2v-4h-2v4h-2z"><animate attributeName="fill" values="#FF7A3D;#FF7A3D;#4A4550;#4A4550;#FF7A3D" keyTimes="0;0.25;0.27;.96;1" dur="10s" repeatCount="indefinite"/></path><rect class="eau" x="189" y="7" width="4" height="4" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.18;0.19;0.25;0.26;1" dur="10s" repeatCount="indefinite"/><animate attributeName="y" values="7;7;25;25" keyTimes="0;0.18;0.25;1" dur="10s" repeatCount="indefinite"/></rect><rect class="trait" x="174" y="102" width="34" height="34"/><path class="feu" d="M188 125h6v-6h-2v-4h-2v4h-2z"><animate attributeName="fill" values="#FF7A3D;#FF7A3D;#4A4550;#4A4550;#FF7A3D" keyTimes="0;0.45;0.47;.96;1" dur="10s" repeatCount="indefinite"/></path><rect class="eau" x="189" y="95" width="4" height="4" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.38;0.39;0.45;0.46;1" dur="10s" repeatCount="indefinite"/><animate attributeName="y" values="95;95;113;113" keyTimes="0;0.38;0.45;1" dur="10s" repeatCount="indefinite"/></rect><rect class="trait" x="32" y="102" width="34" height="34"/><path class="feu" d="M46 125h6v-6h-2v-4h-2v4h-2z"><animate attributeName="fill" values="#FF7A3D;#FF7A3D;#4A4550;#4A4550;#FF7A3D" keyTimes="0;0.65;0.67;.96;1" dur="10s" repeatCount="indefinite"/></path><rect class="eau" x="47" y="95" width="4" height="4" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.58;0.59;0.65;0.66;1" dur="10s" repeatCount="indefinite"/><animate attributeName="y" values="95;95;113;113" keyTimes="0;0.58;0.65;1" dur="10s" repeatCount="indefinite"/></rect></svg></div><figcaption>Dernier feu allumé : victoire</figcaption></figure>
+        <div class="pas trois" data-pas="auto">
+          <p class="pas-titre">Une partie en trois temps</p>
+          <div class="pas-tetes" aria-label="Une partie en trois temps">
+            <button type="button"><i>1</i><img class="px" src="img/objets/iron_pickaxe.png" alt=""><b>Prépare ta base</b></button>
+            <button type="button"><i>2</i><img class="px" src="img/objets/emerald.png" alt=""><b>Le centre s'ouvre</b></button>
+            <button type="button"><i>3</i><img class="px" src="img/objets/water_bucket.png" alt=""><b>Éteins les feux</b></button>
+          </div>
+          <div class="pas-corps">
+            <p>10 minutes à l'abri : mine, équipe-toi, protège ton feu.</p>
+            <p>Minerais riches et quatre marchands. Paie en Braise et Braise d'or.</p>
+            <p>Un seau d'eau éteint un feu pour de bon. La dernière équipe gagne.</p>
+          </div>
+        </div>
+      </div>
     </div>
 
     <!-- Flame Raid -->
@@ -2863,16 +3036,27 @@ p,li{text-wrap:pretty}
           </ul>
         </div>
       </div>
-      <ol class="etapes-jeu">
-        <li><img class="px" src="img/objets/bow.png" alt=""><div><b>Choisis ton rôle</b><span>Éclaireur au grappin, Archer, Guerrier ou l'Ancien et sa lance.</span></div></li>
-        <li><img class="px" src="img/objets/iron_door.png" alt=""><div><b>Entre chez eux</b><span>Casse leur porte, qui se fissure à chaque coup, ou prends le long détour par la galerie.</span></div></li>
-        <li><img class="px" src="img/objets/blaze_powder.png" alt=""><div><b>Ramène la Flamme</b><span>Pose-la sur ton socle. La Forge, au milieu de la vallée, répare la porte du camp qui la tient.</span></div></li>
-      </ol>
+      <div class="temps">
+        <figure class="schema"><div role="img" aria-label="Un joueur traverse la vallée, prend la Flamme de la forteresse d’en face et la ramène sur son socle"><svg viewBox="0 0 240 150" data-fige="6"><path class="trait fond-trait" d="M54 100L88 44l30 30 32-36 36 62"/><path class="trait" d="M8 118h224"/><path class="fort" d="M14 118V74h8v6h8v-6h8v6h8v-6h8v44z"/><path class="fort eux" d="M186 118V74h8v6h8v-6h8v6h8v-6h8v44z"/><rect class="or" x="115" y="108" width="10" height="10"/><rect class="feu" x="118" y="102" width="4" height="4"/><path class="feu" d="M23 70h6v-6h-2v-4h-2v4h-2z"/><path class="trait" d="M38 72h10"/><circle class="gagne" cx="43" cy="62" r="11" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.86;.89;.97;1" dur="10s" repeatCount="indefinite"/></circle><rect class="toi" x="-3" y="-3" width="6" height="6"><animateTransform attributeName="transform" type="translate" values="58,114;58,114;182,114;182,114;58,114;58,114" keyTimes="0;.05;.35;.42;.78;1" dur="10s" repeatCount="indefinite"/></rect><path class="feu" d="M-3 4h6v-6h-2v-4h-2v4h-2z"><animateTransform attributeName="transform" type="translate" values="206,66;206,66;182,104;58,104;43,66;43,66;206,66" keyTimes="0;.35;.42;.78;.86;.97;1" dur="10s" repeatCount="indefinite"/></path></svg></div><figcaption>Vole leur Flamme, ramène-la</figcaption></figure>
+        <div class="pas trois" data-pas="auto">
+          <p class="pas-titre">Une manche en trois temps</p>
+          <div class="pas-tetes" aria-label="Une manche en trois temps">
+            <button type="button"><i>1</i><img class="px" src="img/objets/bow.png" alt=""><b>Choisis ton rôle</b></button>
+            <button type="button"><i>2</i><img class="px" src="img/objets/iron_door.png" alt=""><b>Entre chez eux</b></button>
+            <button type="button"><i>3</i><img class="px" src="img/objets/blaze_powder.png" alt=""><b>Ramène la Flamme</b></button>
+          </div>
+          <div class="pas-corps">
+            <p>Éclaireur au grappin, Archer, Guerrier ou l'Ancien et sa lance.</p>
+            <p>Casse leur porte, qui se fissure à chaque coup, ou prends le long détour par la galerie.</p>
+            <p>Pose-la sur ton socle. La Forge, au milieu de la vallée, répare la porte du camp qui la tient.</p>
+          </div>
+        </div>
+      </div>
     </div>
 
     <!-- Îles de cendre -->
     <div class="panneau" role="tabpanel" id="jeu-iles-de-cendre" aria-labelledby="o-iles">
-      <div class="affiche jour" id="iles-de-cendre">
+      <div class="affiche jour">
         <img class="fond-jeu" src="img/iles.webp" width="1200" height="720" loading="lazy" alt="La Place des îles au-dessus des nuages : une maison à colombages, deux cerisiers, les étals des marchands, et des îles qui flottent autour">
         <div class="affiche-texte">
           <p class="genre">Toujours ouvert · <span>ton île dans le ciel</span></p>
@@ -2885,11 +3069,22 @@ p,li{text-wrap:pretty}
           </ul>
         </div>
       </div>
-      <ol class="etapes-jeu">
-        <li><img class="px" src="img/objets/wheat.png" alt=""><div><b>Récolte</b><span>Blé, cannes, pastèques, pierre, animaux : tout pousse sur ton île, 100&nbsp;% vanilla.</span></div></li>
-        <li><img class="px" src="img/objets/emerald.png" alt=""><div><b>Vends et achète</b><span>Le négociant achète tes récoltes en pièces. Les marchands vendent le reste : sable, lave, minerais, décoration.</span></div></li>
-        <li><img class="px" src="img/objets/oak_sapling.png" alt=""><div><b>Agrandis</b><span>De 16 × 16 à 64 × 64 blocs, en pièces. Les défis en rapportent aussi, et le classement montre les plus belles îles.</span></div></li>
-      </ol>
+      <div class="temps">
+        <figure class="schema"><div role="img" aria-label="Une île carrée qui grandit de 16 par 16 à 64 par 64 blocs, avec les pièces gagnées"><svg viewBox="0 0 240 150" data-fige="8"><rect class="trait tiret" x="68" y="10" width="104" height="104"/><rect class="ile-qui-grandit" x="107" y="49" width="26" height="26"><animate attributeName="x" values="107;107;68;68;107" keyTimes="0;.12;.7;.95;1" dur="10s" repeatCount="indefinite"/><animate attributeName="y" values="49;49;10;10;49" keyTimes="0;.12;.7;.95;1" dur="10s" repeatCount="indefinite"/><animate attributeName="width" values="26;26;104;104;26" keyTimes="0;.12;.7;.95;1" dur="10s" repeatCount="indefinite"/><animate attributeName="height" values="26;26;104;104;26" keyTimes="0;.12;.7;.95;1" dur="10s" repeatCount="indefinite"/></rect><image class="px" href="img/objets/oak_sapling.png" x="112" y="54" width="16" height="16"/><rect class="or" x="98" y="134" width="4" height="4" opacity="0"><animate attributeName="y" values="134;134;84;84" keyTimes="0;0.14;0.28;1" dur="10s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;0;1;0;0" keyTimes="0;0.14;0.18;0.28;1" dur="10s" repeatCount="indefinite"/></rect><rect class="or" x="120" y="134" width="4" height="4" opacity="0"><animate attributeName="y" values="134;134;84;84" keyTimes="0;0.30;0.44;1" dur="10s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;0;1;0;0" keyTimes="0;0.30;0.34;0.44;1" dur="10s" repeatCount="indefinite"/></rect><rect class="or" x="142" y="134" width="4" height="4" opacity="0"><animate attributeName="y" values="134;134;84;84" keyTimes="0;0.46;0.60;1" dur="10s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;0;1;0;0" keyTimes="0;0.46;0.50;0.60;1" dur="10s" repeatCount="indefinite"/></rect><text class="mesure" x="120" y="141" text-anchor="middle">16 × 16<animate attributeName="opacity" values="1;1;0;0;1" keyTimes="0;.4;.45;.95;1" dur="10s" repeatCount="indefinite"/></text><text class="mesure" x="120" y="141" text-anchor="middle" opacity="0">64 × 64<animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.62;.7;.95;1" dur="10s" repeatCount="indefinite"/></text></svg></div><figcaption>Ton île grandit avec tes pièces</figcaption></figure>
+        <div class="pas trois" data-pas="auto">
+          <p class="pas-titre">Ton île en trois temps</p>
+          <div class="pas-tetes" aria-label="Ton île en trois temps">
+            <button type="button"><i>1</i><img class="px" src="img/objets/wheat.png" alt=""><b>Récolte</b></button>
+            <button type="button"><i>2</i><img class="px" src="img/objets/emerald.png" alt=""><b>Vends et achète</b></button>
+            <button type="button"><i>3</i><img class="px" src="img/objets/oak_sapling.png" alt=""><b>Agrandis</b></button>
+          </div>
+          <div class="pas-corps">
+            <p>Blé, cannes, pastèques, pierre, animaux : tout pousse sur ton île, 100&nbsp;% vanilla.</p>
+            <p>Le négociant achète tes récoltes en pièces. Les marchands vendent le reste : sable, lave, minerais, décoration.</p>
+            <p>De 16 × 16 à 64 × 64 blocs, en pièces. Les défis en rapportent aussi, et le classement montre les plus belles îles.</p>
+          </div>
+        </div>
+      </div>
       <p class="note-jeu">Les pièces se gagnent seulement en jouant : elles ne s'achètent pas.</p>
     </div>
 
@@ -2909,14 +3104,27 @@ p,li{text-wrap:pretty}
           </ul>
         </div>
       </div>
-      <ol class="etapes-jeu">
-        <li><img class="px" src="img/objets/bow.png" alt=""><div><b>Firefight</b><span>Le match à mort dans l'une des trois cours du château : 8 minutes, seul ou en équipes, le même équipement pour tous. Le plus d'éliminations gagne.</span></div></li>
-        <li><img class="px" src="img/objets/diamond_sword.png" alt=""><div><b>Duels</b><span>Une manche, le même équipement pour les deux, dans quatre arènes.</span></div></li>
-        <li><img class="px" src="img/objets/oak_boat.png" alt=""><div><b>Course de bateaux</b><span>Deux tours d'un circuit de glace. Vise la médaille d'or.</span></div></li>
-        <li><img class="px" src="img/objets/lantern.png" alt=""><div><b>Danse des couleurs</b><span>Quand la musique s'arrête, cours sur la couleur annoncée : les autres carreaux tombent. Dernier debout gagne.</span></div></li>
-        <li><img class="px" src="img/objets/water_bucket.png" alt=""><div><b>Dé à coudre</b><span>Saute d'une des trois falaises dans un bassin qui change de forme. 3 vies, le dernier qui reste gagne.</span></div></li>
-        <li><img class="px" src="img/objets/feather.png" alt=""><div><b>Parcours</b><span>Le même dans chaque salle d'attente, avec un seul classement.</span></div></li>
-      </ol>
+      <div class="temps sans-schema">
+        <div class="pas six" data-pas="auto">
+          <p class="pas-titre">Les mini-jeux</p>
+          <div class="pas-tetes" aria-label="Les mini-jeux">
+            <button type="button"><img class="px" src="img/objets/bow.png" alt=""><b>Firefight</b></button>
+            <button type="button"><img class="px" src="img/objets/diamond_sword.png" alt=""><b>Duels</b></button>
+            <button type="button"><img class="px" src="img/objets/oak_boat.png" alt=""><b>Course de bateaux</b></button>
+            <button type="button"><img class="px" src="img/objets/lantern.png" alt=""><b>Danse des couleurs</b></button>
+            <button type="button"><img class="px" src="img/objets/water_bucket.png" alt=""><b>Dé à coudre</b></button>
+            <button type="button"><img class="px" src="img/objets/feather.png" alt=""><b>Parcours</b></button>
+          </div>
+          <div class="pas-corps">
+            <p>Le match à mort dans l'une des trois cours du château : 8 minutes, seul ou en équipes, le même équipement pour tous. Le plus d'éliminations gagne.</p>
+            <p>Une manche, le même équipement pour les deux, dans quatre arènes.</p>
+            <p>Deux tours d'un circuit de glace. Vise la médaille d'or.</p>
+            <p>Quand la musique s'arrête, cours sur la couleur annoncée : les autres carreaux tombent. Dernier debout gagne.</p>
+            <p>Saute d'une des trois falaises dans un bassin qui change de forme. 3 vies, le dernier qui reste gagne.</p>
+            <p>Le même dans chaque salle d'attente, avec un seul classement.</p>
+          </div>
+        </div>
+      </div>
       <p class="note-jeu">Dans le Village, le portail violet <b>En test</b> ouvre les jeux pas encore finis, comme Torch Run : essaie-les et donne ton avis.</p>
     </div>
 
@@ -2946,6 +3154,8 @@ p,li{text-wrap:pretty}
       </div>
     </div>
 
+    </div>
+    </div>
   </section>
 
   <!-- ====================================================================== REJOINDRE -->
@@ -2966,8 +3176,17 @@ p,li{text-wrap:pretty}
         </ol>
         <p class="notes">Sur console (Xbox, PlayStation, Switch), Minecraft ne permet pas d'ajouter un serveur comme celui-ci.</p>
       </div>
-      <aside class="arrivee revele"><img src="img/hall-iles.webp" width="1200" height="675" loading="lazy" alt="Le hall du serveur au-dessus des nuages : un cerisier géant sur une île, et des ponts de bois vers les îles Ash Games, Brez Wars et Flame Raid"><h3>Tu arrives dans le hall</h3><p>Un cerisier géant au-dessus des nuages, et quatre îles reliées par des ponts, sans un saut : Ash Games devant toi, Brez Wars à gauche, Flame Raid à droite, et le Village derrière (Skyblock, Survie, Mini-jeux).</p>
-        <div class="salles"><div class="salles-images"><img src="img/salle-ile.webp" width="744" height="440" loading="lazy" alt="Une salle d'attente : une petite île ronde dans le ciel, avec des cerisiers et un bassin au milieu"><img src="img/salle-arrivee.webp" width="766" height="412" loading="lazy" alt="L'arrivée dans une salle d'attente : un bassin, des lanternes et les tableaux du jeu au fond"></div><h4>Avant chaque partie</h4><p>Tu attends sur une petite île flottante : cerisiers à lanternes, bassin, tableaux du jeu et un parcours pour patienter.</p></div>
+      <aside class="arrivee pas diapo revele" data-pas="auto" aria-label="Ce que tu vois en arrivant">
+        <div class="pas-corps">
+          <figure><img src="img/hall-iles.webp" width="1200" height="675" loading="lazy" alt="Le hall du serveur au-dessus des nuages : un cerisier géant sur une île, et des ponts de bois vers les îles Ash Games, Brez Wars et Flame Raid"><figcaption><h3>Tu arrives dans le hall</h3><p>Un cerisier géant au-dessus des nuages. Chaque pont mène à un jeu, sans un saut.</p></figcaption></figure>
+          <figure><img src="img/salle-ile.webp" width="744" height="440" loading="lazy" alt="Une salle d'attente : une petite île ronde dans le ciel, avec des cerisiers et un bassin au milieu"><figcaption><h3>Avant chaque partie</h3><p>Tu attends sur une petite île flottante, avec un parcours pour patienter.</p></figcaption></figure>
+          <figure><img src="img/salle-arrivee.webp" width="766" height="412" loading="lazy" alt="L'arrivée dans une salle d'attente : un bassin, des lanternes et les tableaux du jeu au fond"><figcaption><h3>Tout se clique</h3><p>Au fond, les tableaux du jeu : tu choisis, tu cliques, tu es prêt.</p></figcaption></figure>
+        </div>
+        <div class="pas-tetes" aria-label="Ce que tu vois en arrivant">
+          <button type="button"><b>Le hall</b></button>
+          <button type="button"><b>L'île d'attente</b></button>
+          <button type="button"><b>Les tableaux</b></button>
+        </div>
       </aside>
     </div>
   </section>
@@ -3024,12 +3243,17 @@ p,li{text-wrap:pretty}
   </section>
 
   <section class="section route-section revele" aria-labelledby="route-titre">
-    <div class="route">
+    <div class="route pas chemin" data-pas>
       <header><h3 id="route-titre">La feuille de route</h3><span>mise à jour le 23 décembre</span></header>
-      <div class="colonnes">
-        <div class="col a"><h4>En ce moment</h4><ul><li>Les îles de cendre : pièces, marchands, île qui grandit</li><li>Le nouveau hall, au-dessus des nuages</li><li>Des tributs encore plus vrais, dans tous les jeux</li></ul></div>
-        <div class="col b"><h4>Ensuite</h4><ul><li>Torch Run, quand il sera prêt</li><li>La 1.0 et sa fête de sortie</li></ul></div>
-        <div class="col"><h4>Plus tard</h4><ul><li>Brez Wars, la suite</li><li>De nouveaux mini-jeux</li><li>Encore plus à faire sur ton île</li></ul></div>
+      <div class="pas-tetes" aria-label="La feuille de route">
+        <button type="button"><b>En ce moment</b></button>
+        <button type="button"><b>Ensuite</b></button>
+        <button type="button"><b>Plus tard</b></button>
+      </div>
+      <div class="pas-corps">
+        <div><h4>En ce moment</h4><ul><li>Les îles de cendre : pièces, marchands, île qui grandit</li><li>Le nouveau hall, au-dessus des nuages</li><li>Des tributs encore plus vrais, dans tous les jeux</li></ul></div>
+        <div><h4>Ensuite</h4><ul><li>Torch Run, quand il sera prêt</li><li>La 1.0 et sa fête de sortie</li></ul></div>
+        <div><h4>Plus tard</h4><ul><li>Brez Wars, la suite</li><li>De nouveaux mini-jeux</li><li>Encore plus à faire sur ton île</li></ul></div>
       </div>
     </div>
   </section>
@@ -3056,10 +3280,10 @@ p,li{text-wrap:pretty}
       <div class="nouveaute"><b>23 décembre</b><p>Les îles de cendre : des pièces, cinq marchands sur la Place des îles, et ton île qui grandit de 16 × 16 jusqu'à 64 × 64. Vends tes récoltes au négociant, achète ce qui ne pousse pas.</p></div>
       <div class="nouveaute"><b>23 décembre</b><p>Le classement des îles, le décorateur et ses blocs de décoration, et ton prochain défi affiché sur le côté de l'écran.</p></div>
       <div class="nouveaute"><b>23 décembre</b><p>Flame Raid : des forteresses fortifiées, avec tours et chemin de ronde. Dé à coudre : des falaises en relief. La Place des îles prend le style du hall.</p></div>
-      <div class="nouveaute"><b>22 décembre</b><p>Nouveau hall : un cerisier géant et quatre îles au-dessus des nuages, reliées par des ponts sans saut. Ash Games devant, Brez Wars à gauche, Flame Raid à droite, et le Village derrière (Skyblock, Survie, Mini-jeux).</p></div>
-      <div class="nouveaute"><b>22 décembre</b><p>Les salles d'attente prennent le style du hall : chacune sur sa petite île flottante, avec des cerisiers à lanternes, un bassin et le parcours pour patienter.</p></div>
-      <div class="nouveaute"><b>21 décembre</b><p>Le portail En test ouvre dans le Village : on y essaie les jeux pas encore finis, à commencer par Torch Run.</p></div>
       <details class="histoire"><summary class="lien">Tout l'historique</summary>
+        <div class="nouveaute"><b>22 décembre</b><p>Nouveau hall : un cerisier géant et quatre îles au-dessus des nuages, reliées par des ponts sans saut. Ash Games devant, Brez Wars à gauche, Flame Raid à droite, et le Village derrière (Skyblock, Survie, Mini-jeux).</p></div>
+        <div class="nouveaute"><b>22 décembre</b><p>Les salles d'attente prennent le style du hall : chacune sur sa petite île flottante, avec des cerisiers à lanternes, un bassin et le parcours pour patienter.</p></div>
+        <div class="nouveaute"><b>21 décembre</b><p>Le portail En test ouvre dans le Village : on y essaie les jeux pas encore finis, à commencer par Torch Run.</p></div>
         <div class="nouveaute"><b>21 décembre</b><p>Nouveau hall : une place ronde et un pont de bois vers chaque jeu. Brez Wars, Ash Games et Flame Raid devant, la survie à gauche, le Skyblock à droite, les mini-jeux derrière. Le Menu est rangé pareil.</p></div>
         <div class="nouveaute"><b>21 décembre</b><p>Flame Raid refait : une vallée entre de vraies montagnes, un seul détour par une longue galerie, des portes de 100 PV qui se fissurent, une Forge visible de loin et des tributs qui poursuivent celui qui porte leur Flamme. On peut aussi rejoindre une partie en cours.</p></div>
         <div class="nouveaute"><b>21 décembre</b><p>Skyblock : ton île est ronde et un anneau de verre bleu montre sa limite (16 × 16 pour tout le monde, des îles plus grandes viendront plus tard).</p></div>
@@ -3186,14 +3410,21 @@ p,li{text-wrap:pretty}
     clearTimeout(el._fin); el._fin = setTimeout(() => el.classList.remove(classe), 1600);
   }
 
-  const tabsJeux = $$('.onglets-jeux [role=tab]');
+  const tabsJeux = $$('.onglets-jeux [role=tab]'), plan = $('.hall-plan');
   function montrerJeu(b, parUnClic) {
     if (!b) return;
     const p = choisir(tabsJeux, b);
     rejouer(p, 'entre');
     if (b.dataset.jeu === 'survie') chargerCarte();
     if (parUnClic) { try { history.replaceState(null, '', '#' + b.dataset.jeu); } catch (e) {} }
-    if (b.scrollIntoView && matchMedia('(max-width:760px)').matches) b.scrollIntoView({behavior: reduit ? 'instant' : 'smooth', block: 'nearest', inline: 'center'});
+    // le plan du hall allume le pont du jeu choisi, et le schéma du jeu repart du début
+    if (plan) plan.dataset.ici = b.dataset.jeu;
+    for (const g of $$('.schema svg', p)) { try { g.setCurrentTime(reduit ? +g.dataset.fige || 0 : 0); } catch (e) {} }
+    // sur téléphone, l'affiche est sous le plan : on l'amène en vue sans perdre le plan
+    if (parUnClic && matchMedia('(max-width:1100px)').matches) {
+      const a = $('.affiche', p), haut = a ? a.getBoundingClientRect().top : 0;
+      if (haut > innerHeight * 0.55) scrollBy({top: haut - innerHeight * 0.4, behavior: reduit ? 'instant' : 'smooth'});
+    }
   }
   onglets(tabsJeux, montrerJeu);
 
@@ -3420,6 +3651,58 @@ p,li{text-wrap:pretty}
   }
   planning(null);
   fetch('donnees/dispos.json', {cache: 'no-store'}).then(r => r.ok ? r.json() : null).then(d => { if (d) planning(d); }).catch(() => {});
+
+  // ---------------------------------------------------------------- « pas » : plusieurs titres, un seul texte à la fois
+  // (les quatre raisons, les trois temps d'un jeu, l'arrivée, la feuille de route). Avec data-pas="auto", le texte
+  // suivant arrive seul tant que le joueur n'a rien choisi ; ça s'arrête au survol, hors de l'écran, et pour de bon au premier clic.
+  const DUREE_PAS = 5200;
+  $$('[data-pas]').forEach((bloc, n) => {
+    const liste = $('.pas-tetes', bloc), tetes = $$('.pas-tetes > button', bloc), corps = $$('.pas-corps > *', bloc);
+    if (!liste || tetes.length < 2 || tetes.length !== corps.length) return;
+    liste.setAttribute('role', 'tablist');
+    tetes.forEach((t, i) => {
+      t.setAttribute('role', 'tab'); t.id = 'pas' + n + '-t' + i; t.setAttribute('aria-controls', 'pas' + n + '-c' + i);
+      corps[i].id = 'pas' + n + '-c' + i; corps[i].setAttribute('role', 'tabpanel'); corps[i].setAttribute('aria-labelledby', t.id);
+    });
+    let ici = 0, auto = bloc.dataset.pas === 'auto' && !reduit, vu = false, dessus = false, minuteur = 0;
+    const programmer = () => {
+      clearTimeout(minuteur);
+      const court = auto && vu && !dessus && !document.hidden;
+      bloc.classList.toggle('court', court);
+      if (court) minuteur = setTimeout(() => aller(ici + 1), DUREE_PAS);
+    };
+    const aller = i => {
+      ici = (i + tetes.length) % tetes.length;
+      tetes.forEach((t, k) => {
+        const oui = k === ici;
+        t.setAttribute('aria-selected', oui ? 'true' : 'false'); t.tabIndex = oui ? 0 : -1;
+        corps[k].classList.toggle('on', oui); corps[k].setAttribute('aria-hidden', oui ? 'false' : 'true');
+      });
+      bloc.dataset.ici = ici;
+      programmer();
+    };
+    onglets(tetes, t => { auto = false; aller(tetes.indexOf(t)); });
+    bloc.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { dessus = true; programmer(); } });
+    bloc.addEventListener('pointerleave', () => { dessus = false; programmer(); });
+    bloc.addEventListener('focusin', () => { dessus = true; programmer(); });
+    bloc.addEventListener('focusout', () => { dessus = false; programmer(); });
+    document.addEventListener('visibilitychange', programmer);
+    if ('IntersectionObserver' in window) new IntersectionObserver(es => { vu = es[0].isIntersecting; programmer(); }, {threshold: 0.5}).observe(bloc);
+    bloc.classList.add('pret');
+    aller(0);
+  });
+
+  // les schémas animés et le plan du hall ne tournent que lorsqu'on les voit
+  const schemas = $$('.schema svg');
+  for (const g of schemas) if (reduit) { try { g.pauseAnimations(); g.setCurrentTime(+g.dataset.fige || 0); } catch (e) {} }
+  if ('IntersectionObserver' in window) {
+    const ioa = new IntersectionObserver(es => { for (const e of es) {
+      e.target.classList.toggle('hors', !e.isIntersecting);
+      if (!reduit && e.target.pauseAnimations) { try { e.isIntersecting ? e.target.unpauseAnimations() : e.target.pauseAnimations(); } catch (x) {} }
+    } });
+    for (const g of schemas) ioa.observe(g);
+    if (plan) ioa.observe(plan);
+  }
 
   // ---------------------------------------------------------------- les sections apparaissent en douceur
   const aReveler = $$('.revele');
