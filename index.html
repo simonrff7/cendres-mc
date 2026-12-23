@@ -248,7 +248,7 @@ h2 em{font-style:normal;color:var(--braise)}
   .attente{display:none}
   .toast{right:12px;left:12px;top:12px}
   .hero-bas{position:static;flex-direction:column;align-items:stretch;gap:20px;padding:206px 16px 16px}
-  .sur{font-size:13px;height:32px;padding:0 11px}
+  .sur{font-size:14px;height:34px;padding:0 11px}
   .titre-blocs{margin:8px 0 2px -9px}
   .titre-blocs .grand{width:calc(100% - 46px)}
   .titre-blocs .mc{width:52px;margin-left:-5px}
@@ -313,7 +313,7 @@ h2 em{font-style:normal;color:var(--braise)}
 .onglets-jeux button:hover{border-color:#5A4A3E;transform:translateY(-2px)}
 .onglets-jeux img{width:40px;height:40px;flex:none}
 .onglets-jeux b{display:block;font:400 23px/1 var(--titre);text-transform:uppercase;letter-spacing:.01em;color:var(--os)}
-.onglets-jeux small{display:block;font-size:13.5px;font-weight:600;margin-top:4px}
+.onglets-jeux small{display:block;font-size:14.5px;font-weight:600;margin-top:4px}
 .onglets-jeux button[aria-selected="true"]{background:linear-gradient(180deg,#33190F,#1E130E);border-color:var(--braise);box-shadow:inset 0 -4px 0 var(--braise);color:#F4C9A8}
 .onglets-jeux .mystere{border-style:dashed;background:#110F0D}
 .onglets-jeux .mystere b{color:var(--doux)}
@@ -384,7 +384,7 @@ html.js .panneau:not(.on){display:none}
 .carte-boite .leaflet-container,.carte-boite.leaflet-container{background:#0D2131;font:inherit;outline:0}
 .carte-boite .leaflet-tile{image-rendering:pixelated}
 .carte-boite .leaflet-control-zoom{border:0;box-shadow:none}
-.carte-boite .leaflet-control-zoom a{width:46px;height:46px;line-height:44px;font-size:24px;font-weight:700;background:rgba(14,12,11,.86);color:var(--os);border:1.5px solid var(--trait)}
+.carte-boite .leaflet-bar.leaflet-control-zoom a{width:46px;height:46px;line-height:44px;font-size:24px;font-weight:700;background:rgba(14,12,11,.86);color:var(--os);border:1.5px solid var(--trait)}
 .carte-boite .leaflet-control-zoom a:first-child{border-radius:14px 14px 0 0}
 .carte-boite .leaflet-control-zoom a:last-child{border-radius:0 0 14px 14px}
 .carte-boite .leaflet-control-zoom a.leaflet-disabled{color:#5A4F47;background:rgba(14,12,11,.86)}
@@ -497,14 +497,40 @@ html.js .panneau:not(.on){display:none}
   .carte-info{flex-direction:row;gap:14px;font-size:18px}
   .carte-boite{height:440px;border-radius:16px}
   .formes button{flex-direction:column;gap:4px;min-height:64px;font-size:15px}
-  .semaine-choix,.grille{grid-template-columns:52px repeat(7,minmax(0,1fr));gap:4px}
-  .semaine-choix .j,.grille .j{font-size:12.5px}
-  .semaine-choix .h,.grille .h{font-size:12.5px}
+  .semaine-choix,.grille{grid-template-columns:58px repeat(7,minmax(0,1fr));gap:4px}
+  .semaine-choix .j,.grille .j{font-size:14px}
+  .semaine-choix .h,.grille .h{font-size:13.5px;hyphens:auto}
   .case span,.semaine-choix .rien{height:44px;border-radius:10px}
   .cellule{height:52px;border-radius:10px;font-size:24px}
   .planning{padding:18px;border-radius:22px}
   .planning header h3{font-size:28px}
 }
+
+/* Barre qui suit la page une fois le haut dépassé (en haut sur ordinateur, en bas sur téléphone : sous le pouce) */
+.barre{position:fixed;left:50%;top:12px;width:max-content;z-index:40;display:flex;align-items:center;gap:8px;padding:6px 6px 6px 8px;max-width:calc(100% - 24px);border-radius:20px;background:rgba(14,12,11,.88);border:1.5px solid rgba(241,233,220,.14);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 12px 30px rgba(0,0,0,.4);transform:translate(-50%,-150%);transition:transform .25s ease}
+.barre.vue{transform:translate(-50%,0)}
+.barre .marque{height:44px;padding:0 10px 0 4px;border-radius:12px}
+.barre .marque b{font-size:20px}
+.barre-liens{display:flex;gap:2px}
+.barre-liens a{display:flex;align-items:center;min-height:44px;padding:0 14px;border-radius:12px;font-weight:600;font-size:16px;color:var(--doux);white-space:nowrap}
+.barre-liens a:hover{color:var(--os)}
+.barre-liens a.ici{background:var(--os);color:var(--noir)}
+.barre .court{display:none}
+body.barre-vue .toast{top:84px}
+@media (max-width:760px){
+  .page{padding-bottom:86px}
+  .barre{top:auto;bottom:calc(10px + env(safe-area-inset-bottom,0px));left:10px;right:10px;width:auto;max-width:none;padding:6px;transform:translateY(160%)}
+  .barre.vue{transform:none}
+  .barre .marque,.barre .sans-tel{display:none}
+  .barre-liens{flex:1;justify-content:space-around}
+  .barre-liens a{padding:0 10px;font-size:15px}
+  .barre .court{display:inline}.barre .long{display:none}
+}
+@media (prefers-reduced-motion:reduce){.barre{transition:none}}
+.note-jeu{margin-top:12px;padding:14px 18px;border-radius:18px;background:var(--cadre);border:1.5px dashed var(--trait);color:var(--doux);font-size:16px}
+.note-jeu b{color:var(--os)}
+/* le chapeau du Î ne touche pas la ligne du dessus */
+#jeu-iles-de-cendre .nom-jeu{margin-top:calc(12px + .16em)}
 </style>
 </head>
 <body>
@@ -516,7 +542,7 @@ html.js .panneau:not(.on){display:none}
     <canvas class="braises" aria-hidden="true"></canvas>
     <nav class="nav" aria-label="Le site">
       <a class="marque verre" href="#top"><img class="px" src="img/logo-icone.svg" alt=""><b>CENDRES<i>MC</i></b></a>
-      <div class="pastilles verre"><a class="ici" href="#rejoindre">Jouer</a><a href="#jeux">Les jeux</a><a href="#participer">Participer</a><a href="#nouveautes">Nouveautés</a></div>
+      <div class="pastilles verre"><a href="#jeux">Les jeux</a><a href="#iles-de-cendre">Îles de cendre</a><a href="#participer">Participer</a><a href="#nouveautes">Nouveautés</a></div>
       <div class="actions"><a class="btn clair petit verre" href="https://discord.gg/XNAFCwQxMy">Discord</a><a class="btn braise petit" href="#rejoindre">Rejoindre</a></div>
     </nav>
     <div class="hero-bas">
@@ -2693,7 +2719,7 @@ html.js .panneau:not(.on){display:none}
 </g>
 </svg></span></h1>
         <p class="accroche">Seul ou <em>entre potes</em> !</p>
-        <p class="sous">Trois grands jeux, un Skyblock, des mini-jeux et une survie qui ne s'arrête jamais. Même seul, la partie est pleine : les tributs prennent les places libres.</p>
+        <p class="sous">Trois grands jeux, ton île de cendre à faire grandir, des mini-jeux et une survie. Même seul, la partie est pleine : les tributs prennent les places libres.</p>
       </div>
       <div class="rejoindre verre">
         <p class="etq">Tu joues sur quoi ?</p>
@@ -2733,7 +2759,7 @@ html.js .panneau:not(.on){display:none}
     <div class="raison"><img class="px" src="img/tetes/skeleton.webp" alt=""><h3>Jamais seul</h3><p>Les tributs jouent comme de vrais joueurs et prennent les places libres.</p></div>
     <div class="raison"><img class="px" src="img/objets/filled_map.png" alt=""><h3>Tous ensemble</h3><p>PC, téléphone, tablette : Java et Bedrock dans les mêmes parties.</p></div>
     <div class="raison"><img class="px" src="img/objets/compass.png" alt=""><h3>Tout se clique</h3><p>De gros boutons et des tableaux, à la souris, au doigt ou à la manette.</p></div>
-    <div class="raison"><img class="px" src="img/objets/golden_apple.png" alt=""><h3>Gratuit</h3><p>Rien à acheter, aucun avantage payant. On gagne en jouant.</p></div>
+    <div class="raison"><img class="px" src="img/objets/golden_apple.png" alt=""><h3>Gratuit</h3><p>Rien à acheter, aucun avantage payant. Les pièces se gagnent en jouant.</p></div>
   </section>
 
   <!-- ====================================================================== LES JEUX, EN ONGLETS -->
@@ -2744,9 +2770,9 @@ html.js .panneau:not(.on){display:none}
       <button type="button" role="tab" id="o-ash" aria-controls="jeu-ash-games" aria-selected="true" data-jeu="ash-games"><img class="px" src="img/icones/ash.svg" alt=""><span><b>Ash Games</b><small>Grand jeu</small></span><i class="compte" data-mode="ash" hidden></i></button>
       <button type="button" role="tab" id="o-brez" aria-controls="jeu-brez-wars" aria-selected="false" tabindex="-1" data-jeu="brez-wars"><img class="px" src="img/icones/brez.svg" alt=""><span><b>Brez Wars</b><small>Grand jeu</small></span><i class="compte" data-mode="brez" hidden></i></button>
       <button type="button" role="tab" id="o-flame" aria-controls="jeu-flame-raid" aria-selected="false" tabindex="-1" data-jeu="flame-raid"><img class="px" src="img/icones/flamme.svg" alt=""><span><b>Flame Raid</b><small>Grand jeu</small></span></button>
-      <button type="button" role="tab" id="o-survie" aria-controls="jeu-survie" aria-selected="false" tabindex="-1" data-jeu="survie"><img class="px" src="img/icones/survie.svg" alt=""><span><b>Survie</b><small>Toujours ouverte</small></span><i class="compte" data-mode="survie" hidden></i></button>
-      <button type="button" role="tab" id="o-sky" aria-controls="jeu-skyblock" aria-selected="false" tabindex="-1" data-jeu="skyblock"><img class="px" src="img/objets/oak_sapling.png" alt=""><span><b>Skyblock</b><small>Ton île</small></span></button>
+      <button type="button" role="tab" id="o-iles" aria-controls="jeu-iles-de-cendre" aria-selected="false" tabindex="-1" data-jeu="iles-de-cendre"><img class="px" src="img/objets/oak_sapling.png" alt=""><span><b>Îles de cendre</b><small>Ton île</small></span></button>
       <button type="button" role="tab" id="o-mini" aria-controls="jeu-mini-jeux" aria-selected="false" tabindex="-1" data-jeu="mini-jeux"><img class="px" src="img/icones/mini.svg" alt=""><span><b>Mini-jeux</b><small>En bonus</small></span><i class="compte" data-mode="mini" hidden></i></button>
+      <button type="button" role="tab" id="o-survie" aria-controls="jeu-survie" aria-selected="false" tabindex="-1" data-jeu="survie"><img class="px" src="img/icones/survie.svg" alt=""><span><b>Survie</b><small>Toujours ouverte</small></span><i class="compte" data-mode="survie" hidden></i></button>
     </div>
 
     <!-- Ash Games -->
@@ -2797,7 +2823,8 @@ html.js .panneau:not(.on){display:none}
 
     <!-- Flame Raid -->
     <div class="panneau" role="tabpanel" id="jeu-flame-raid" aria-labelledby="o-flame">
-      <div class="affiche sans-photo flamme">
+      <div class="affiche nuit">
+        <img class="fond-jeu" src="img/flame.webp" width="1200" height="720" loading="lazy" alt="La forteresse rouge de Flame Raid vue du ciel : ses tours, son donjon, et la vallée entre deux montagnes qui mène au camp d'en face">
         <div class="affiche-texte">
           <p class="genre">Grand jeu · <span>deux camps</span></p>
           <h3 class="nom-jeu">Flame Raid</h3>
@@ -2808,13 +2835,62 @@ html.js .panneau:not(.on){display:none}
             <li><img class="px" src="img/objets/clock.png" alt=""><span><b>2 manches</b>de 10 minutes</span></li>
           </ul>
         </div>
-        <img class="grande-icone px" src="img/icones/flamme.svg" width="16" height="16" alt="">
       </div>
       <ol class="etapes-jeu">
         <li><img class="px" src="img/objets/bow.png" alt=""><div><b>Choisis ton rôle</b><span>Éclaireur au grappin, Archer, Guerrier ou l'Ancien et sa lance.</span></div></li>
         <li><img class="px" src="img/objets/iron_door.png" alt=""><div><b>Entre chez eux</b><span>Casse leur porte, qui se fissure à chaque coup, ou prends le long détour par la galerie.</span></div></li>
         <li><img class="px" src="img/objets/blaze_powder.png" alt=""><div><b>Ramène la Flamme</b><span>Pose-la sur ton socle. La Forge, au milieu de la vallée, répare la porte du camp qui la tient.</span></div></li>
       </ol>
+    </div>
+
+    <!-- Îles de cendre -->
+    <div class="panneau" role="tabpanel" id="jeu-iles-de-cendre" aria-labelledby="o-iles">
+      <div class="affiche jour" id="iles-de-cendre">
+        <img class="fond-jeu" src="img/iles.webp" width="1200" height="720" loading="lazy" alt="La Place des îles au-dessus des nuages : une maison à colombages, deux cerisiers, les étals des marchands, et des îles qui flottent autour">
+        <div class="affiche-texte">
+          <p class="genre">Toujours ouvert · <span>ton île dans le ciel</span></p>
+          <h3 class="nom-jeu">Îles de cendre</h3>
+          <p class="pitch">Une île ronde rien qu'à toi, au-dessus du vide. Récolte, vends, achète ce qui te manque, <b>et fais-la grandir.</b></p>
+          <ul class="faits">
+            <li><img class="px" src="img/tetes/skeleton.webp" alt=""><span><b>Seul</b>ton île, à ton rythme</span></li>
+            <li><img class="px" src="img/objets/lead.png" alt=""><span><b>À plusieurs</b>jusqu'à 4 sur la même île</span></li>
+            <li><img class="px" src="img/objets/compass.png" alt=""><span><b>Pour y aller</b>le Village du hall, ou /ile</span></li>
+          </ul>
+        </div>
+      </div>
+      <ol class="etapes-jeu">
+        <li><img class="px" src="img/objets/wheat.png" alt=""><div><b>Récolte</b><span>Blé, cannes, pastèques, pierre, animaux : tout pousse sur ton île, 100&nbsp;% vanilla.</span></div></li>
+        <li><img class="px" src="img/objets/emerald.png" alt=""><div><b>Vends et achète</b><span>Le négociant achète tes récoltes en pièces. Les marchands vendent le reste : sable, lave, minerais, décoration.</span></div></li>
+        <li><img class="px" src="img/objets/oak_sapling.png" alt=""><div><b>Agrandis</b><span>De 16 × 16 à 64 × 64 blocs, en pièces. Les défis en rapportent aussi, et le classement montre les plus belles îles.</span></div></li>
+      </ol>
+      <p class="note-jeu">Les pièces se gagnent seulement en jouant : elles ne s'achètent pas.</p>
+    </div>
+
+    <!-- Mini-jeux -->
+    <div class="panneau" role="tabpanel" id="jeu-mini-jeux" aria-labelledby="o-mini">
+      <div class="affiche nuit">
+        <img class="fond-jeu" src="img/vrai/duel.webp" width="1080" height="650" loading="lazy" alt="Un vrai duel vu du ciel, dans l'arène de la Forge entourée de remparts">
+        <div class="affiche-texte">
+          <p class="genre">En bonus · <span>quelques minutes</span></p>
+          <h3 class="nom-jeu">Mini-jeux</h3>
+          <p class="pitch">Dans le hall, passe par le Village, derrière le grand arbre : <b>tout se lance en un clic.</b></p>
+          <p class="direct" data-mode-texte="mini" hidden></p>
+          <ul class="faits">
+            <li><img class="px" src="img/tetes/skeleton.webp" alt=""><span><b>Seul</b>contre un tribut ou la montre</span></li>
+            <li><img class="px" src="img/objets/lead.png" alt=""><span><b>À plusieurs</b>défie un ami</span></li>
+            <li><img class="px" src="img/objets/clock.png" alt=""><span><b>2 à 5 min</b>par partie</span></li>
+          </ul>
+        </div>
+      </div>
+      <ol class="etapes-jeu">
+        <li><img class="px" src="img/objets/bow.png" alt=""><div><b>Firefight</b><span>Le match à mort dans l'une des trois cours du château : 8 minutes, seul ou en équipes, le même équipement pour tous. Le plus d'éliminations gagne.</span></div></li>
+        <li><img class="px" src="img/objets/diamond_sword.png" alt=""><div><b>Duels</b><span>Une manche, le même équipement pour les deux, dans quatre arènes.</span></div></li>
+        <li><img class="px" src="img/objets/oak_boat.png" alt=""><div><b>Course de bateaux</b><span>Deux tours d'un circuit de glace. Vise la médaille d'or.</span></div></li>
+        <li><img class="px" src="img/objets/lantern.png" alt=""><div><b>Danse des couleurs</b><span>Quand la musique s'arrête, cours sur la couleur annoncée : les autres carreaux tombent. Dernier debout gagne.</span></div></li>
+        <li><img class="px" src="img/objets/water_bucket.png" alt=""><div><b>Dé à coudre</b><span>Saute d'une des trois falaises dans un bassin qui change de forme. 3 vies, le dernier qui reste gagne.</span></div></li>
+        <li><img class="px" src="img/objets/feather.png" alt=""><div><b>Parcours</b><span>Le même dans chaque salle d'attente, avec un seul classement.</span></div></li>
+      </ol>
+      <p class="note-jeu">Dans le Village, le portail violet <b>En test</b> ouvre les jeux pas encore finis, comme Torch Run : essaie-les et donne ton avis.</p>
     </div>
 
     <!-- Survie -->
@@ -2843,53 +2919,6 @@ html.js .panneau:not(.on){display:none}
       </div>
     </div>
 
-    <!-- Skyblock -->
-    <div class="panneau" role="tabpanel" id="jeu-skyblock" aria-labelledby="o-sky">
-      <div class="affiche sans-photo ciel">
-        <div class="affiche-texte">
-          <p class="genre">Toujours ouvert · <span>ton île dans le ciel</span></p>
-          <h3 class="nom-jeu">Skyblock</h3>
-          <p class="pitch">Une île ronde rien qu'à toi, un coffre pour démarrer, et le vide tout autour. <b>À toi de la faire vivre.</b></p>
-          <ul class="faits">
-            <li><img class="px" src="img/tetes/skeleton.webp" alt=""><span><b>Seul</b>ton île, à ton rythme</span></li>
-            <li><img class="px" src="img/objets/lead.png" alt=""><span><b>À plusieurs</b>jusqu'à 4 amis par île</span></li>
-            <li><img class="px" src="img/objets/compass.png" alt=""><span><b>Pour y aller</b>le Village du hall, ou /ile</span></li>
-          </ul>
-        </div>
-        <img class="grande-icone px" src="img/objets/oak_sapling.png" width="16" height="16" alt="">
-      </div>
-      <ol class="etapes-jeu">
-        <li><img class="px" src="img/objets/oak_sapling.png" alt=""><div><b>Ton île</b><span>16 × 16 blocs pour tout le monde. Un anneau de verre bleu montre où elle s'arrête.</span></div></li>
-        <li><img class="px" src="img/objets/writable_book.png" alt=""><div><b>Des défis</b><span>Relève-les pour faire monter le niveau de ton île.</span></div></li>
-        <li><img class="px" src="img/objets/spyglass.png" alt=""><div><b>La Place des îles</b><span>Va voir les îles des autres joueurs. Le marché entre les îles arrive plus tard.</span></div></li>
-      </ol>
-    </div>
-
-    <!-- Mini-jeux -->
-    <div class="panneau" role="tabpanel" id="jeu-mini-jeux" aria-labelledby="o-mini">
-      <div class="affiche nuit">
-        <img class="fond-jeu" src="img/vrai/duel.webp" width="1080" height="650" loading="lazy" alt="Un vrai duel vu du ciel, dans l'arène de la Forge entourée de remparts">
-        <div class="affiche-texte">
-          <p class="genre">En bonus · <span>quelques minutes</span></p>
-          <h3 class="nom-jeu">Mini-jeux</h3>
-          <p class="pitch">Dans le hall, passe par le Village, derrière le grand arbre : <b>tout se lance en un clic.</b></p>
-          <p class="direct" data-mode-texte="mini" hidden></p>
-          <ul class="faits">
-            <li><img class="px" src="img/tetes/skeleton.webp" alt=""><span><b>Seul</b>contre un tribut ou la montre</span></li>
-            <li><img class="px" src="img/objets/lead.png" alt=""><span><b>À plusieurs</b>défie un ami</span></li>
-            <li><img class="px" src="img/objets/clock.png" alt=""><span><b>2 à 5 min</b>par partie</span></li>
-          </ul>
-        </div>
-      </div>
-      <ol class="etapes-jeu">
-        <li><img class="px" src="img/objets/bow.png" alt=""><div><b>Firefight</b><span>Le match à mort dans l'une des trois cours du château : 8 minutes, seul ou en équipes, le même équipement pour tous. Le plus d'éliminations gagne.</span></div></li>
-        <li><img class="px" src="img/objets/diamond_sword.png" alt=""><div><b>Duels</b><span>Une manche, le même équipement pour les deux, dans quatre arènes.</span></div></li>
-        <li><img class="px" src="img/objets/oak_boat.png" alt=""><div><b>Course de bateaux</b><span>Deux tours d'un circuit de glace. Vise la médaille d'or.</span></div></li>
-        <li><img class="px" src="img/objets/lantern.png" alt=""><div><b>Danse des couleurs</b><span>Quand la musique s'arrête, cours sur la couleur annoncée : les autres carreaux tombent. Dernier debout gagne.</span></div></li>
-        <li><img class="px" src="img/objets/water_bucket.png" alt=""><div><b>Dé à coudre</b><span>Saute d'une des trois falaises dans un bassin qui change de forme. 3 vies, le dernier qui reste gagne.</span></div></li>
-        <li><img class="px" src="img/objets/feather.png" alt=""><div><b>Parcours</b><span>Le même dans chaque salle d'attente, avec un seul classement.</span></div></li>
-      </ol>
-    </div>
   </section>
 
   <!-- ====================================================================== REJOINDRE -->
@@ -2941,7 +2970,7 @@ html.js .panneau:not(.on){display:none}
       <form class="forme" id="form-bug" role="tabpanel" aria-labelledby="f-bug" data-type="Signaler un bug" hidden novalidate>
         <label class="ligne"><span>Ton pseudo</span><input id="bug-pseudo" name="pseudo" autocomplete="nickname" maxlength="40" placeholder="Ton pseudo Minecraft" required></label>
         <fieldset class="ligne"><legend>Où ?</legend>
-          <div class="puces" data-lieu><label><input type="radio" name="lieu-bug" id="bug-ash" value="Ash Games"><span>Ash Games</span></label><label><input type="radio" name="lieu-bug" id="bug-brez" value="Brez Wars"><span>Brez Wars</span></label><label><input type="radio" name="lieu-bug" id="bug-flame" value="Flame Raid"><span>Flame Raid</span></label><label><input type="radio" name="lieu-bug" id="bug-survie" value="Survie"><span>Survie</span></label><label><input type="radio" name="lieu-bug" id="bug-sky" value="Skyblock"><span>Skyblock</span></label><label><input type="radio" name="lieu-bug" id="bug-mini" value="Mini-jeux"><span>Mini-jeux</span></label><label><input type="radio" name="lieu-bug" id="bug-hall" value="Hall"><span>Hall</span></label><label><input type="radio" name="lieu-bug" id="bug-autre" value="Autre"><span>Autre</span></label></div>
+          <div class="puces" data-lieu><label><input type="radio" name="lieu-bug" id="bug-ash" value="Ash Games"><span>Ash Games</span></label><label><input type="radio" name="lieu-bug" id="bug-brez" value="Brez Wars"><span>Brez Wars</span></label><label><input type="radio" name="lieu-bug" id="bug-flame" value="Flame Raid"><span>Flame Raid</span></label><label><input type="radio" name="lieu-bug" id="bug-survie" value="Survie"><span>Survie</span></label><label><input type="radio" name="lieu-bug" id="bug-iles" value="Îles de cendre"><span>Îles de cendre</span></label><label><input type="radio" name="lieu-bug" id="bug-mini" value="Mini-jeux"><span>Mini-jeux</span></label><label><input type="radio" name="lieu-bug" id="bug-hall" value="Hall"><span>Hall</span></label><label><input type="radio" name="lieu-bug" id="bug-autre" value="Autre"><span>Autre</span></label></div>
         </fieldset>
         <label class="ligne"><span>Que s'est-il passé ?</span><textarea id="bug-texte" name="texte" rows="3" maxlength="1500" placeholder="Ce que tu faisais, ce qui s'est passé" required></textarea></label>
         <div class="envoi"><a class="btn braise" id="bug-envoyer" href="#participer" target="_blank" rel="noopener">Envoyer</a><p class="retour" aria-live="polite"></p></div>
@@ -2951,7 +2980,7 @@ html.js .panneau:not(.on){display:none}
       <form class="forme" id="form-idee" role="tabpanel" aria-labelledby="f-idee" data-type="Proposer une idée" hidden novalidate>
         <label class="ligne"><span>Ton pseudo</span><input id="idee-pseudo" name="pseudo" autocomplete="nickname" maxlength="40" placeholder="Ton pseudo Minecraft" required></label>
         <fieldset class="ligne"><legend>Pour quoi ?</legend>
-          <div class="puces" data-lieu><label><input type="radio" name="lieu-idee" id="idee-ash" value="Ash Games"><span>Ash Games</span></label><label><input type="radio" name="lieu-idee" id="idee-brez" value="Brez Wars"><span>Brez Wars</span></label><label><input type="radio" name="lieu-idee" id="idee-flame" value="Flame Raid"><span>Flame Raid</span></label><label><input type="radio" name="lieu-idee" id="idee-survie" value="Survie"><span>Survie</span></label><label><input type="radio" name="lieu-idee" id="idee-sky" value="Skyblock"><span>Skyblock</span></label><label><input type="radio" name="lieu-idee" id="idee-mini" value="Mini-jeux"><span>Mini-jeux</span></label><label><input type="radio" name="lieu-idee" id="idee-autre" value="Autre"><span>Autre</span></label></div>
+          <div class="puces" data-lieu><label><input type="radio" name="lieu-idee" id="idee-ash" value="Ash Games"><span>Ash Games</span></label><label><input type="radio" name="lieu-idee" id="idee-brez" value="Brez Wars"><span>Brez Wars</span></label><label><input type="radio" name="lieu-idee" id="idee-flame" value="Flame Raid"><span>Flame Raid</span></label><label><input type="radio" name="lieu-idee" id="idee-survie" value="Survie"><span>Survie</span></label><label><input type="radio" name="lieu-idee" id="idee-iles" value="Îles de cendre"><span>Îles de cendre</span></label><label><input type="radio" name="lieu-idee" id="idee-mini" value="Mini-jeux"><span>Mini-jeux</span></label><label><input type="radio" name="lieu-idee" id="idee-autre" value="Autre"><span>Autre</span></label></div>
         </fieldset>
         <label class="ligne"><span>Ton idée</span><textarea id="idee-texte" name="texte" rows="3" maxlength="1500" placeholder="Dis-la simplement" required></textarea></label>
         <div class="envoi"><a class="btn braise" id="idee-envoyer" href="#participer" target="_blank" rel="noopener">Envoyer</a><p class="retour" aria-live="polite"></p></div>
@@ -2969,11 +2998,11 @@ html.js .panneau:not(.on){display:none}
 
   <section class="section route-section revele" aria-labelledby="route-titre">
     <div class="route">
-      <header><h3 id="route-titre">La feuille de route</h3><span>mise à jour le 21 décembre</span></header>
+      <header><h3 id="route-titre">La feuille de route</h3><span>mise à jour le 23 décembre</span></header>
       <div class="colonnes">
-        <div class="col a"><h4>En ce moment</h4><ul><li>Des tributs qu'on prend pour de vrais joueurs</li><li>Des parties plus solides, moins de bugs</li><li>Une vidéo ou deux chaque semaine</li></ul></div>
-        <div class="col b"><h4>Ensuite</h4><ul><li>Deux soirées test : les 23 et 27 décembre</li><li>La 1.0 et sa fête de sortie</li><li>Brez Wars, la suite</li></ul></div>
-        <div class="col"><h4>Plus tard</h4><ul><li>De nouveaux mini-jeux</li><li>Du neuf pour les Ash Games</li><li>Le marché du Skyblock</li></ul></div>
+        <div class="col a"><h4>En ce moment</h4><ul><li>Les îles de cendre : pièces, marchands, île qui grandit</li><li>Le nouveau hall, au-dessus des nuages</li><li>Une soirée test le 27 décembre</li></ul></div>
+        <div class="col b"><h4>Ensuite</h4><ul><li>Des tributs encore plus vrais, dans tous les jeux</li><li>Torch Run, quand il sera prêt</li><li>La 1.0 et sa fête de sortie</li></ul></div>
+        <div class="col"><h4>Plus tard</h4><ul><li>Brez Wars, la suite</li><li>De nouveaux mini-jeux</li><li>Encore plus à faire sur ton île</li></ul></div>
       </div>
     </div>
   </section>
@@ -2988,31 +3017,35 @@ html.js .panneau:not(.on){display:none}
     <div id="questions" class="revele"><h2>Questions</h2>
       <details class="question" open><summary>Je suis seul, ça vaut le coup ?</summary><p>Oui. Les tributs remplissent les parties et tous les jeux se jouent seul. Dès 2 joueurs, vous pouvez vous affronter ou faire équipe.</p></details>
       <details class="question" id="regles"><summary>Quelles sont les règles ?</summary><p>1. Respect : pas d'insulte, de moquerie méchante ni de harcèlement. 2. Pas de triche : aucun client ou mod qui donne un avantage (shaders et mods d'optimisation : oui). 3. Pas de pub pour un autre serveur, pas de spam. 4. Ne donne jamais tes infos perso ni ton mot de passe : personne de l'équipe ne te les demandera. 5. Un bug ? Signale-le avec /bug, sans en profiter. 6. En survie, hors du camp d'arrivée, le PvP et le pillage font partie du jeu. Sinon : avertissement, puis exclusion. En jeu : /regles.</p></details>
-      <details class="question"><summary>C'est vraiment gratuit ?</summary><p>Oui. Rien à acheter, aucun avantage payant. Il te faut seulement Minecraft et un compte officiel.</p></details>
+      <details class="question"><summary>C'est vraiment gratuit ?</summary><p>Oui. Rien à acheter, aucun avantage payant. Il te faut seulement Minecraft et un compte officiel. Les pièces des îles de cendre se gagnent en jouant : elles ne s'achètent pas.</p></details>
       <details class="question"><summary>Mes potes sont sur téléphone et moi sur PC, on joue ensemble ?</summary><p>Oui. Java et Bedrock jouent sur le même serveur, dans les mêmes parties.</p></details>
       <details class="question"><summary>Faut-il s'inscrire quelque part ?</summary><p>Non. Tu ajoutes l'adresse du serveur dans Minecraft et tu joues. Le Discord est conseillé pour trouver des joueurs, mais pas obligatoire.</p></details>
       <details class="question"><summary>Et sur console ?</summary><p>Sur Xbox, PlayStation et Switch, Minecraft ne permet pas d'ajouter un serveur comme celui-ci. Il faut un PC, un téléphone ou une tablette.</p></details>
       <details class="question"><summary>Comment changer de jeu une fois connecté ?</summary><p>Ouvre le Menu : c'est la boussole, toujours rangée dans ta dernière case (ou la touche F sur PC). Depuis la survie, tape /hall et reste immobile 5 secondes.</p></details>
-      <details class="question"><summary>Y a-t-il un classement ?</summary><p>Oui, pour tout : victoires aux Ash Games, en Brez Wars, en Flame Raid et en duel, records de course et de parcours. Il s'affiche dans le hall, depuis le début et pour la semaine en cours.</p></details>
+      <details class="question"><summary>Y a-t-il un classement ?</summary><p>Oui, pour tout : victoires aux Ash Games, en Brez Wars, en Flame Raid et en duel, records de course et de parcours, et les îles qui ont gagné le plus de pièces. Il s'affiche dans le hall, depuis le début et pour la semaine en cours.</p></details>
       <details class="question"><summary>Le nombre de joueurs est-il en direct ?</summary><p>Presque : il est relevé toutes les heures, et l'heure du relevé est toujours écrite à côté. La carte de la survie suit le même rythme : ce que vous construisez y apparaît.</p></details>
     </div>
     <div id="nouveautes" class="revele"><h2>Nouveautés</h2>
+      <div class="nouveaute"><b>23 décembre</b><p>Les îles de cendre : des pièces, cinq marchands sur la Place des îles, et ton île qui grandit de 16 × 16 jusqu'à 64 × 64. Vends tes récoltes au négociant, achète ce qui ne pousse pas.</p></div>
+      <div class="nouveaute"><b>23 décembre</b><p>Le classement des îles, le décorateur et ses blocs de décoration, et ton prochain défi affiché sur le côté de l'écran.</p></div>
+      <div class="nouveaute"><b>23 décembre</b><p>Flame Raid : des forteresses fortifiées, avec tours et chemin de ronde. Dé à coudre : des falaises en relief. La Place des îles prend le style du hall.</p></div>
       <div class="nouveaute"><b>22 décembre</b><p>Nouveau hall : un cerisier géant et quatre îles au-dessus des nuages, reliées par des ponts sans saut. Ash Games devant, Brez Wars à gauche, Flame Raid à droite, et le Village derrière (Skyblock, Survie, Mini-jeux).</p></div>
       <div class="nouveaute"><b>22 décembre</b><p>Les salles d'attente prennent le style du hall : chacune sur sa petite île flottante, avec des cerisiers à lanternes, un bassin et le parcours pour patienter.</p></div>
-      <div class="nouveaute"><b>21 décembre</b><p>Nouveau hall : une place ronde et un pont de bois vers chaque jeu. Brez Wars, Ash Games et Flame Raid devant, la survie à gauche, le Skyblock à droite, les mini-jeux derrière. Le Menu est rangé pareil.</p></div>
-      <div class="nouveaute"><b>21 décembre</b><p>Flame Raid refait : une vallée entre de vraies montagnes, un seul détour par une longue galerie, des portes de 100 PV qui se fissurent, une Forge visible de loin et des tributs qui poursuivent celui qui porte leur Flamme. On peut aussi rejoindre une partie en cours.</p></div>
-      <div class="nouveaute"><b>21 décembre</b><p>Skyblock : ton île est ronde et un anneau de verre bleu montre sa limite (16 × 16 pour tout le monde, des îles plus grandes viendront plus tard).</p></div>
-      <div class="nouveaute"><b>21 décembre</b><p>Skyblock : la Place des îles. Chaque joueur a son île unique, 16 × 16 pour commencer : elle grandira avec des niveaux. Le marché entre les îles arrive bientôt.</p></div>
-      <div class="nouveaute"><b>21 décembre</b><p>Nouveau grand jeu : Flame Raid. Deux forteresses au bout d'une vallée : vole la Flamme de l'autre camp et ramène-la chez toi. Quatre rôles, une porte à casser ou un tunnel, deux manches de 10 minutes. Par l'arche Flame Raid du hall.</p></div>
-      <div class="nouveaute"><b>20 décembre</b><p>Trois lieux par mini-jeu : trois cours pour Firefight, trois bals pour la Danse des couleurs, trois falaises pour le Dé à coudre. Jamais deux fois le même d'affilée.</p></div>
-      <div class="nouveaute"><b>20 décembre</b><p>Nouveau mini-jeu : Firefight, le match à mort dans la Cour du château. 8 minutes, chacun pour soi ou en équipes, épée, arc et bouclier pour tous, des bonus à ramasser. On peut arriver en cours de partie.</p></div>
-      <div class="nouveaute"><b>20 décembre</b><p>Nouveau : le Skyblock. Une île à toi dans le ciel, un coffre pour démarrer, des défis, et jusqu'à 4 amis par île. Menu > Jouer > Skyblock, ou /ile.</p></div>
-      <div class="nouveaute"><b>20 décembre</b><p>Nouveau mini-jeu : la Danse des couleurs au Bal des lanternes. Et dans les mini-jeux, on peut maintenant rejoindre une partie déjà commencée.</p></div>
-      <div class="nouveaute"><b>20 décembre</b><p>Nouveau mini-jeu : le Dé à coudre. Saute de la Falaise aux cascades dans un bassin qui change de forme à chaque partie, avec un classement du mois.</p></div>
-      <div class="nouveaute"><b>20 décembre</b><p>Les règles du serveur sont en jeu : tape /regles, ou ouvre le guide. Le guide est à jour avec les six terrains.</p></div>
-      <div class="nouveaute"><b>19 décembre</b><p>La Prairie, sixième terrain des Ash Games : une vallée en fleurs entre des pics, avec la Fleur de fer et ses 9 coffres au centre.</p></div>
-      <div class="nouveaute"><b>19 décembre</b><p>Les tributs jouent comme de vrais joueurs : ils sprintent, fouillent les coffres, s'allient avec toi par un tableau… et peuvent te trahir.</p></div>
+      <div class="nouveaute"><b>21 décembre</b><p>Le portail En test ouvre dans le Village : on y essaie les jeux pas encore finis, à commencer par Torch Run.</p></div>
       <details class="histoire"><summary class="lien">Tout l'historique</summary>
+        <div class="nouveaute"><b>21 décembre</b><p>Nouveau hall : une place ronde et un pont de bois vers chaque jeu. Brez Wars, Ash Games et Flame Raid devant, la survie à gauche, le Skyblock à droite, les mini-jeux derrière. Le Menu est rangé pareil.</p></div>
+        <div class="nouveaute"><b>21 décembre</b><p>Flame Raid refait : une vallée entre de vraies montagnes, un seul détour par une longue galerie, des portes de 100 PV qui se fissurent, une Forge visible de loin et des tributs qui poursuivent celui qui porte leur Flamme. On peut aussi rejoindre une partie en cours.</p></div>
+        <div class="nouveaute"><b>21 décembre</b><p>Skyblock : ton île est ronde et un anneau de verre bleu montre sa limite (16 × 16 pour tout le monde, des îles plus grandes viendront plus tard).</p></div>
+        <div class="nouveaute"><b>21 décembre</b><p>Skyblock : la Place des îles. Chaque joueur a son île unique, 16 × 16 pour commencer : elle grandira avec des niveaux. Le marché entre les îles arrive bientôt.</p></div>
+        <div class="nouveaute"><b>21 décembre</b><p>Nouveau grand jeu : Flame Raid. Deux forteresses au bout d'une vallée : vole la Flamme de l'autre camp et ramène-la chez toi. Quatre rôles, une porte à casser ou un tunnel, deux manches de 10 minutes. Par l'arche Flame Raid du hall.</p></div>
+        <div class="nouveaute"><b>20 décembre</b><p>Trois lieux par mini-jeu : trois cours pour Firefight, trois bals pour la Danse des couleurs, trois falaises pour le Dé à coudre. Jamais deux fois le même d'affilée.</p></div>
+        <div class="nouveaute"><b>20 décembre</b><p>Nouveau mini-jeu : Firefight, le match à mort dans la Cour du château. 8 minutes, chacun pour soi ou en équipes, épée, arc et bouclier pour tous, des bonus à ramasser. On peut arriver en cours de partie.</p></div>
+        <div class="nouveaute"><b>20 décembre</b><p>Nouveau : le Skyblock. Une île à toi dans le ciel, un coffre pour démarrer, des défis, et jusqu'à 4 amis par île. Menu > Jouer > Skyblock, ou /ile.</p></div>
+        <div class="nouveaute"><b>20 décembre</b><p>Nouveau mini-jeu : la Danse des couleurs au Bal des lanternes. Et dans les mini-jeux, on peut maintenant rejoindre une partie déjà commencée.</p></div>
+        <div class="nouveaute"><b>20 décembre</b><p>Nouveau mini-jeu : le Dé à coudre. Saute de la Falaise aux cascades dans un bassin qui change de forme à chaque partie, avec un classement du mois.</p></div>
+        <div class="nouveaute"><b>20 décembre</b><p>Les règles du serveur sont en jeu : tape /regles, ou ouvre le guide. Le guide est à jour avec les six terrains.</p></div>
+        <div class="nouveaute"><b>19 décembre</b><p>La Prairie, sixième terrain des Ash Games : une vallée en fleurs entre des pics, avec la Fleur de fer et ses 9 coffres au centre.</p></div>
+        <div class="nouveaute"><b>19 décembre</b><p>Les tributs jouent comme de vrais joueurs : ils sprintent, fouillent les coffres, s'allient avec toi par un tableau… et peuvent te trahir.</p></div>
         <div class="nouveaute"><b>18 décembre</b><p>Nouveau site : les jeux en onglets, la carte de la survie à explorer, et trois petits formulaires pour donner tes dispos, signaler un bug ou proposer une idée.</p></div>
       <div class="nouveaute"><b>18 décembre</b><p>Les mini-jeux et Brez Wars passent eux aussi dans la nouvelle salle d'attente, avec le même petit parcours partout et un seul classement.</p></div>
       <div class="nouveaute"><b>18 décembre</b><p>Les trois grandes arches du hall sont maintenant côte à côte au fond de la salle : Brez Wars, Ash Games et la prochaine nouveauté, avec leurs noms sur une seule ligne.</p></div>
@@ -3034,6 +3067,12 @@ html.js .panneau:not(.on){display:none}
     <div><h4>À savoir</h4><p style="margin-top:0">Ce n'est pas un produit officiel Minecraft, ni approuvé par Mojang ou Microsoft, ni associé à eux.</p></div>
   </footer>
 </div>
+
+<nav class="barre" aria-label="Aller à" data-barre>
+  <a class="marque" href="#top"><img class="px" src="img/logo-icone.svg" alt=""><b>CENDRES<i>MC</i></b></a>
+  <div class="barre-liens"><a href="#jeux" data-sec="jeux">Les jeux</a><a href="#iles-de-cendre" data-sec="iles"><span class="court">Îles</span><span class="long">Îles de cendre</span></a><a class="sans-tel" href="#participer" data-sec="participer">Participer</a><a href="#nouveautes" data-sec="nouveautes">Nouveautés</a></div>
+  <a class="btn braise petit" href="#rejoindre">Rejoindre</a>
+</nav>
 
 <div class="toast" id="toast" role="status" aria-live="polite" hidden><img class="px" src="img/objets/nether_star.png" alt=""><div><b>Progrès réalisé !</b><span id="toast-texte">Adresse copiée</span></div></div>
 
@@ -3136,7 +3175,7 @@ html.js .panneau:not(.on){display:none}
   onglets(tabsJeux, montrerJeu);
 
   // L'ancre de l'adresse peut désigner un jeu (#survie) : on ouvre son onglet. Les liens de l'ancien site marchent encore.
-  const ANCIENS = {'hunger-games': 'ash-games', 'modes': 'jeux', 'classement': 'questions', 'bientot': 'flame-raid'};
+  const ANCIENS = {'hunger-games': 'ash-games', 'modes': 'jeux', 'classement': 'questions', 'bientot': 'flame-raid', 'skyblock': 'iles-de-cendre'};
   function route(debut) {
     let id = '';
     try { id = decodeURIComponent(location.hash.slice(1)); } catch (e) {}
@@ -3411,6 +3450,25 @@ html.js .panneau:not(.on){display:none}
     ioh.observe(hero);
     document.addEventListener('visibilitychange', () => { if (!document.hidden && vis) requestAnimationFrame(tour); });
     requestAnimationFrame(tour);
+  }
+
+  // la barre qui suit la page : visible dès que le haut est dépassé, avec l'endroit où l'on est
+  const barre = $('[data-barre]');
+  if (barre) {
+    const montrer = v => { barre.classList.toggle('vue', v); barre.inert = !v; document.body.classList.toggle('barre-vue', v); };
+    const liens = $$('[data-sec]', barre);
+    let ici = '';
+    const marquer = () => {
+      const id = ici === 'jeux' && $('#o-iles[aria-selected="true"]') ? 'iles' : ici;
+      liens.forEach(a => a.classList.toggle('ici', a.dataset.sec === id));
+    };
+    if ('IntersectionObserver' in window) {
+      montrer(false);
+      new IntersectionObserver(es => montrer(!es[0].isIntersecting), {rootMargin: '-90px 0px 0px 0px'}).observe($('.hero'));
+      const io2 = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) { ici = e.target.id; marquer(); } }, {rootMargin: '-45% 0px -50% 0px'});
+      ['jeux', 'rejoindre', 'participer', 'nouveautes'].forEach(id => { const el = document.getElementById(id); if (el) io2.observe(el); });
+      $$('.onglets-jeux [role=tab]').forEach(t => t.addEventListener('click', () => setTimeout(marquer, 0)));
+    } else montrer(true);
   }
 }
 </script>
