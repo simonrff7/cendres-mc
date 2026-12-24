@@ -266,8 +266,6 @@ html.js .panneau:not(.on){display:none}
 .fond-jeu{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% 50%;z-index:-2}
 .affiche::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(14,12,11,.9) 0%,rgba(14,12,11,.66) 32%,rgba(14,12,11,0) 62%),linear-gradient(0deg,rgba(14,12,11,.78) 0%,rgba(14,12,11,0) 38%)}
 .affiche.jour::before,.affiche.matin::before{background:linear-gradient(90deg,rgba(14,12,11,.88) 0%,rgba(14,12,11,.62) 34%,rgba(14,12,11,0) 64%),linear-gradient(0deg,rgba(14,12,11,.7) 0%,rgba(14,12,11,0) 36%)}
-/* 24/12 : le Marché de Brez Wars est une image de plein jour, le voile va plus loin sous le texte */
-#jeu-brez-wars .affiche::before{background:linear-gradient(90deg,rgba(14,12,11,.9) 0%,rgba(14,12,11,.8) 42%,rgba(14,12,11,0) 78%),linear-gradient(0deg,rgba(14,12,11,.7) 0%,rgba(14,12,11,0) 36%)}
 .affiche-texte{position:relative;padding:48px 48px 44px;max-width:760px}
 .genre{font:400 23px/1 var(--pixel);color:var(--or);letter-spacing:.03em}
 .genre span{color:#F4DDB5}
@@ -717,7 +715,7 @@ p,li{text-wrap:pretty}
 
 <main>
   <header class="hero" id="top">
-    <img class="fond" src="img/hall-couchant.webp" width="2400" height="1200" alt="Le vrai hall de Cendres au coucher du soleil : un cerisier géant et des îles reliées par des ponts, au-dessus d’une mer de brume">
+    <img class="fond" src="img/hall-couchant.webp" width="2400" height="1200" alt="Le vrai hall de Cendres au coucher du soleil : des îles reliées par des ponts, au-dessus d’une mer de brume et de nuages">
     <canvas class="braises" aria-hidden="true"></canvas>
     <nav class="nav" aria-label="Le site">
       <a class="marque" href="#top"><img class="px" src="img/logo-icone.svg" alt=""><b>CENDRES<i>MC</i></b></a>
@@ -2972,7 +2970,7 @@ p,li{text-wrap:pretty}
     <!-- Ash Games -->
     <div class="panneau on" role="tabpanel" id="jeu-ash-games" aria-labelledby="o-ash">
       <div class="affiche braise">
-        <img class="fond-jeu" src="img/vrai/ash.webp" width="1600" height="960" alt="L'arène des Ash Games au crépuscule : un grand cercle de champs, des chemins de pierre qui mènent aux coffres du centre, et des collines tout autour">
+        <img class="fond-jeu" src="img/vrai/ash.webp" width="1080" height="650" alt="Le début d'une vraie partie vu du ciel : les champs de fleurs rangés par couleur, et la Fleur de fer au centre de l'arène">
         <div class="affiche-texte">
           <p class="genre">Grand jeu · <span>façon Hunger Games</span></p>
           <h3 class="nom-jeu">Ash Games</h3>
@@ -3006,7 +3004,7 @@ p,li{text-wrap:pretty}
     <!-- Brez Wars -->
     <div class="panneau" role="tabpanel" id="jeu-brez-wars" aria-labelledby="o-brez">
       <div class="affiche jour">
-        <img class="fond-jeu" src="img/vrai/brez.webp" width="1800" height="1080" loading="lazy" alt="Le Marché au centre de Brez Wars : quatre étals sur une place entourée d'eau, des cerisiers, et un chemin de couleur vers le camp de chaque équipe">
+        <img class="fond-jeu" src="img/vrai/brez.webp" width="1080" height="650" loading="lazy" alt="Une vraie base de Brez Wars vue du ciel : l'équipe autour de ses établis, sur les collines">
         <div class="affiche-texte">
           <p class="genre">Grand jeu · <span>en équipe</span></p>
           <h3 class="nom-jeu">Brez Wars</h3>
