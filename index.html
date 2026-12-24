@@ -3366,6 +3366,7 @@ p,li{text-wrap:pretty}
   const fr = s => String(s).replace(/ ([?!])/g, '\u202f$1').replace(/ :/g, '\u00a0:');
   const reduit = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const racine = document.documentElement;
+  let carteDemandee = false;   // déclarée en haut : un lien direct vers #survie charge la carte avant la suite du script
   const memo = {
     lire(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
     ecrire(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
@@ -3529,7 +3530,6 @@ p,li{text-wrap:pretty}
   fetch('donnees/etat.json', {cache: 'no-store'}).then(r => r.ok ? r.json() : null).then(afficherEtat).catch(() => {});
 
   // ---------------------------------------------------------------- la carte de la survie (Leaflet, chargé seulement à l'ouverture de l'onglet)
-  let carteDemandee = false;
   function chargerCarte() {
     if (carteDemandee) return;
     carteDemandee = true;
