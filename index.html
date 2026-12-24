@@ -694,6 +694,20 @@ p,li{text-wrap:pretty}
 }
 /* l'ancre des îles de cendre mène en haut des jeux (l'onglet s'ouvre tout seul) */
 .ancre{display:block;height:0}
+/* 24/12 : « En jeu », trois vraies vues du jeu sous l'affiche (îles de cendre, survie) ; glisser sur téléphone */
+.vues{margin-top:36px}
+.vues-liste{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:10px}
+.vues figure{margin:0}
+.vues img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;background:var(--basalte-trait)}
+.vues figcaption{padding-top:12px}
+.vues figcaption b{display:block;font:400 22px/1.1 var(--titre);text-transform:uppercase;letter-spacing:.02em;color:var(--os)}
+.vues figcaption span{display:block;margin-top:4px;font-size:16px;line-height:1.45;color:var(--doux)}
+@media (max-width:760px){
+  .vues-liste{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:84%;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;padding-bottom:8px;scrollbar-width:thin}
+  .vues figure{scroll-snap-align:start}
+  .vues figcaption span{font-size:15px}
+}
+.vues+.carte-survie{margin-top:48px}
 </style>
 </head>
 <body>
@@ -3024,7 +3038,7 @@ p,li{text-wrap:pretty}
     <!-- Flame Raid -->
     <div class="panneau" role="tabpanel" id="jeu-flame-raid" aria-labelledby="o-flame">
       <div class="affiche nuit">
-        <img class="fond-jeu" src="img/flame.webp" width="2400" height="1440" loading="lazy" alt="La forteresse rouge de Flame Raid vue du ciel : ses tours, son donjon, et la vallée entre deux montagnes qui mène au camp d'en face">
+        <img class="fond-jeu" src="img/flame.webp" width="2400" height="1440" loading="lazy" alt="La forteresse de braise de Flame Raid au fond de sa vallée : ses tours rouges, sa porte, et de hautes montagnes de basalte tout autour">
         <div class="affiche-texte">
           <p class="genre">Grand jeu · <span>deux camps</span></p>
           <h3 class="nom-jeu">Flame Raid</h3>
@@ -3085,6 +3099,14 @@ p,li{text-wrap:pretty}
           </div>
         </div>
       </div>
+      <div class="vues">
+        <p class="pas-titre">En jeu</p>
+        <div class="vues-liste">
+          <figure><img src="img/jeu/ile-depart.webp" width="1600" height="1000" loading="lazy" alt="Une île de départ flottant dans le ciel : de l'herbe, deux arbres, un coffre, et un cadre de verre bleu tout autour"><figcaption><b>Au départ</b><span>Un bout d'herbe, deux arbres, un coffre. Le verre bleu montre ta limite.</span></figcaption></figure>
+          <figure><img src="img/jeu/ile-grande.webp" width="1600" height="1000" loading="lazy" alt="Une île agrandie : un champ de blé et de carottes, des cannes à sucre au bord de l'eau, une cabane en bois et un potager de citrouilles"><figcaption><b>Ce qu'elle devient</b><span>Un champ, des cannes, ta cabane : tu construis jusqu'au verre bleu, puis tu l'agrandis.</span></figcaption></figure>
+          <figure><img src="img/jeu/ile-place.webp" width="1600" height="1000" loading="lazy" alt="Les étals des marchands sur la Place des îles, entre une maison à colombages et des cerisiers"><figcaption><b>La Place des îles</b><span>Les marchands t'attendent au milieu des îles. Tu cliques, tu vends, tu achètes.</span></figcaption></figure>
+        </div>
+      </div>
       <p class="note-jeu">Les pièces se gagnent seulement en jouant : elles ne s'achètent pas.</p>
     </div>
 
@@ -3131,7 +3153,7 @@ p,li{text-wrap:pretty}
     <!-- Survie -->
     <div class="panneau" role="tabpanel" id="jeu-survie" aria-labelledby="o-survie">
       <div class="affiche matin">
-        <img class="fond-jeu px" src="img/jeux/survie.webp" width="1600" height="900" loading="lazy" alt="La carte de la survie au matin : un lagon turquoise, des îlots d'herbe et des plages, des forêts au loin">
+        <img class="fond-jeu" src="img/jeu/survie.webp" width="2400" height="1440" loading="lazy" alt="La carte de la survie au couchant : un grand lagon semé d'îlots boisés, et une montagne de pierre au fond">
         <div class="affiche-texte">
           <p class="genre">Toujours ouverte · <span>un monde qui reste</span></p>
           <h3 class="nom-jeu">Survie</h3>
@@ -3142,6 +3164,14 @@ p,li{text-wrap:pretty}
             <li><img class="px" src="img/objets/iron_sword.png" alt=""><span><b>Ailleurs</b>combats permis partout</span></li>
             <li><img class="px" src="img/objets/ender_pearl.png" alt=""><span><b>3 mondes</b>Nether et End ouverts</span></li>
           </ul>
+        </div>
+      </div>
+      <div class="vues">
+        <p class="pas-titre">En jeu</p>
+        <div class="vues-liste">
+          <figure><img src="img/jeu/survie-camp.webp" width="1600" height="1000" loading="lazy" alt="Le camp d'arrivée de la survie au bord d'un ravin : deux portes en bois éclairées de lanternes, la forêt et le lagon derrière"><figcaption><b>Le camp d'arrivée</b><span>Ton point de départ, au bord du lagon. Personne ne peut t'y attaquer.</span></figcaption></figure>
+          <figure><img src="img/jeu/survie-cerisiers.webp" width="1600" height="1000" loading="lazy" alt="Une forêt de cerisiers en fleurs au soleil couchant, avec des falaises au loin"><figcaption><b>Les cerisiers</b><span>Une forêt toute rose au sud. Il y a de quoi bâtir partout.</span></figcaption></figure>
+          <figure><img src="img/jeu/survie-montagnes.webp" width="1600" height="1000" loading="lazy" alt="De hautes montagnes rocheuses au-dessus de vallées boisées"><figcaption><b>Les montagnes</b><span>À l'est, une chaîne de montagnes à grimper et à creuser.</span></figcaption></figure>
         </div>
       </div>
       <div class="carte-survie">
