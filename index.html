@@ -153,7 +153,7 @@ h2 em{font-style:normal;color:var(--braise)}
 .carte-tete p{color:var(--doux);font-size:16px;margin-top:6px;max-width:600px}
 .carte-info{display:flex;flex-direction:column;align-items:flex-end;gap:6px;font:400 20px/1 var(--pixel);color:var(--or);white-space:nowrap;margin:0}
 #carte-maj{color:var(--faible);font-size:18px}
-.carte-boite{position:relative;height:640px;overflow:hidden;background:#0D2131;border:1.5px solid var(--trait)}
+.carte-boite{position:relative;isolation:isolate;height:640px;overflow:hidden;background:#0D2131;border:1.5px solid var(--trait)}
 .carte-secours{width:100%;height:100%;object-fit:contain}
 .carte-boite .leaflet-container,.carte-boite.leaflet-container{background:#0D2131;font:inherit;outline:0}
 .carte-boite .leaflet-tile{image-rendering:pixelated}
@@ -530,7 +530,7 @@ html.js body[data-ecran="top"] .pied{display:none}
 @media (prefers-reduced-motion:reduce){.fond,.menu li>a,.menu li>a img{transition:none}}
 
 /* le centre de l'arène reste au-dessus de la fiche */
-.fond[data-fond="ash-games"],#ash-games .fond-jeu{object-position:50% 92%}
+.fond[data-fond="ash-games"],#ash-games .fond-jeu{object-position:50% 30%}
 
 /* --- tablette et petit ordinateur ------------------------------------------------------------------ */
 @media (max-width:1400px){.devise-serveur span{display:none}.fiche{width:360px;padding:18px 22px 20px;bottom:40px}.fiche p{font-size:19px}.fiche .qui{font-size:16px}.voir{margin-top:14px;min-height:46px}}
@@ -563,7 +563,8 @@ html.js body[data-ecran="top"] .pied{display:none}
   .menu-bas{justify-content:space-between;width:100%;gap:0 8px}
   .menu-bas a{font-size:16.5px}
   .menu-bas li:last-child{position:absolute;right:20px;top:20px}
-  .fond[data-fond="ash-games"],#ash-games .fond-jeu{object-position:66% 50%}
+  .fond[data-fond="ash-games"],#ash-games .fond-jeu{object-position:76% 50%}
+  .fond[data-fond="survie"],#survie .fond-jeu{object-position:88% 50%}
   .fond[data-fond="iles-de-cendre"],#iles-de-cendre .fond-jeu{object-position:72% 50%}
   .fond[data-fond="brez-wars"],#brez-wars .fond-jeu{object-position:68% 50%}
   .fond[data-fond="flame-raid"],#flame-raid .fond-jeu{object-position:62% 50%}
@@ -2843,7 +2844,7 @@ html.js body[data-ecran="top"] .pied{display:none}
   <!-- ====================================================================== LA PAGE DE CHAQUE JEU -->
   <section class="ecran jeu" id="ash-games" aria-labelledby="t-ash-games" data-avant="survie" data-apres="brez-wars">
       <div class="affiche">
-        <img class="fond-jeu" src="img/titre/ash.webp" width="2200" height="1320" alt="L'arène des Ash Games au crépuscule : un grand cercle de champs, des chemins de pierre qui mènent aux coffres du centre, et des collines tout autour">
+        <img class="fond-jeu" src="img/titre/ash.webp" width="2200" height="1320" alt="Le centre d'une arène des Ash Games au soleil couchant : des rangées de coquelicots, une allée de pierre, et une corne d'abondance en fer autour des coffres">
         <div class="affiche-texte">
           <p class="genre">Grand jeu · <span>façon Hunger Games</span></p>
           <h2 class="nom-jeu" id="t-ash-games" tabindex="-1">Ash Games</h2>
@@ -3036,7 +3037,7 @@ html.js body[data-ecran="top"] .pied{display:none}
 
   <section class="ecran jeu" id="survie" aria-labelledby="t-survie" data-avant="mini-jeux" data-apres="ash-games">
       <div class="affiche">
-        <img class="fond-jeu" src="img/jeu/survie.webp" width="2400" height="1440" loading="lazy" alt="La carte de la survie au couchant : un grand lagon semé d'îlots boisés, et une montagne de pierre au fond">
+        <img class="fond-jeu" src="img/jeu/survie.webp" width="2400" height="1440" loading="lazy" alt="Le lagon de la survie au soleil couchant, au ras de l'eau : un îlot de cerisiers en fleurs et son reflet">
         <div class="affiche-texte">
           <p class="genre">Toujours ouverte · <span>un monde qui reste</span></p>
           <h2 class="nom-jeu" id="t-survie" tabindex="-1">Survie</h2>
@@ -3053,9 +3054,9 @@ html.js body[data-ecran="top"] .pied{display:none}
       <div class="vues">
         <h3>En jeu</h3>
         <div class="vues-liste">
-          <figure><img src="img/jeu/survie-camp.webp" width="1600" height="1000" loading="lazy" alt="Le camp d'arrivée de la survie au bord d'un ravin : deux portes en bois éclairées de lanternes, la forêt et le lagon derrière"><figcaption><b>Le camp d'arrivée</b><span>Ton point de départ, au bord du lagon. Personne ne peut t'y attaquer.</span></figcaption></figure>
-          <figure><img src="img/jeu/survie-cerisiers.webp" width="1600" height="1000" loading="lazy" alt="Une forêt de cerisiers en fleurs au soleil couchant, avec des falaises au loin"><figcaption><b>Les cerisiers</b><span>Une forêt toute rose au sud. Il y a de quoi bâtir partout.</span></figcaption></figure>
-          <figure><img src="img/jeu/survie-montagnes.webp" width="1600" height="1000" loading="lazy" alt="De hautes montagnes rocheuses au-dessus de vallées boisées"><figcaption><b>Les montagnes</b><span>À l'est, une chaîne de montagnes à grimper et à creuser.</span></figcaption></figure>
+          <figure><img src="img/jeu/survie-camp.webp" width="1600" height="1000" loading="lazy" alt="Le camp d'arrivée de la survie au soleil couchant : une terrasse de pierre entre deux abris en bois, des lanternes, la forêt et un bout du lagon"><figcaption><b>Le camp d'arrivée</b><span>Ton point de départ, au bord du lagon. Personne ne peut t'y attaquer.</span></figcaption></figure>
+          <figure><img src="img/jeu/survie-cerisiers.webp" width="1600" height="1000" loading="lazy" alt="Une clairière au milieu des cerisiers : des pétales roses au premier plan, et le soleil couchant derrière"><figcaption><b>Les cerisiers</b><span>Une forêt toute rose au sud. Il y a de quoi bâtir partout.</span></figcaption></figure>
+          <figure><img src="img/jeu/survie-montagnes.webp" width="1600" height="1000" loading="lazy" alt="Le lagon et ses îlots vus du haut des montagnes de l'est, au soleil couchant"><figcaption><b>Les montagnes</b><span>À l'est, une chaîne de montagnes à grimper et à creuser, avec tout le lagon en contrebas.</span></figcaption></figure>
         </div>
       </div>
       <div class="carte-survie">
@@ -3091,7 +3092,7 @@ html.js body[data-ecran="top"] .pied{display:none}
       </div>
       <aside class="arrivee pas diapo" data-pas="auto" aria-label="Ce que tu vois en arrivant">
         <div class="pas-corps">
-          <figure><img src="img/hall-iles.webp" width="1200" height="675" loading="lazy" alt="Le hall du serveur au-dessus des nuages : un cerisier géant sur une île, et des ponts de bois vers les îles Ash Games, Brez Wars et Flame Raid"><figcaption><h3>Tu arrives dans le hall</h3><p>Un cerisier géant au-dessus des nuages. Chaque pont mène à un jeu, sans un saut.</p></figcaption></figure>
+          <figure><img src="img/hall-iles.webp" width="1200" height="675" loading="lazy" alt="Le hall du serveur au soleil couchant : un cerisier géant et lumineux sur une île, et des ponts de bois vers les îles Ash Games et Brez Wars"><figcaption><h3>Tu arrives dans le hall</h3><p>Un cerisier géant au-dessus des nuages. Chaque pont mène à un jeu, sans un saut.</p></figcaption></figure>
           <figure><img src="img/salle-ile.webp" width="744" height="440" loading="lazy" alt="Une salle d'attente : une petite île ronde dans le ciel, avec des cerisiers et un bassin au milieu"><figcaption><h3>Avant chaque partie</h3><p>Tu attends sur une petite île flottante, avec un parcours pour patienter.</p></figcaption></figure>
           <figure><img src="img/salle-arrivee.webp" width="766" height="412" loading="lazy" alt="L'arrivée dans une salle d'attente : un bassin, des lanternes et les tableaux du jeu au fond"><figcaption><h3>Tout se clique</h3><p>Au fond, les tableaux du jeu : tu choisis, tu cliques, tu es prêt.</p></figcaption></figure>
         </div>
