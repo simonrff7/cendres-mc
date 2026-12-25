@@ -80,8 +80,9 @@ html[data-app="java"] .pour-b,html[data-app="bedrock"] .pour-j{display:none !imp
 .champ{display:flex;align-items:center;gap:10px;margin-top:8px;padding:8px 8px 8px 16px;background:#0A0807;border:1.5px solid var(--trait)}
 .champ code{flex:1;min-width:0;font:400 25px/1 var(--pixel);color:var(--or-clair);letter-spacing:.02em;white-space:nowrap}
 .etapes .champ code{font-size:28px}
-.champ.port{margin-top:8px}
-.champ.port .etq{flex:none}
+.champ.le-port{margin-top:8px}
+.champ.le-port .etq{flex:none}
+.insec{white-space:nowrap}
 .etapes li>div{min-width:0}
 .toast{position:fixed;right:24px;top:24px;z-index:50;display:flex;align-items:center;gap:12px;padding:10px 18px 10px 12px;background:#1B1714;border:3px solid #0A0807;box-shadow:0 0 0 2px #51463D,0 14px 30px rgba(0,0,0,.45);font-family:var(--pixel);line-height:1}
 .toast img{width:40px;height:40px}
@@ -463,6 +464,9 @@ body:not([data-ecran="top"]) .adresse .btn{min-height:48px}
 /* --- le haut des autres écrans -------------------------------------------------------------------- */
 .haut{display:none}
 html.js body:not([data-ecran="top"]) .haut{position:fixed;z-index:25;left:var(--marge);right:var(--marge);top:24px;height:0;display:flex;justify-content:space-between;align-items:flex-start}
+/* Une fois le texte de la page arrivé sous les boutons du haut : un bandeau noir, sinon ils coupent les mots en deux. */
+.haut::before{content:"";position:fixed;z-index:-1;left:0;right:0;top:0;height:104px;background:linear-gradient(var(--noir) 78%,rgba(14,12,11,0));opacity:0;transition:opacity .15s;pointer-events:none}
+.haut.bandeau::before{opacity:1}
 .haut a{display:flex;align-items:center;gap:12px;height:50px;padding:0 20px 0 16px;background:var(--noir);font:400 24px/1 var(--titre);text-transform:uppercase;letter-spacing:.02em}
 .haut a b{font-weight:400}
 .haut a:hover{color:var(--or)}
@@ -641,6 +645,7 @@ html.js body[data-ecran="top"] .pied{display:none}
   body:not([data-ecran="top"]) .serveur .icone,body:not([data-ecran="top"]) .fiche-serveur,body:not([data-ecran="top"]) .serveur .choix{display:none}
   html.js body:not([data-ecran="top"]) .haut{top:12px;left:12px;right:12px}
   .haut a{height:46px;font-size:20px}
+  .haut::before{height:82px}
   .toast{top:70px}
   .page{padding-top:86px;padding-bottom:56px}
   .jeu .page{padding-top:40px}
@@ -2903,7 +2908,7 @@ html.js body[data-ecran="top"] .pied{display:none}
         <li data-jeu="flame-raid"><a href="#flame-raid"><img class="px" src="img/icones/flamme.svg" width="64" height="64" alt=""><b>Flame Raid</b></a>
           <div class="fiche"><p>Vole la Flamme de l'autre camp et ramène-la chez toi.</p><p class="qui">Seul avec des tributs, ou deux camps dès 2 joueurs</p><a class="voir" href="#flame-raid" tabindex="-1" aria-label="Voir Flame Raid">Voir le jeu</a></div></li>
         <li data-jeu="iles-de-cendre"><a href="#iles-de-cendre"><img class="px" src="img/objets/oak_sapling.png" width="64" height="64" alt=""><b>Îles de cendre</b><i class="compte" data-mode="iles" hidden></i></a>
-          <div class="fiche"><p>Une île rien qu'à toi, au-dessus du vide. Fais-la grandir.</p><p class="qui">Seul, ou jusqu'à 4 sur la même île</p><a class="voir" href="#iles-de-cendre" tabindex="-1" aria-label="Voir Îles de cendre">Voir le jeu</a></div></li>
+          <div class="fiche"><p>Ton Skyblock : une île rien qu'à toi, au-dessus du vide. Fais-la grandir.</p><p class="qui">Seul, ou jusqu'à 4 sur la même île</p><a class="voir" href="#iles-de-cendre" tabindex="-1" aria-label="Voir Îles de cendre">Voir le jeu</a></div></li>
         <li data-jeu="mini-jeux"><a href="#mini-jeux"><img class="px" src="img/icones/mini.svg" width="64" height="64" alt=""><b>Mini-jeux</b><i class="compte" data-mode="mini" hidden></i></a>
           <div class="fiche"><p>Des parties de quelques minutes, lancées en un clic.</p><p class="qui">Seul contre un tribut ou la montre, ou contre un ami</p><a class="voir" href="#mini-jeux" tabindex="-1" aria-label="Voir Mini-jeux">Voir le jeu</a></div></li>
         <li data-jeu="survie"><a href="#survie"><img class="px" src="img/icones/survie.svg" width="64" height="64" alt=""><b>Survie</b><i class="compte" data-mode="survie" hidden></i></a>
@@ -2926,9 +2931,9 @@ html.js body[data-ecran="top"] .pied{display:none}
           <p class="pitch">Un terrain, des coffres, une zone de cendres qui avance. <b>Le dernier en vie gagne.</b></p>
           <p class="direct" data-mode-texte="ash" hidden></p>
           <ul class="faits">
-            <li><img class="px" src="img/tetes/skeleton.webp" alt=""><span><b>Seul</b>contre des tributs</span></li>
+            <li><img class="px" src="img/tetes/skeleton.webp" alt=""><span><b>Seul</b>contre des tributs, joués par le serveur</span></li>
             <li><img class="px" src="img/objets/lead.png" alt=""><span><b>À plusieurs</b>chacun pour soi ou en duo</span></li>
-            <li><img class="px" src="img/objets/clock.png" alt=""><span><b>20 à 35 min</b>si tu tiens jusqu'au bout</span></li>
+            <li><img class="px" src="img/objets/clock.png" alt=""><span><b>Jusqu'à 35 min</b>si tu tiens jusqu'au bout</span></li>
           </ul>
         </div>
       </div>
@@ -2952,7 +2957,7 @@ html.js body[data-ecran="top"] .pied{display:none}
         <div class="affiche-texte">
           <p class="genre">Grand jeu · <span>en équipe</span></p>
           <h2 class="nom-jeu" id="t-brez-wars" tabindex="-1">Brez Wars</h2>
-          <p class="pitch">Protège le feu de ton équipe, éteins celui des autres. <b>Un feu éteint ne se rallume pas.</b></p>
+          <p class="pitch">Protège le feu de ton équipe, éteins celui des autres. <b>Tant que le tien brûle, tu reviens après chaque mort.</b></p>
           <p class="direct" data-mode-texte="brez" hidden></p>
           <ul class="faits">
             <li><img class="px" src="img/tetes/skeleton.webp" alt=""><span><b>Seul</b>avec une équipe de tributs</span></li>
@@ -3007,13 +3012,13 @@ html.js body[data-ecran="top"] .pied{display:none}
       <div class="affiche">
         <div class="lieu"><picture><source media="(max-width:820px)" srcset="img/tel/iles.webp" width="900" height="1600"><img width="2200" height="1320" loading="lazy" class="fond-jeu" src="img/iles.webp" alt="La Place des îles vue d'une petite île voisine, au soleil couchant : un grand cerisier à lanternes, les étals des marchands, et des îles qui flottent autour"></picture></div>
         <div class="affiche-texte">
-          <p class="genre">Toujours ouvert · <span>ton île dans le ciel</span></p>
+          <p class="genre">Toujours ouvert · <span>le Skyblock de Cendres</span></p>
           <h2 class="nom-jeu" id="t-iles-de-cendre" tabindex="-1">Îles de cendre</h2>
           <p class="pitch">Une île ronde rien qu'à toi, au-dessus du vide. Récolte, vends, achète ce qui te manque, <b>et <span class="lie">fais-la</span> grandir.</b></p>
           <ul class="faits">
             <li><img class="px" src="img/tetes/skeleton.webp" alt=""><span><b>Seul</b>ton île, à ton rythme</span></li>
             <li><img class="px" src="img/objets/lead.png" alt=""><span><b>À plusieurs</b>jusqu'à 4 sur la même île</span></li>
-            <li><img class="px" src="img/objets/compass.png" alt=""><span><b>Pour y aller</b>le Village du hall, ou /ile</span></li>
+            <li><img class="px" src="img/objets/compass.png" alt=""><span><b>Pour y aller</b>le portail Skyblock du Village, ou /ile</span></li>
           </ul>
         </div>
       </div>
@@ -3035,7 +3040,7 @@ html.js body[data-ecran="top"] .pied{display:none}
           <figure><img src="img/jeu/ile-place.webp" width="1600" height="1000" loading="lazy" alt="La Place des îles à hauteur de joueur : des lanternes sous un cerisier, les étals des marchands et une maison à colombages"><figcaption><b>La Place des îles</b><span>Les marchands t'attendent au milieu des îles. Tu cliques, tu vends, tu achètes.</span></figcaption></figure>
         </div>
       </div>
-      <p class="note-jeu">Les pièces se gagnent seulement en jouant : elles ne s'achètent pas.</p>
+      <p class="note-jeu">Plus tard, bâtis un portail : ton île a aussi son propre Nether. Les pièces se gagnent seulement en jouant : elles ne s'achètent pas.</p>
       </div>
       <a class="suivant" href="#mini-jeux"><picture><source media="(max-width:820px)" srcset="img/tel/mini.webp"><img src="img/titre/mini.webp" loading="lazy" alt=""></picture><span>Jeu suivant</span><b>Mini-jeux</b></a>
   </section>
@@ -3065,7 +3070,7 @@ html.js body[data-ecran="top"] .pied{display:none}
           <li><img src="img/mini/chute.webp" width="800" height="480" loading="lazy" alt="La falaise aux cascades vue d'en bas, entre les fleurs : deux chutes d'eau et de grands cerisiers"><h4>Dé à coudre</h4><p>Saute de la falaise dans un bassin qui change de forme. 3 vies.</p></li>
           <li><img src="img/mini/parcours.webp" width="800" height="480" loading="lazy" alt="Le parcours d'une salle d'attente : des marches de bois accrochées aux branches d'un cerisier fendu par la braise"><h4>Parcours</h4><p>Dans chaque salle d'attente, pour patienter. Un seul classement.</p></li>
         </ul>
-      <p class="note-jeu">Dans le Village, le portail violet <b>En test</b> ouvre les jeux pas encore finis, comme Torch Run : essaie-les et donne ton avis.</p>
+      <p class="note-jeu">Dans le Village, le portail violet <b>En test</b> ouvre les jeux pas encore finis, comme Torch Run : <span class="insec">essaie-les</span> et donne ton avis.</p>
       </div>
       <a class="suivant" href="#survie"><picture><source media="(max-width:820px)" srcset="img/tel/survie.webp"><img src="img/jeu/survie.webp" loading="lazy" alt=""></picture><span>Jeu suivant</span><b>Survie</b></a>
   </section>
@@ -3123,13 +3128,13 @@ html.js body[data-ecran="top"] .pied{display:none}
         <ol class="etapes pour-b" aria-label="Rejoindre sur téléphone ou tablette avec Minecraft Bedrock">
           <li><b>1</b><div><h3>Lance Minecraft</h3><p>Mis à jour, sur téléphone, tablette ou Windows.</p></div></li>
           <li><b>2</b><div><h3>Touche Jouer, onglet Serveurs, puis Ajouter un serveur</h3><p>Le bouton est tout en bas de la liste.</p></div></li>
-          <li><b>3</b><div><h3>Entre l'adresse et le port, puis rejoins</h3><div class="champ"><code>109.238.10.59</code><button type="button" class="btn braise petit" data-copie="109.238.10.59" data-quoi="Adresse copiée">Copier</button></div><div class="champ port"><span class="etq">Port</span><code>2716</code><button type="button" class="btn braise petit" data-copie="2716" data-quoi="Port copié">Copier</button></div></div></li>
+          <li><b>3</b><div><h3>Entre l'adresse et le port, puis rejoins</h3><div class="champ"><code>109.238.10.59</code><button type="button" class="btn braise petit" data-copie="109.238.10.59" data-quoi="Adresse copiée">Copier</button></div><div class="champ le-port"><span class="etq">Port</span><code>2716</code><button type="button" class="btn braise petit" data-copie="2716" data-quoi="Port copié">Copier</button></div></div></li>
         </ol>
         <p class="notes">Sur console (Xbox, PlayStation, Switch), Minecraft ne permet pas d'ajouter un serveur comme celui-ci.</p>
       </div>
       <aside class="arrivee pas diapo" data-pas="auto" aria-label="Ce que tu vois en arrivant">
         <div class="pas-corps">
-          <div><figure><img src="img/hall-iles.webp" width="1200" height="675" loading="lazy" alt="L'arrivée dans le hall au soleil couchant : une fissure de braise part du sol et entre dans le tronc d'un cerisier géant, entre les noms Brez Wars et Ash Games"><figcaption><h3>Tu arrives dans le hall</h3><p>Une fissure de braise part de tes pieds. Suis-la : elle mène à chaque jeu.</p></figcaption></figure></div>
+          <div><figure><img src="img/hall-iles.webp" width="1200" height="675" loading="lazy" alt="L'arrivée dans le hall au soleil couchant : une fissure de braise part du sol et entre dans le tronc d'un cerisier géant, entre les noms Brez Wars et Ash Games"><figcaption><h3>Tu arrives dans le hall</h3><p>Une fissure de braise part de tes pieds. <span class="insec">Suis-la :</span> elle mène à chaque jeu.</p></figcaption></figure></div>
           <div><figure><img src="img/salle-ile.webp" width="1200" height="720" loading="lazy" alt="La salle d'attente des mini-jeux : la fissure de braise traverse les dalles jusqu'à un jeune cerisier, au bord d'un bassin"><figcaption><h3>Avant chaque partie</h3><p>Tu attends sur une petite île, avec un parcours dans le cerisier pour patienter.</p></figcaption></figure></div>
           <div><figure><img src="img/salle-arrivee.webp" width="1200" height="720" loading="lazy" alt="Le grand mur des mini-jeux, ouvert par la braise : un tableau à cliquer pour chaque jeu"><figcaption><h3>Tout se clique</h3><p>Sur les murs, les tableaux des jeux : tu choisis, tu cliques, tu es prêt.</p></figcaption></figure></div>
         </div>
@@ -3149,7 +3154,7 @@ html.js body[data-ecran="top"] .pied{display:none}
       <button type="button"><img class="px" src="img/objets/golden_apple.png" alt=""><b>Gratuit</b></button>
     </div>
     <div class="pas-corps">
-      <p>Les tributs jouent comme de vrais joueurs et prennent les places libres.</p>
+      <p>Les tributs, des personnages joués par le serveur, prennent les places libres et se battent comme de vrais joueurs.</p>
       <p>PC, téléphone, tablette : Java et Bedrock dans les mêmes parties.</p>
       <p>De gros boutons et des tableaux, à la souris, au doigt ou à la manette.</p>
       <p>Rien à acheter, aucun avantage payant. Les pièces se gagnent en jouant.</p>
@@ -3175,7 +3180,7 @@ html.js body[data-ecran="top"] .pied{display:none}
         <fieldset class="ligne"><legend>Tu joues sur</legend>
           <div class="puces"><label><input type="radio" name="plateforme" id="dispo-java" value="Java (PC ou Mac)"><span>PC · Java</span></label><label><input type="radio" name="plateforme" id="dispo-bedrock" value="Bedrock (console, mobile, Windows)"><span>Téléphone · Bedrock</span></label></div>
         </fieldset>
-        <fieldset class="ligne"><legend>Coche quand tu peux jouer cette semaine</legend>
+        <fieldset class="ligne"><legend>Coche quand tu peux jouer dans les 7 jours</legend>
           <div class="semaine-choix" id="dispo-cases"></div>
         </fieldset>
         <div class="envoi"><a class="btn braise" id="dispo-envoyer" href="#participer" target="_blank" rel="noopener">Envoyer</a><p class="retour" aria-live="polite"></p></div>
@@ -3218,10 +3223,15 @@ html.js body[data-ecran="top"] .pied{display:none}
     <div class="tete"><h2 id="t-nouveautes" tabindex="-1">Nouveautés</h2><p>Ce qui vient d'arriver sur le serveur, et ce qui se prépare.</p></div>
     <div class="deux">
     <div class="nouvelles">
+      <div class="nouveaute"><b>25 décembre</b><p>Ash Games : les huit grands lieux sont redessinés, de la forge à la tour du mage. Chaque île a les siens, avec des chemins et des fleurs autour.</p></div>
+      <div class="nouveaute"><b>25 décembre</b><p>Les tributs jouent avec les mêmes moyens que toi : autant de cœurs, ils mangent pour se soigner, rament en mer et ouvrent vraiment les coffres.</p></div>
       <div class="nouveaute"><b>25 décembre</b><p>Le hall et les salles d'attente sont refaits : une fissure de braise part de tes pieds, entre dans le grand cerisier et court jusqu'au portail de chaque jeu. Tes records de parcours sont gardés.</p></div>
-      <div class="nouveaute"><b>25 décembre</b><p>Tous les menus sont plus simples : de vrais boutons, peu de texte, les mêmes sur Java et sur Bedrock.</p></div>
-      <div class="nouveaute"><b>25 décembre</b><p>Ash Games : si tu rejoins juste après le départ, tu es vraiment protégé pendant 30 secondes.</p></div>
       <details class="histoire"><summary class="lien">Tout l'historique</summary>
+        <div class="nouveaute"><b>25 décembre</b><p>Un guide d'une page par jeu, dans le Menu. Firefight dure 5 minutes, et à Flame Raid un vol de Flamme déjà lancé se finit après la fin du temps.</p></div>
+        <div class="nouveaute"><b>25 décembre</b><p>Îles de cendre : l'écran montre ton défi le plus proche et te dit quand il est prêt. « Tout vendre » te garde de quoi manger et replanter.</p></div>
+        <div class="nouveaute"><b>25 décembre</b><p>Des records personnels dans les mini-jeux, et la revanche en un clic. Plus de cent petits bugs corrigés dans tous les jeux.</p></div>
+        <div class="nouveaute"><b>25 décembre</b><p>Tous les menus sont plus simples : de vrais boutons, peu de texte, les mêmes sur Java et sur Bedrock.</p></div>
+        <div class="nouveaute"><b>25 décembre</b><p>Ash Games : si tu rejoins juste après le départ, tu es vraiment protégé pendant 30 secondes.</p></div>
         <div class="nouveaute"><b>24 décembre</b><p>Îles de cendre : chaque bloc que tu poses fait monter le niveau de ton île, et le classement suit ce niveau. Clique sur une île du classement pour la visiter.</p></div>
         <div class="nouveaute"><b>24 décembre</b><p>Ton île a son Nether : bâtis un portail, et il mène à un petit monde rien qu'à toi, avec un fortin, des verrues et du quartz.</p></div>
         <div class="nouveaute"><b>24 décembre</b><p>Tes coéquipiers tributs viennent t'aider quand on te frappe. Et en fin de partie, tous les tributs jouent le score.</p></div>
@@ -3272,7 +3282,7 @@ html.js body[data-ecran="top"] .pied{display:none}
         <button type="button"><b>Plus tard</b></button>
       </div>
       <div class="pas-corps">
-        <div><h4>En ce moment</h4><ul><li>Des parties mieux équilibrées, surtout quand tu es seul</li><li>Des tributs encore plus vrais</li></ul></div>
+        <div><h4>En ce moment</h4><ul><li>Tous les jeux rejoués un par un, pour trouver les derniers bugs</li><li>Des parties mieux équilibrées, surtout quand tu es seul</li></ul></div>
         <div><h4>Ensuite</h4><ul><li>Torch Run, quand il sera prêt</li></ul></div>
         <div><h4>Plus tard</h4><ul><li>La 1.0 et sa fête de sortie</li><li>De nouveaux mini-jeux</li></ul></div>
       </div>
@@ -3291,7 +3301,7 @@ html.js body[data-ecran="top"] .pied{display:none}
     <div class="page">
     <div class="tete"><h2 id="t-questions" tabindex="-1">Questions</h2><p>Une autre question ? Pose-la sur le <a class="lien" href="https://discord.gg/XNAFCwQxMy">Discord</a>.</p></div>
     <div class="questions">
-      <details class="question" open><summary>Je suis seul, ça vaut le coup ?</summary><p>Oui. Les tributs remplissent les parties et tous les jeux se jouent seul. Dès 2 joueurs, vous pouvez vous affronter ou faire équipe.</p></details>
+      <details class="question" open><summary>Je suis seul, ça vaut le coup ?</summary><p>Oui, tous les jeux se jouent seul. Les places libres sont prises par des tributs : des personnages joués par le serveur, qui fouillent, se battent et font équipe comme de vrais joueurs. Dès 2 joueurs, vous pouvez vous affronter ou faire équipe.</p></details>
       <details class="question" id="regles"><summary>Quelles sont les règles ?</summary><p>1. Respect : pas d'insulte, de moquerie méchante ni de harcèlement. 2. Pas de triche : aucun client ou mod qui donne un avantage (shaders et mods d'optimisation : oui). 3. Pas de pub pour un autre serveur, pas de spam. 4. Ne donne jamais tes infos perso ni ton mot de passe : personne de l'équipe ne te les demandera. 5. Un bug ? Signale-le avec /bug, sans en profiter. 6. En survie, hors du camp d'arrivée, le PvP et le pillage font partie du jeu. Sinon : avertissement, puis exclusion. En jeu : /regles.</p></details>
       <details class="question"><summary>C'est vraiment gratuit ?</summary><p>Oui. Rien à acheter, aucun avantage payant. Il te faut seulement Minecraft et un compte officiel. Les pièces des îles de cendre se gagnent en jouant : elles ne s'achètent pas.</p></details>
       <details class="question"><summary>Mes potes sont sur téléphone et moi sur PC, on joue ensemble ?</summary><p>Oui. Java et Bedrock jouent sur le même serveur, dans les mêmes parties.</p></details>
@@ -3669,6 +3679,14 @@ globalThis.Veine = function ({ large, haut, coupe = .62, pente = -.055, ampleur 
     if (!debut && ecran.id === ouvert && cible === ecran) { scrollTo({top: 0, behavior: 'instant'}); return; }
     ouvrir(ecran, cible, debut);
   }
+  // le bandeau des boutons du haut : seulement quand le texte de la page passe dessous
+  const haut = $('.haut');
+  function bandeau() {
+    const x = $('.ecran.on .affiche-texte, .ecran.on .tete');
+    haut.classList.toggle('bandeau', !!x && x.getBoundingClientRect().top < (innerWidth > 820 ? 80 : 62));
+  }
+  addEventListener('scroll', bandeau, {passive: true});
+  addEventListener('resize', bandeau);
   addEventListener('hashchange', () => route(false));
   route(true);
 
@@ -3815,8 +3833,10 @@ globalThis.Veine = function ({ large, haut, coupe = .62, pente = -.055, ampleur 
   const option = (jour, moment) => JOURS.find(j => j[0] === jour)[2] + (moment === 'aprem' ? ' après-midi (14 h)' : ' soir (20 h 30)');
 
   const cases = $('#dispo-cases');
-  cases.innerHTML = '<span></span>' + JOURS.map(j => '<span class="j">' + j[1] + '</span>').join('') +
-    [['aprem', 'Après-midi'], ['soir', 'Soir']].map(([m, nom]) => '<span class="h">' + nom + '</span>' + JOURS.map(([j, court, long]) =>
+  // les sept jours commencent aujourd'hui, dans le même ordre que « Qui joue cette semaine ? »
+  const SEPT = JOURS.map((_, i) => JOURS[(new Date().getDay() + 6 + i) % 7]);
+  cases.innerHTML = '<span></span>' + SEPT.map(j => '<span class="j">' + j[1] + '</span>').join('') +
+    [['aprem', 'Après-midi'], ['soir', 'Soir']].map(([m, nom]) => '<span class="h">' + nom + '</span>' + SEPT.map(([j, court, long]) =>
       m === 'aprem' && !APREM.has(j) ? '<span class="rien" aria-hidden="true"></span>' :
         '<label class="case"><input type="checkbox" id="dispo-' + j + '-' + m + '" value="' + option(j, m) + '" aria-label="' + long + ' ' + (m === 'aprem' ? 'après-midi' : 'soir') + '"><span>\u2713</span></label>').join('')).join('');
 
