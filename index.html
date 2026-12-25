@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cendres MC</title>
+<title>Cendres MC, serveur Minecraft gratuit, Java et Bedrock</title>
 <meta name="description" content="Cendres MC, serveur Minecraft gratuit entre amis, Java et Bedrock (PC, téléphone, tablette, sans mod) : Ash Games façon Hunger Games, Brez Wars, survie permanente et mini-jeux.">
 <meta name="theme-color" content="#0e0c0b">
 <link rel="canonical" href="https://simonrff7.github.io/cendres-mc/">
@@ -17,6 +17,11 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="preload" as="font" type="font/woff2" href="fonts/Anton.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="fonts/Outfit.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="fonts/Jersey15.woff2" crossorigin>
+<link rel="preload" as="image" href="img/tel/ash.webp" media="(max-width:820px)" fetchpriority="high">
+<link rel="preload" as="image" href="img/titre/ash.webp" imagesrcset="img/titre/ash-1600.webp 1600w, img/titre/ash.webp 2200w" imagesizes="100vw" media="(min-width:821px)" fetchpriority="high">
 <link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAEEklEQVR42sWXsU8cRxTGf+BNWOM9xeRuLR8iVQSxgkwKKoSQbLlJcWmiKBXNNfkLLLlESG4s8RekyEkRVaCwZAoXkSjIiYrCF6FcgigSIV9xHNxl186eOeQUyxve7M45ccU0Nzc7+77vvfnem7cjfz9bessVjtFu7eTKwH9b+xMPoFs7YX77CN8fAyBJ+mYOUAgCojg269nnSdIHICwVieI4B1QIAtrHHbOnfdxha+6jNAKySQwWgsD8JkmfJOm/E/xF9Ta+P2aBiw0hp0m1jzvW+6NZLzQZ3x+z5gB796eoL4SWhy+qt4ni2JDWRMJSkSTpE5aKlr0cAfFOh0x7IiTnt48AqC+EFhENLHaiODZrcgRZZ0c1gIQximN8f8wymA19cOeaU1jayyTpGyeynssY+evr2bcAi7ttp3gktFoHEoFbj+9Z+z9ZXB8KlBX35owPkGaBa0N9IeTLX/8x3oeloiECcOvxPT6Y/Mq8W53+lsMfvwBg9rvfLdGK8m2hD/JHkGX//O519u5P5c4TYPrBBmcvn5n/tYOfzHz/+88sW8/vXrc0pvXgucKdPec9pljcbRtxamOahHgvI5stLkdHdX6KpwDz20fEzXNDpL4QGnGKkTeHDQDeHDaYfrCRAw/uXDNOaOUPTcNhY3x5yZDQYf7w07ncXklPAY6b50bgOjuchWhzxmdzxqc2OfhfJFzg4vX48lIu711R8LIL5WIBgK05aHUiys0CrO8wvryUGl3foU44FFwDy5C6L+ObP3AXoupLj1YnMkSETNw85/X6znvddK/Xd4yGxJbYGxqBKI6pNPpszV1G4mb1Y+TG5IKEnK+IUK8J0bh5br9LGtFKo2fpzdMilBSsNHpsib5qlwR1VgBGhEJEngtxDZyGPlEp7Ls1IBWs0ujxpHwDiHJhm+amM+ytTmQi162dWMCui8h5BL4/xuqEB3jMht57dzkCatK1PeBd1daJ8Kj1iiflG7mXjVg3Yn4BIA39YLfH06fHaSV0kF6d8Fg5HWSq7WA4gbBU5FGrk+sThP3qRAIEuffWznwethNrbeV0YI5VynhabYfchq4GRc9XJ9KjOah3mb7Ye1DvMht6PGwnFmDaIXXUXBekDAG5NrN3gyYm4OVigVYnslSfii9iFVg5tZ3RTWm2sbHSUN/ZOi1d4MMz4JJEVty6R8hFQMA0w2wXJED77UFObKlgo1xH5eqynLehbjZ0ax6WihdpmYLstwesnfk5wyunA/NcIiYOaFv/eRm5rswVpZH0LF9RpUgNu9CsnflWI6sbVK0pZ0OSFVy2YOguWeaVRo9Ko2cJV9Sula8FPvS7oBAEFILAGQGdPq7PN01aH6WIT9azX1+mLf+5eXolH6ezocfID59PXunn+b8FZINjEi5hZAAAAABJRU5ErkJggg==">
 <meta name="claude:search" content="Site d'un serveur Minecraft gratuit pour PC, téléphone et tablette. On y copie l'adresse du serveur, on choisit un jeu dans un menu comme celui d'un jeu vidéo (Ash Games façon Hunger Games, Brez Wars, la survie avec sa carte zoomable, les mini-jeux), on donne ses disponibilités, signale un bug ou propose une idée, et on voit qui joue dans la semaine. La page est sombre, noir profond, orange braise et or, avec une grande vue du jeu choisi en plein écran et le serveur posé en bas comme dans la liste de Minecraft.">
 <script>
@@ -26,13 +31,18 @@ var m=/Android|iPhone|iPad|iPod/i.test(ua)||(/Macintosh/.test(ua)&&navigator.max
 d.setAttribute('data-app',(p==='java'||p==='bedrock')?p:(m?'bedrock':'java'))})();
 </script>
 <style>
-@font-face{font-family:"Anton";src:url("fonts/Anton.woff2") format("woff2");}
-@font-face{font-family:"Jersey 15";src:url("fonts/Jersey15.ttf") format("truetype");}
-@font-face{font-family:"Outfit";src:url("fonts/Outfit.ttf") format("truetype");font-weight:100 900;}
+@font-face{font-family:"Anton";src:url("fonts/Anton.woff2") format("woff2");font-display:swap;}
+@font-face{font-family:"Jersey 15";src:url("fonts/Jersey15.woff2") format("woff2");font-display:swap;}
+@font-face{font-family:"Outfit";src:url("fonts/Outfit.woff2") format("woff2");font-weight:100 900;font-display:swap;}
+/* en attendant les vraies polices : celles de l'appareil, à la même largeur, pour que rien ne bouge à l'arrivée */
+@font-face{font-family:"Anton secours";src:local("Arial"),local("ArialMT"),local("Roboto"),local("Helvetica Neue"),local("Liberation Sans");size-adjust:71.5%;ascent-override:164.5%;descent-override:46%;line-gap-override:0%;}
+@font-face{font-family:"Jersey secours";src:local("Arial"),local("ArialMT"),local("Roboto"),local("Helvetica Neue"),local("Liberation Sans");size-adjust:84%;ascent-override:92.6%;descent-override:26.5%;line-gap-override:0%;}
+@font-face{font-family:"Outfit secours";src:local("Arial"),local("ArialMT"),local("Roboto"),local("Helvetica Neue"),local("Liberation Sans");size-adjust:98.5%;ascent-override:101.5%;descent-override:26.4%;line-gap-override:0%;font-weight:100 500;}
+@font-face{font-family:"Outfit secours";src:local("Arial Bold"),local("Arial-BoldMT"),local("Roboto Bold"),local("HelveticaNeue-Bold"),local("Liberation Sans Bold");size-adjust:95%;ascent-override:105.3%;descent-override:27.4%;line-gap-override:0%;font-weight:600 900;}
 :root{--noir:#0E0C0B; --cadre:#191512; --cadre-2:#221D1A; --trait:#2E2824;
   --os:#F1E9DC; --doux:#B8AC9C; --faible:#8C8175;
   --braise:#E2522B; --braise-sombre:#B5370F; --or:#F2B33D; --or-clair:#FBE08A;
-  --titre:"Anton",Impact,"Arial Narrow",sans-serif; --texte:"Outfit",system-ui,sans-serif; --pixel:"Jersey 15",ui-monospace,monospace;
+  --titre:"Anton","Anton secours",Impact,"Arial Narrow",sans-serif; --texte:"Outfit","Outfit secours",system-ui,sans-serif; --pixel:"Jersey 15","Jersey secours",ui-monospace,monospace;
   color-scheme:dark;}
 *{box-sizing:border-box;margin:0;padding:0}
 html{background:var(--noir)}
@@ -695,11 +705,12 @@ html.js body[data-ecran="top"] .pied{display:none}
 </style>
 </head>
 <body>
+<script>document.body.dataset.ecran="top"</script>
 <main>
   <!-- ====================================================================== L'ÉCRAN TITRE : le menu des jeux -->
   <section class="ecran titre on" id="top" data-ici="ash-games" aria-label="Le menu">
     <div class="fonds" aria-hidden="true">
-      <picture><source media="(max-width:820px)" srcset="img/tel/ash.webp"><img class="fond on" data-fond="ash-games" src="img/titre/ash.webp" alt=""></picture>
+      <picture><source media="(max-width:820px)" srcset="img/tel/ash.webp"><img class="fond on" data-fond="ash-games" src="img/titre/ash.webp" srcset="img/titre/ash-1600.webp 1600w, img/titre/ash.webp 2200w" sizes="100vw" alt=""></picture>
       <picture><source media="(max-width:820px)" data-srcset="img/tel/brez.webp"><img class="fond" data-fond="brez-wars" data-src="img/titre/brez.webp" alt=""></picture>
       <picture><source media="(max-width:820px)" data-srcset="img/tel/flame.webp"><img class="fond" data-fond="flame-raid" data-src="img/flame.webp" alt=""></picture>
       <picture><source media="(max-width:820px)" data-srcset="img/tel/iles.webp"><img class="fond" data-fond="iles-de-cendre" data-src="img/iles.webp" alt=""></picture>
@@ -2902,7 +2913,7 @@ html.js body[data-ecran="top"] .pied{display:none}
   <!-- ====================================================================== LA PAGE DE CHAQUE JEU -->
   <section class="ecran jeu" id="ash-games" data-graine="36" data-part=".8,.75" aria-labelledby="t-ash-games" data-avant="survie" data-apres="brez-wars">
       <div class="affiche">
-        <div class="lieu"><picture><source media="(max-width:820px)" srcset="img/tel/ash.webp" width="900" height="1600"><img width="2200" height="1320" class="fond-jeu" src="img/titre/ash.webp" alt="Le centre d'une arène des Ash Games au soleil couchant : des rangées de coquelicots, une allée de pierre, et une corne d'abondance en fer autour des coffres"></picture></div>
+        <div class="lieu"><picture><source media="(max-width:820px)" srcset="img/tel/ash.webp" width="900" height="1600"><img width="2200" height="1320" class="fond-jeu" src="img/titre/ash.webp" srcset="img/titre/ash-1600.webp 1600w, img/titre/ash.webp 2200w" sizes="100vw" alt="Le centre d'une arène des Ash Games au soleil couchant : des rangées de coquelicots, une allée de pierre, et une corne d'abondance en fer autour des coffres"></picture></div>
         <div class="affiche-texte">
           <p class="genre">Grand jeu · <span>façon Hunger Games</span></p>
           <h2 class="nom-jeu" id="t-ash-games" tabindex="-1">Ash Games</h2>
@@ -3620,7 +3631,7 @@ globalThis.Veine = function ({ large, haut, coupe = .62, pente = -.055, ampleur 
       saut.hidden = !jeu;
       if (jeu) { saut.href = '#' + ecran.dataset.apres; $('b', saut).textContent = nomDe(ecran.dataset.apres); }
       const h = $('h2', ecran);
-      document.title = (id === 'top' ? '' : (jeu ? nomDe(id) : h.textContent) + ' · ') + 'Cendres MC';
+      document.title = id === 'top' ? 'Cendres MC, serveur Minecraft gratuit, Java et Bedrock' : (jeu ? nomDe(id) : h.textContent) + ' · Cendres MC';
       scrollTo({top: 0, behavior: 'instant'});
       if (cible && cible !== ecran) { if (cible.tagName === 'DETAILS') cible.open = true; cible.scrollIntoView({block: 'center', behavior: 'instant'}); }
       if (id === 'survie') chargerCarte();
