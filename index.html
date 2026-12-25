@@ -3569,7 +3569,7 @@ globalThis.Veine = function ({ large, haut, coupe = .62, pente = -.055, ampleur 
   if (/Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1)) for (const o of $$('[data-ouvrir]')) {
     o.hidden = false;
     // l'adresse part aussi dans le presse-papiers : si Minecraft s'ouvre sans rejoindre, il n'y a plus qu'à la coller
-    $('a', o).addEventListener('click', () => { try { navigator.clipboard.writeText(o.dataset.ouvrir).catch(() => {}); } catch (e) {} });
+    $('a', o).addEventListener('click', () => { copier(o.dataset.ouvrir); });
   }
 
   // ---------------------------------------------------------------- copier l'adresse : le message arrive comme un progrès du jeu
@@ -3583,16 +3583,31 @@ globalThis.Veine = function ({ large, haut, coupe = .62, pente = -.055, ampleur 
     clearTimeout(toastFin);
     toastFin = setTimeout(() => { toast.classList.remove('vu'); toastFin = setTimeout(() => { toast.hidden = true; }, 350); }, 2600);
   }
+  // les navigateurs intégrés à Discord, TikTok ou Instagram refusent souvent la copie moderne : on retente à l'ancienne
+  function copieAncienne(texte) {
+    const z = document.createElement('textarea');
+    z.value = texte; z.readOnly = true; z.setAttribute('aria-hidden', 'true');
+    z.style.cssText = 'position:fixed;left:0;top:0;width:1px;height:1px;opacity:0;font-size:16px';
+    document.body.append(z);
+    z.select(); z.setSelectionRange(0, texte.length);
+    let ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) {}
+    z.remove();
+    return ok;
+  }
+  async function copier(texte) {
+    try { await navigator.clipboard.writeText(texte); return true; } catch (e) { return copieAncienne(texte); }
+  }
   for (const b of $$('[data-copie]')) {
     b.addEventListener('click', async () => {
       const avant = b.innerHTML;
-      try {
-        await navigator.clipboard.writeText(b.dataset.copie);
+      if (await copier(b.dataset.copie)) {
         b.textContent = fr('Copié !');
         annoncer('Progrès réalisé !', b.dataset.quoi || 'Adresse copiée');
-      } catch (e) {
-        // la copie est refusée : on sélectionne le texte pour que le joueur le copie lui-même
-        const code = $('code', b.parentElement);
+        b.focus({ preventScroll: true });
+      } else {
+        // tout est refusé : on sélectionne le texte (le port sur le bouton du port) pour que le joueur le copie lui-même
+        const code = $('b', b) || $('code', b.parentElement);
         if (code) { const r = document.createRange(); r.selectNodeContents(code); const s = getSelection(); s.removeAllRanges(); s.addRange(r); }
         annoncer('Copie impossible ici', 'Le texte est sélectionné : copie-le à la main');
       }
