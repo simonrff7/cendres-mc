@@ -3668,6 +3668,7 @@ globalThis.Veine = function ({ large, haut, coupe = .62, pente = -.055, ampleur 
   function mesurer(c) {
     const W = c.af.clientWidth, H = c.af.clientHeight;
     if (!W || !H) return;
+    c.texte = $('.affiche-texte', c.af).offsetHeight;
     const bloc = Math.max(3, Math.round(W / 240));               // une veine fine, du téléphone au grand écran
     const faire = coupe => Veine({large: W, haut: H, coupe, graine: c.graine, jusque: c.reste, bloc});
     const v = faire(.5), pas = W / v.lignes.length;
@@ -3716,7 +3717,11 @@ globalThis.Veine = function ({ large, haut, coupe = .62, pente = -.055, ampleur 
       }
       if (reste) af.classList.add('calee');
       (c.cendre || lieu).after(toile);
-      if ('ResizeObserver' in window) new ResizeObserver(() => { if (c.finie) mesurer(c); }).observe(af);
+      // l'affiche change de taille, ou le texte grandit (le nombre de joueurs arrive après) : la veine se recale au-dessus des mots
+      if ('ResizeObserver' in window) {
+        const recaler = new ResizeObserver(() => { if (c.finie) mesurer(c); });
+        recaler.observe(af); recaler.observe($('.affiche-texte', af));
+      }
       if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (c.finie) mesurer(c); });
     }
     return af._c;
@@ -3737,7 +3742,7 @@ globalThis.Veine = function ({ large, haut, coupe = .62, pente = -.055, ampleur 
       c.arret = c.v.dechire(c.toile, {
         ouvre() { ouvrirLa(); af.classList.add('vient'); },
         ecart(px) { if (c.cendre) { c.cendre.style.transform = px ? 'translateY(' + (px * .7).toFixed(1) + 'px)' : ''; c.lieu.style.transform = px ? 'translateY(' + (-px * .4).toFixed(1) + 'px)' : ''; } },
-        fini() { c.finie = true; c.arret = null; af.classList.remove('vient'); }
+        fini() { c.finie = true; c.arret = null; af.classList.remove('vient'); if ($('.affiche-texte', af).offsetHeight !== c.texte) mesurer(c); }
       });
     };
     const img = $('.fond-jeu', af), attente = new Promise(r => setTimeout(r, 1500));
