@@ -381,11 +381,11 @@ h2:focus,.nom-jeu:focus{outline:0}
 .brouillon{position:absolute;right:16px;bottom:calc(var(--barre) + 6px);z-index:3;font-size:14px;color:var(--os);opacity:.6}
 html.js body:not([data-ecran="top"]) .brouillon{display:none}
 .page{padding:120px var(--bord) 88px}
-.jeu .page{padding-top:44px}
+.jeu .page{padding-top:76px}
 .fissure{height:34px;background:var(--fissure) center/100% 100% no-repeat;filter:drop-shadow(0 0 5px rgba(255,122,61,.65));pointer-events:none}
 
 /* --- le menu ------------------------------------------------------------------------------------- */
-.titre{--rang:clamp(40px,8.5svh,82px);position:relative;isolation:isolate;display:flex;min-height:calc(100vh - var(--barre));min-height:calc(100svh - var(--barre));padding:clamp(20px,4.4svh,40px) var(--marge) clamp(18px,3.6svh,34px);background:var(--noir)}
+.titre{--rang:clamp(38px,7.9svh,80px);position:relative;isolation:isolate;display:flex;min-height:calc(100vh - var(--barre));min-height:calc(100svh - var(--barre));padding:clamp(20px,4.4svh,40px) var(--marge) clamp(18px,3.6svh,34px);background:var(--noir)}
 .fonds{position:absolute;inset:0;z-index:-2;overflow:hidden}
 .fond{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;opacity:0;transition:opacity .55s ease}
 .fond.on{opacity:1}
@@ -414,7 +414,9 @@ html.js body:not([data-ecran="top"]) .brouillon{display:none}
 .menu-bas{list-style:none;display:flex;flex-wrap:wrap;gap:0 30px}
 .menu-bas a{display:flex;align-items:center;min-height:44px;font-weight:600;font-size:19px;box-shadow:inset 0 0 0 transparent}
 .menu-bas a:hover,.menu-bas a:focus-visible{color:var(--or)}
-.legal{position:absolute;right:56px;top:30px;max-width:330px;font-size:14px;line-height:1.35;text-align:right;color:var(--os);text-shadow:0 1px 3px rgba(14,12,11,.95),0 0 12px rgba(14,12,11,.8)}
+.legal{font-size:14px;line-height:1.35;color:var(--doux)}
+.quoi{margin:calc(-1*clamp(4px,1svh,10px)) 0 auto;font-size:clamp(17px,2.5svh,21px);line-height:1.3;color:var(--os)}
+.quoi b{color:var(--or)}
 
 /* --- le serveur, en bas de chaque écran ----------------------------------------------------------- */
 .serveur{position:fixed;left:0;right:0;bottom:0;z-index:30;height:var(--barre);padding:0 var(--marge);display:flex;align-items:center;gap:20px;background:var(--noir)}
@@ -452,29 +454,72 @@ html.js body:not([data-ecran="top"]) .haut{position:fixed;z-index:25;left:var(--
 .haut .saut{padding:0 16px 0 20px}.haut .saut i{transform:rotate(225deg)}
 .toast{top:92px}
 
-/* --- la page d'un jeu ------------------------------------------------------------------------------ */
-.affiche{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:flex-end;min-height:min(calc(100svh - var(--barre) - 104px),960px);padding:110px var(--bord) 52px;background:var(--noir)}
-.fond-jeu{position:absolute;inset:0;z-index:-2;width:100%;height:100%;max-width:none;object-fit:cover}
-.affiche::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(14,12,11,.9),rgba(14,12,11,.7) 34%,rgba(14,12,11,0) 68%)}
-.affiche-texte{width:100%}
-.affiche-texte>*{max-width:640px}
+/* --- la page d'un jeu : le lieu au calme au-dessus de la fissure, le même en cendre dessous (choix de Simon, 25/12) --- */
+picture{display:contents}
+.affiche{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:flex-end;min-height:clamp(600px,calc(100svh - var(--barre)),1040px);padding:var(--calme,50svh) var(--bord) 24px;background:var(--noir)}
+.lieu,.cendre{position:absolute;inset:0;z-index:-2;overflow:hidden}
+.lieu img,.cendre img{width:100%;height:100%;max-width:none;object-fit:cover}
+.cendre{z-index:-1;visibility:hidden;background:var(--noir)}
+.cendre img{filter:grayscale(1) brightness(.47) contrast(1.06) sepia(.1)}
+.cendre.autre img{filter:brightness(.72)}
+.fendue .lieu img,.fendue .cendre img,[data-jusque] .affiche.calee .lieu img{position:absolute;left:0;top:var(--haut,0);height:var(--taille,100%)}
+.fendue .lieu::after,.fendue .cendre::after,.calee .lieu::after{content:"";position:absolute;left:0;right:0;top:0;height:var(--bas,100%);background:linear-gradient(180deg,rgba(14,12,11,0) calc(var(--y,50%) - 20px),#0E0C0B 99%)}
+.fendue .cendre::after{background:linear-gradient(180deg,rgba(14,12,11,0) calc(var(--y,50%) - 60px),rgba(14,12,11,.5) calc(var(--y,50%) + 70px),#0E0C0B 99%)}
+.affiche.ouverte .cendre{visibility:visible}
+.veine{position:absolute;inset:0;z-index:-1;width:100%;height:100%;image-rendering:pixelated;pointer-events:none}
+.affiche::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#0E0C0B 8%,rgba(14,12,11,.74) 32%,rgba(14,12,11,0) 56%)}
+.affiche.fendue::before,.affiche.calee::before{content:none}
+body.en-jeu .serveur{box-shadow:inset 0 1px 0 var(--trait)}
+body.en-jeu .serveur .fissure{display:none}
+.affiche-texte{width:100%;display:grid;grid-template-columns:max-content minmax(0,1fr);column-gap:56px;align-items:end}
+.affiche.attend .affiche-texte>:not(.nom-jeu){opacity:0}
+.affiche.attend .nom-jeu{text-shadow:0 0 24px rgba(14,12,11,.9),0 2px 8px rgba(14,12,11,.8)}
+@media (prefers-reduced-motion:no-preference){
+  .affiche.vient .affiche-texte>:not(.nom-jeu){animation:monte .5s cubic-bezier(.2,.8,.2,1) both}
+  .affiche.vient .affiche-texte>.faits{animation-delay:.12s}
+}
 .genre{font:400 24px/1 var(--pixel);color:var(--or);letter-spacing:.03em}
 .genre span{color:#F4DDB5}
-.nom-jeu{font-size:clamp(72px,9.4vw,136px);line-height:1;max-width:none;margin:.1em 0 0;width:max-content}
+.nom-jeu{font-size:clamp(72px,8.4vw,124px);line-height:1;max-width:none;margin:.06em 0 0;width:max-content}
+.genre,.nom-jeu{grid-column:1}
 #iles-de-cendre .nom-jeu{margin-top:.24em}
-.pitch{font-size:23px;line-height:1.4;color:#EDE4D6;margin-top:12px;max-width:540px}
+.pitch{font-size:23px;line-height:1.4;color:#EDE4D6;max-width:560px;padding-bottom:.5em}
 .pitch b{color:#fff;font-weight:700}
-.affiche-texte .faits{max-width:820px}
-.affiche-texte .direct{display:flex}
+.affiche-texte .faits{grid-column:1/-1;margin-top:6px;padding-top:16px}
+.affiche-texte .direct{display:flex;grid-column:2;grid-row:1;margin:0}
+.affiche-texte .direct[hidden]{display:none}
 .page h3{font:400 34px/1.05 var(--titre);text-transform:uppercase;letter-spacing:.01em}
 .page .etapes h3{font:700 22px/1.25 var(--texte);text-transform:none;letter-spacing:0}
 .vues-liste{margin-top:20px}
 .carte-tete h3+p{color:var(--doux);font-size:16px;margin-top:8px;max-width:600px}
-.suivant{display:flex;align-items:center;gap:18px;margin-top:72px;padding:26px 0 0;box-shadow:inset 0 1px 0 var(--basalte-trait);font:400 56px/1.1 var(--titre);text-transform:uppercase}
-.suivant span{font:400 24px/1 var(--pixel);text-transform:none;letter-spacing:.02em;color:var(--doux);margin-right:auto}
+/* la règle du jeu : trois mots, le schéma qui bouge, et les trois temps d'un seul coup d'oeil */
+.mots{font:400 clamp(52px,6.4vw,92px)/1.06 var(--titre) !important;text-transform:uppercase;letter-spacing:.005em}
+.regle{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:24px 72px;align-items:start}
+.regle .schema{margin-top:30px}
+.regle .schema figcaption{font-size:22px}
+.trois{list-style:none;padding-top:10px}
+.trois li{display:grid;grid-template-columns:56px minmax(0,1fr);gap:22px;align-items:start;padding:28px 0}
+.trois li+li{box-shadow:inset 0 1px 0 var(--basalte-trait)}
+.trois img{width:56px;height:56px;object-fit:contain}
+.trois h4,.tuiles h4{font:400 32px/1.1 var(--titre);text-transform:uppercase;letter-spacing:.01em}
+.trois p{margin-top:8px;font-size:19px;line-height:1.45;color:#D9CFC1;max-width:480px}
+/* les mini-jeux : une image, un nom, une phrase */
+.tuiles{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 24px;margin-top:34px}
+.tuiles img{width:100%;aspect-ratio:5/3;object-fit:cover;background:var(--basalte)}
+.tuiles h4{font-size:28px;margin-top:14px}
+.tuiles p{margin-top:6px;font-size:17px;line-height:1.45;color:var(--doux)}
+.mots+.vues{margin-top:14px}
+/* le jeu suivant : sa vraie image, d'un bord à l'autre */
+.suivant{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;height:300px;padding:0 var(--bord) 30px;font:400 clamp(56px,6.6vw,92px)/1.1 var(--titre);text-transform:uppercase;text-shadow:0 2px 16px rgba(14,12,11,.6)}
+.suivant img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;max-width:none;object-fit:cover;object-position:50% 62%}
+.suivant::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#0E0C0B,rgba(14,12,11,.12) 34%,rgba(14,12,11,.1) 52%,rgba(14,12,11,.82))}
+.suivant span{font:400 24px/1 var(--pixel);text-transform:none;letter-spacing:.02em;color:var(--or-clair)}
 .suivant b{font-weight:400}
-.suivant img{width:48px;height:48px;object-fit:contain}
-.suivant:hover{color:var(--or)}
+.suivant:hover b{color:var(--or)}
+@media (prefers-reduced-motion:no-preference){.suivant img{transition:transform .5s cubic-bezier(.2,.8,.2,1)}.suivant:hover img{transform:scale(1.03)}}
+.ouvrir{margin-top:24px}
+.ouvrir .btn{width:100%;max-width:520px;min-height:60px;font-size:20px}
+.ouvrir p{margin-top:10px;color:var(--doux);font-size:17px}
 
 /* --- les autres écrans ----------------------------------------------------------------------------- */
 .tete{display:flex;align-items:flex-end;justify-content:space-between;gap:32px 56px;margin-bottom:52px}
@@ -519,7 +564,7 @@ html.js body[data-ecran="top"] .pied{display:none}
   .ecran.entre .affiche-texte>:not(.nom-jeu),.ecran.entre .tete>p{animation:monte .55s cubic-bezier(.2,.8,.2,1) both}
   .ecran.entre .affiche-texte>.faits{animation-delay:.08s}
   .menu .on>a b,.ecran.on .nom-jeu{view-transition-name:nom}
-  .fonds,.ecran.on .fond-jeu{view-transition-name:image}
+  .fonds,.ecran.on .affiche:not(.ouverte) .fond-jeu{view-transition-name:image} /* une page déjà ouverte se fond d'un bloc : sinon l'image passerait devant les mots */
   .serveur{view-transition-name:serveur}
   ::view-transition-group(nom),::view-transition-group(image),::view-transition-group(serveur){animation-duration:.42s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}
   ::view-transition-group(nom){z-index:2}::view-transition-group(serveur){z-index:3}
@@ -536,7 +581,7 @@ html.js body[data-ecran="top"] .pied{display:none}
 @media (max-width:1400px){.devise-serveur span{display:none}.fiche{width:360px;padding:18px 22px 20px;bottom:40px}.fiche p{font-size:19px}.fiche .qui{font-size:16px}.voir{margin-top:14px;min-height:46px}}
 @media (max-width:1180px){
   :root{--marge:36px}
-  .fiche,.legal{right:36px}
+  .fiche{right:36px}
   .serveur .choix button span{display:none}
   .adresse .btn span{display:none}
   .atelier,.deux{grid-template-columns:minmax(0,1fr)}
@@ -548,7 +593,7 @@ html.js body[data-ecran="top"] .pied{display:none}
   body:not([data-ecran="top"]){--barre:66px}
   html:not(.js) body{--barre:66px}
   .titre{--rang:clamp(38px,5.9svh,48px);padding-top:16px;padding-bottom:26px}
-  .titre::before{background:linear-gradient(0deg,#0E0C0B 26%,rgba(14,12,11,.62) 58%,rgba(14,12,11,.1) 94%)}
+  .titre::before{background:linear-gradient(0deg,#0E0C0B 24%,rgba(14,12,11,.6) 54%,rgba(14,12,11,.12) 74%,rgba(14,12,11,.05))}
   .fonds{bottom:0}
   .gauche{width:100%;gap:10px}
   .titre-blocs{width:230px;margin-left:-8px;margin-bottom:auto}
@@ -563,13 +608,8 @@ html.js body[data-ecran="top"] .pied{display:none}
   .menu-bas{justify-content:space-between;width:100%;gap:0 8px}
   .menu-bas a{font-size:16.5px}
   .menu-bas li:last-child{position:absolute;right:20px;top:20px}
-  .fond[data-fond="ash-games"],#ash-games .fond-jeu{object-position:76% 50%}
-  .fond[data-fond="survie"],#survie .fond-jeu{object-position:88% 50%}
-  .fond[data-fond="iles-de-cendre"],#iles-de-cendre .fond-jeu{object-position:72% 50%}
-  .fond[data-fond="brez-wars"],#brez-wars .fond-jeu{object-position:68% 50%}
-  .fond[data-fond="flame-raid"],#flame-raid .fond-jeu{object-position:62% 50%}
-  .fond[data-fond="mini-jeux"],#mini-jeux .fond-jeu{object-position:74% 50%}
   .legal{display:none}
+  .quoi{font-size:18px;max-width:270px;text-shadow:0 1px 10px rgba(14,12,11,.75)}
   .fissure{height:22px}
   .serveur{flex-wrap:wrap;align-content:center;gap:8px 12px}
   .serveur .fissure{top:-11px}
@@ -587,14 +627,15 @@ html.js body[data-ecran="top"] .pied{display:none}
   .haut a{height:46px;font-size:20px}
   .toast{top:70px}
   .page{padding-top:86px;padding-bottom:56px}
-  .jeu .page{padding-top:30px}
-  .affiche{min-height:calc(100svh - var(--barre) - 84px);padding-top:80px;padding-bottom:34px}
-  .affiche::before{background:linear-gradient(0deg,#0E0C0B 32%,rgba(14,12,11,.66) 50%,rgba(14,12,11,0) 78%)}
+  .jeu .page{padding-top:40px}
+  .affiche{--calme:44svh;min-height:calc(100svh - var(--barre));padding-bottom:22px}
+  .affiche-texte{display:block}
+  .affiche-texte .direct{margin-top:10px}
+  .pitch{margin-top:8px}
   .genre{font-size:21px}
   .nom-jeu{font-size:clamp(52px,17.5vw,84px)}
   #iles-de-cendre .nom-jeu{font-size:clamp(44px,14.8vw,84px)}
-  .fond-jeu{height:68%}
-  .fond{height:74%}
+  .fond{height:78%;object-position:50% 100%}
   .pitch{font-size:19px}
   .page h3{font-size:28px}
   .page .etapes h3{font-size:19px}
@@ -613,10 +654,26 @@ html.js body[data-ecran="top"] .pied{display:none}
   .legende img{width:150px;height:150px}
   .legende p{font-size:20px}.legende .devise{font-size:40px}
   .question summary{font-size:19px}
-  .suivant{flex-wrap:wrap;gap:8px 14px;margin-top:48px;font-size:42px}
-  .suivant span{width:100%}
-  .suivant img{width:38px;height:38px}
+  .suivant{height:230px;padding-bottom:22px;font-size:52px}
+  .suivant img{object-position:50% 58%}
+  .mots{font-size:clamp(46px,14vw,64px) !important}
+  .regle{grid-template-columns:minmax(0,1fr)}
+  .regle .schema{display:block;margin-top:20px}
+  .regle .schema figcaption{margin-top:10px}
+  .trois{padding-top:0}
+  .trois li{grid-template-columns:44px minmax(0,1fr);gap:16px;padding:20px 0}
+  .trois img{width:44px;height:44px}
+  .trois h4{font-size:26px}
+  .trois p{font-size:17.5px;margin-top:5px}
+  .tuiles{grid-template-columns:1fr 1fr;gap:26px 14px;margin-top:24px}
+  .tuiles h4{font-size:21px;margin-top:10px}
+  .tuiles p{font-size:15.5px;line-height:1.4}
   .pied{grid-template-columns:minmax(0,1fr);gap:28px}
+}
+/* petit téléphone */
+@media (max-width:820px) and (max-height:700px){
+  .titre{--rang:35px;padding-top:12px;padding-bottom:20px}.titre-blocs{width:190px}.gauche{gap:6px}
+  .quoi{font-size:16px;max-width:240px}.fiche p{font-size:16.5px;line-height:1.3}.voir{min-height:44px;margin-top:8px}.menu .on .fiche{padding-bottom:8px}
 }
 /* tablette debout */
 @media (min-width:600px) and (max-width:820px){
@@ -642,12 +699,12 @@ html.js body[data-ecran="top"] .pied{display:none}
   <!-- ====================================================================== L'ÉCRAN TITRE : le menu des jeux -->
   <section class="ecran titre on" id="top" data-ici="ash-games" aria-label="Le menu">
     <div class="fonds" aria-hidden="true">
-      <img class="fond on" data-fond="ash-games" src="img/titre/ash.webp" width="2200" height="1320" alt="">
-      <img class="fond" data-fond="brez-wars" data-src="img/titre/brez.webp" width="2200" height="1320" alt="">
-      <img class="fond" data-fond="flame-raid" data-src="img/flame.webp" width="2400" height="1440" alt="">
-      <img class="fond" data-fond="iles-de-cendre" data-src="img/iles.webp" width="2400" height="1440" alt="">
-      <img class="fond" data-fond="mini-jeux" data-src="img/vrai/duel.webp" width="2400" height="1440" alt="">
-      <img class="fond" data-fond="survie" data-src="img/jeu/survie.webp" width="2400" height="1440" alt="">
+      <picture><source media="(max-width:820px)" srcset="img/tel/ash.webp"><img class="fond on" data-fond="ash-games" src="img/titre/ash.webp" alt=""></picture>
+      <picture><source media="(max-width:820px)" data-srcset="img/tel/brez.webp"><img class="fond" data-fond="brez-wars" data-src="img/titre/brez.webp" alt=""></picture>
+      <picture><source media="(max-width:820px)" data-srcset="img/tel/flame.webp"><img class="fond" data-fond="flame-raid" data-src="img/flame.webp" alt=""></picture>
+      <picture><source media="(max-width:820px)" data-srcset="img/tel/iles.webp"><img class="fond" data-fond="iles-de-cendre" data-src="img/iles.webp" alt=""></picture>
+      <picture><source media="(max-width:820px)" data-srcset="img/tel/mini.webp"><img class="fond" data-fond="mini-jeux" data-src="img/titre/mini.webp" alt=""></picture>
+      <picture><source media="(max-width:820px)" data-srcset="img/tel/survie.webp"><img class="fond" data-fond="survie" data-src="img/jeu/survie.webp" alt=""></picture>
     </div>
     <div class="gauche">
       <h1 class="titre-blocs" aria-label="Cendres MC"><span class="grand"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 912 237">
@@ -2820,6 +2877,7 @@ html.js body[data-ecran="top"] .pied{display:none}
 <rect x="81.8" y="66.0" width="1.7" height="10.5" fill="#AC371B"/>
 </g>
 </svg></span></h1>
+      <p class="quoi">Serveur Minecraft <b>gratuit</b>, sur PC, téléphone et tablette.</p>
       <nav aria-label="Les jeux"><ul class="menu">
         <li class="on" data-jeu="ash-games"><a href="#ash-games"><img class="px" src="img/icones/ash.svg" width="64" height="64" alt=""><b>Ash Games</b><i class="compte" data-mode="ash" hidden></i></a>
           <div class="fiche"><p>Un terrain, des coffres, une zone de cendres qui avance.</p><p class="qui">Seul contre des tributs, chacun pour soi ou en duo</p><a class="voir" href="#ash-games" tabindex="-1" aria-label="Voir Ash Games">Voir le jeu</a></div></li>
@@ -2836,15 +2894,15 @@ html.js body[data-ecran="top"] .pied{display:none}
       </ul></nav>
       <nav aria-label="Le site"><ul class="menu-bas">
         <li><a href="#rejoindre">Rejoindre</a></li><li><a href="#participer">Participer</a></li><li><a href="#nouveautes">Nouveautés</a></li><li><a href="#questions">Questions</a></li><li><a href="https://discord.gg/XNAFCwQxMy">Discord</a></li>
-      </ul></nav>
+      </ul>
+      <p class="legal">Serveur en bêta. Pas un produit officiel Minecraft, ni associé à Mojang ou Microsoft.</p></nav>
     </div>
-    <p class="legal">Serveur en bêta. Pas un produit officiel Minecraft, ni associé à Mojang ou Microsoft.</p>
   </section>
 
   <!-- ====================================================================== LA PAGE DE CHAQUE JEU -->
-  <section class="ecran jeu" id="ash-games" aria-labelledby="t-ash-games" data-avant="survie" data-apres="brez-wars">
+  <section class="ecran jeu" id="ash-games" data-graine="36" data-part=".8,.75" aria-labelledby="t-ash-games" data-avant="survie" data-apres="brez-wars">
       <div class="affiche">
-        <img class="fond-jeu" src="img/titre/ash.webp" width="2200" height="1320" alt="Le centre d'une arène des Ash Games au soleil couchant : des rangées de coquelicots, une allée de pierre, et une corne d'abondance en fer autour des coffres">
+        <div class="lieu"><picture><source media="(max-width:820px)" srcset="img/tel/ash.webp" width="900" height="1600"><img width="2200" height="1320" class="fond-jeu" src="img/titre/ash.webp" alt="Le centre d'une arène des Ash Games au soleil couchant : des rangées de coquelicots, une allée de pierre, et une corne d'abondance en fer autour des coffres"></picture></div>
         <div class="affiche-texte">
           <p class="genre">Grand jeu · <span>façon Hunger Games</span></p>
           <h2 class="nom-jeu" id="t-ash-games" tabindex="-1">Ash Games</h2>
@@ -2853,34 +2911,27 @@ html.js body[data-ecran="top"] .pied{display:none}
           <ul class="faits">
             <li><img class="px" src="img/tetes/skeleton.webp" alt=""><span><b>Seul</b>contre des tributs</span></li>
             <li><img class="px" src="img/objets/lead.png" alt=""><span><b>À plusieurs</b>chacun pour soi ou en duo</span></li>
-            <li><img class="px" src="img/objets/clock.png" alt=""><span><b>30 à 60 min</b>par partie</span></li>
+            <li><img class="px" src="img/objets/clock.png" alt=""><span><b>20 à 35 min</b>si tu tiens jusqu'au bout</span></li>
           </ul>
         </div>
       </div>
       <div class="page">
-      <div class="temps">
-        <figure class="schema"><div role="img" aria-label="La zone de cendres se resserre : reste dedans, le dernier en vie gagne"><svg viewBox="0 0 240 150" data-fige="5"><path class="terrain" d="M84 9h72l34 30v72l-34 30h-72l-34-30v-72z"/><circle class="zone" cx="120" cy="75" r="64"><animate attributeName="r" values="64;64;13;13;64" keyTimes="0;.1;.78;.96;1" dur="10s" repeatCount="indefinite"/></circle><rect class="t" x="62" y="52" width="6" height="6"><animate attributeName="opacity" values="1;1;0;0;1" keyTimes="0;0.18;0.20;.96;1" dur="10s" repeatCount="indefinite"/></rect><rect class="t" x="155" y="40" width="6" height="6"><animate attributeName="opacity" values="1;1;0;0;1" keyTimes="0;0.29;0.31;.96;1" dur="10s" repeatCount="indefinite"/></rect><rect class="t" x="109" y="114" width="6" height="6"><animate attributeName="opacity" values="1;1;0;0;1" keyTimes="0;0.38;0.40;.96;1" dur="10s" repeatCount="indefinite"/></rect><rect class="t" x="148" y="90" width="6" height="6"><animate attributeName="opacity" values="1;1;0;0;1" keyTimes="0;0.47;0.49;.96;1" dur="10s" repeatCount="indefinite"/></rect><rect class="t" x="92" y="86" width="6" height="6"><animate attributeName="opacity" values="1;1;0;0;1" keyTimes="0;0.57;0.59;.96;1" dur="10s" repeatCount="indefinite"/></rect><rect class="t" x="113" y="50" width="6" height="6"><animate attributeName="opacity" values="1;1;0;0;1" keyTimes="0;0.66;0.68;.96;1" dur="10s" repeatCount="indefinite"/></rect><rect class="t" x="128" y="83" width="6" height="6"><animate attributeName="opacity" values="1;1;0;0;1" keyTimes="0;0.74;0.76;.96;1" dur="10s" repeatCount="indefinite"/></rect><circle class="gagne" cx="120" cy="75" r="9" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.78;.82;.96;1" dur="10s" repeatCount="indefinite"/></circle><rect class="toi" x="116.5" y="71.5" width="7" height="7"/></svg></div><figcaption>La zone se resserre</figcaption></figure>
-        <div class="pas trois" data-pas="auto">
-          <p class="pas-titre">Une partie en trois temps</p>
-          <div class="pas-tetes" aria-label="Une partie en trois temps">
-            <button type="button"><i>1</i><img class="px" src="img/objets/stone_sword.png" alt=""><b>Choisis ton kit</b></button>
-            <button type="button"><i>2</i><img class="px" src="img/objets/golden_apple.png" alt=""><b>Pille et survis</b></button>
-            <button type="button"><i>3</i><img class="px" src="img/objets/blaze_powder.png" alt=""><b>Fuis les cendres</b></button>
-          </div>
-          <div class="pas-corps">
-            <p>Guerrier, Archer, Éclaireur… un kit pour chaque style.</p>
-            <p>Coffres, épreuves, domaines gardés. La nuit, gare aux monstres.</p>
-            <p>La zone se resserre. Le dernier debout l'emporte.</p>
-          </div>
-        </div>
+      <div class="regle">
+        <div class="regle-gauche"><h3 class="mots">La zone arrive.</h3>
+        <figure class="schema"><div role="img" aria-label="La zone de cendres se resserre : reste dedans, le dernier en vie gagne"><svg viewBox="0 0 240 150" data-fige="5"><path class="terrain" d="M84 9h72l34 30v72l-34 30h-72l-34-30v-72z"/><circle class="zone" cx="120" cy="75" r="64"><animate attributeName="r" values="64;64;13;13;64" keyTimes="0;.1;.78;.96;1" dur="10s" repeatCount="indefinite"/></circle><rect class="t" x="62" y="52" width="6" height="6"><animate attributeName="opacity" values="1;1;0;0;1" keyTimes="0;0.18;0.20;.96;1" dur="10s" repeatCount="indefinite"/></rect><rect class="t" x="155" y="40" width="6" height="6"><animate attributeName="opacity" values="1;1;0;0;1" keyTimes="0;0.29;0.31;.96;1" dur="10s" repeatCount="indefinite"/></rect><rect class="t" x="109" y="114" width="6" height="6"><animate attributeName="opacity" values="1;1;0;0;1" keyTimes="0;0.38;0.40;.96;1" dur="10s" repeatCount="indefinite"/></rect><rect class="t" x="148" y="90" width="6" height="6"><animate attributeName="opacity" values="1;1;0;0;1" keyTimes="0;0.47;0.49;.96;1" dur="10s" repeatCount="indefinite"/></rect><rect class="t" x="92" y="86" width="6" height="6"><animate attributeName="opacity" values="1;1;0;0;1" keyTimes="0;0.57;0.59;.96;1" dur="10s" repeatCount="indefinite"/></rect><rect class="t" x="113" y="50" width="6" height="6"><animate attributeName="opacity" values="1;1;0;0;1" keyTimes="0;0.66;0.68;.96;1" dur="10s" repeatCount="indefinite"/></rect><rect class="t" x="128" y="83" width="6" height="6"><animate attributeName="opacity" values="1;1;0;0;1" keyTimes="0;0.74;0.76;.96;1" dur="10s" repeatCount="indefinite"/></rect><circle class="gagne" cx="120" cy="75" r="9" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.78;.82;.96;1" dur="10s" repeatCount="indefinite"/></circle><rect class="toi" x="116.5" y="71.5" width="7" height="7"/></svg></div><figcaption>La zone se resserre</figcaption></figure></div>
+        <ol class="trois" aria-label="Une partie en trois temps">
+          <li><img class="px" src="img/objets/stone_sword.png" alt=""><div><h4>Choisis ton kit</h4><p>Guerrier, Archer, Éclaireur… un kit pour chaque style.</p></div></li>
+          <li><img class="px" src="img/objets/golden_apple.png" alt=""><div><h4>Pille et survis</h4><p>Coffres, épreuves, domaines gardés. La nuit, gare aux monstres.</p></div></li>
+          <li><img class="px" src="img/objets/blaze_powder.png" alt=""><div><h4>Fuis les cendres</h4><p>La zone se resserre. Le dernier debout l'emporte.</p></div></li>
+        </ol>
       </div>
-      <a class="suivant" href="#brez-wars"><span>Jeu suivant</span><img class="px" src="img/icones/brez.svg" width="64" height="64" alt=""><b>Brez Wars</b></a>
       </div>
+      <a class="suivant" href="#brez-wars"><picture><source media="(max-width:820px)" srcset="img/tel/brez.webp"><img src="img/titre/brez.webp" loading="lazy" alt=""></picture><span>Jeu suivant</span><b>Brez Wars</b></a>
   </section>
 
-  <section class="ecran jeu" id="brez-wars" aria-labelledby="t-brez-wars" data-avant="ash-games" data-apres="flame-raid">
+  <section class="ecran jeu" id="brez-wars" data-graine="14" data-part=".7,.76" aria-labelledby="t-brez-wars" data-avant="ash-games" data-apres="flame-raid">
       <div class="affiche">
-        <img class="fond-jeu" src="img/titre/brez.webp" width="2200" height="1320" loading="lazy" alt="Le Marché de Brez Wars vu depuis la rivière, au soleil couchant : un étal à rayures, le drapeau aux quatre couleurs, et des cerisiers qui se reflètent dans l'eau">
+        <div class="lieu"><picture><source media="(max-width:820px)" srcset="img/tel/brez.webp" width="900" height="1600"><img width="2200" height="1320" loading="lazy" class="fond-jeu" src="img/titre/brez.webp" alt="Le Marché de Brez Wars vu depuis la rivière, au soleil couchant : un étal à rayures, le drapeau aux quatre couleurs, et des cerisiers qui se reflètent dans l'eau"></picture></div>
         <div class="affiche-texte">
           <p class="genre">Grand jeu · <span>en équipe</span></p>
           <h2 class="nom-jeu" id="t-brez-wars" tabindex="-1">Brez Wars</h2>
@@ -2894,29 +2945,22 @@ html.js body[data-ecran="top"] .pied{display:none}
         </div>
       </div>
       <div class="page">
-      <div class="temps">
-        <figure class="schema"><div role="img" aria-label="Quatre camps autour du centre : les feux s’éteignent un à un, le dernier allumé gagne"><svg viewBox="0 0 240 150" data-fige="5"><path class="trait tiret" d="M70 50l32 16M170 50l-32 16M70 100l32-16M170 100l-32-16"/><path class="trait" d="M120 57l18 18-18 18-18-18z"/><rect class="or" x="117" y="72" width="6" height="6"/><rect class="trait toi-trait" x="32" y="14" width="34" height="34"/><path class="feu" d="M46 37h6v-6h-2v-4h-2v4h-2z"/><circle class="gagne" cx="49" cy="32" r="12" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.68;.72;.96;1" dur="10s" repeatCount="indefinite"/></circle><rect class="trait" x="174" y="14" width="34" height="34"/><path class="feu" d="M188 37h6v-6h-2v-4h-2v4h-2z"><animate attributeName="fill" values="#FF7A3D;#FF7A3D;#4A4550;#4A4550;#FF7A3D" keyTimes="0;0.25;0.27;.96;1" dur="10s" repeatCount="indefinite"/></path><rect class="eau" x="189" y="7" width="4" height="4" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.18;0.19;0.25;0.26;1" dur="10s" repeatCount="indefinite"/><animate attributeName="y" values="7;7;25;25" keyTimes="0;0.18;0.25;1" dur="10s" repeatCount="indefinite"/></rect><rect class="trait" x="174" y="102" width="34" height="34"/><path class="feu" d="M188 125h6v-6h-2v-4h-2v4h-2z"><animate attributeName="fill" values="#FF7A3D;#FF7A3D;#4A4550;#4A4550;#FF7A3D" keyTimes="0;0.45;0.47;.96;1" dur="10s" repeatCount="indefinite"/></path><rect class="eau" x="189" y="95" width="4" height="4" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.38;0.39;0.45;0.46;1" dur="10s" repeatCount="indefinite"/><animate attributeName="y" values="95;95;113;113" keyTimes="0;0.38;0.45;1" dur="10s" repeatCount="indefinite"/></rect><rect class="trait" x="32" y="102" width="34" height="34"/><path class="feu" d="M46 125h6v-6h-2v-4h-2v4h-2z"><animate attributeName="fill" values="#FF7A3D;#FF7A3D;#4A4550;#4A4550;#FF7A3D" keyTimes="0;0.65;0.67;.96;1" dur="10s" repeatCount="indefinite"/></path><rect class="eau" x="47" y="95" width="4" height="4" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.58;0.59;0.65;0.66;1" dur="10s" repeatCount="indefinite"/><animate attributeName="y" values="95;95;113;113" keyTimes="0;0.58;0.65;1" dur="10s" repeatCount="indefinite"/></rect></svg></div><figcaption>Dernier feu allumé : victoire</figcaption></figure>
-        <div class="pas trois" data-pas="auto">
-          <p class="pas-titre">Une partie en trois temps</p>
-          <div class="pas-tetes" aria-label="Une partie en trois temps">
-            <button type="button"><i>1</i><img class="px" src="img/objets/iron_pickaxe.png" alt=""><b>Prépare ta base</b></button>
-            <button type="button"><i>2</i><img class="px" src="img/objets/emerald.png" alt=""><b>Le centre s'ouvre</b></button>
-            <button type="button"><i>3</i><img class="px" src="img/objets/water_bucket.png" alt=""><b>Éteins les feux</b></button>
-          </div>
-          <div class="pas-corps">
-            <p>5 à 20 minutes à l'abri, au choix : mine, engage un bâtisseur, monte ton château.</p>
-            <p>Le Marché : minerais riches et quatre marchands. Donne une mission à chaque tribut.</p>
-            <p>Perce leurs murs. Un seau d'eau éteint un feu pour de bon. La dernière équipe gagne.</p>
-          </div>
-        </div>
+      <div class="regle">
+        <div class="regle-gauche"><h3 class="mots">Garde ton feu.</h3>
+        <figure class="schema"><div role="img" aria-label="Quatre camps autour du centre : les feux s’éteignent un à un, le dernier allumé gagne"><svg viewBox="0 0 240 150" data-fige="5"><path class="trait tiret" d="M70 50l32 16M170 50l-32 16M70 100l32-16M170 100l-32-16"/><path class="trait" d="M120 57l18 18-18 18-18-18z"/><rect class="or" x="117" y="72" width="6" height="6"/><rect class="trait toi-trait" x="32" y="14" width="34" height="34"/><path class="feu" d="M46 37h6v-6h-2v-4h-2v4h-2z"/><circle class="gagne" cx="49" cy="32" r="12" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.68;.72;.96;1" dur="10s" repeatCount="indefinite"/></circle><rect class="trait" x="174" y="14" width="34" height="34"/><path class="feu" d="M188 37h6v-6h-2v-4h-2v4h-2z"><animate attributeName="fill" values="#FF7A3D;#FF7A3D;#4A4550;#4A4550;#FF7A3D" keyTimes="0;0.25;0.27;.96;1" dur="10s" repeatCount="indefinite"/></path><rect class="eau" x="189" y="7" width="4" height="4" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.18;0.19;0.25;0.26;1" dur="10s" repeatCount="indefinite"/><animate attributeName="y" values="7;7;25;25" keyTimes="0;0.18;0.25;1" dur="10s" repeatCount="indefinite"/></rect><rect class="trait" x="174" y="102" width="34" height="34"/><path class="feu" d="M188 125h6v-6h-2v-4h-2v4h-2z"><animate attributeName="fill" values="#FF7A3D;#FF7A3D;#4A4550;#4A4550;#FF7A3D" keyTimes="0;0.45;0.47;.96;1" dur="10s" repeatCount="indefinite"/></path><rect class="eau" x="189" y="95" width="4" height="4" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.38;0.39;0.45;0.46;1" dur="10s" repeatCount="indefinite"/><animate attributeName="y" values="95;95;113;113" keyTimes="0;0.38;0.45;1" dur="10s" repeatCount="indefinite"/></rect><rect class="trait" x="32" y="102" width="34" height="34"/><path class="feu" d="M46 125h6v-6h-2v-4h-2v4h-2z"><animate attributeName="fill" values="#FF7A3D;#FF7A3D;#4A4550;#4A4550;#FF7A3D" keyTimes="0;0.65;0.67;.96;1" dur="10s" repeatCount="indefinite"/></path><rect class="eau" x="47" y="95" width="4" height="4" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.58;0.59;0.65;0.66;1" dur="10s" repeatCount="indefinite"/><animate attributeName="y" values="95;95;113;113" keyTimes="0;0.58;0.65;1" dur="10s" repeatCount="indefinite"/></rect></svg></div><figcaption>Dernier feu allumé : victoire</figcaption></figure></div>
+        <ol class="trois" aria-label="Une partie en trois temps">
+          <li><img class="px" src="img/objets/iron_pickaxe.png" alt=""><div><h4>Prépare ta base</h4><p>5 à 20 minutes à l'abri, au choix : mine, engage un bâtisseur, monte ton château.</p></div></li>
+          <li><img class="px" src="img/objets/emerald.png" alt=""><div><h4>Le centre s'ouvre</h4><p>Le Marché : minerais riches et quatre marchands. Donne une mission à chaque tribut.</p></div></li>
+          <li><img class="px" src="img/objets/water_bucket.png" alt=""><div><h4>Éteins les feux</h4><p>Perce leurs murs. Un seau d'eau éteint un feu pour de bon. La dernière équipe gagne.</p></div></li>
+        </ol>
       </div>
-      <a class="suivant" href="#flame-raid"><span>Jeu suivant</span><img class="px" src="img/icones/flamme.svg" width="64" height="64" alt=""><b>Flame Raid</b></a>
       </div>
+      <a class="suivant" href="#flame-raid"><picture><source media="(max-width:820px)" srcset="img/tel/flame.webp"><img src="img/flame.webp" loading="lazy" alt=""></picture><span>Jeu suivant</span><b>Flame Raid</b></a>
   </section>
 
-  <section class="ecran jeu" id="flame-raid" aria-labelledby="t-flame-raid" data-avant="brez-wars" data-apres="iles-de-cendre">
+  <section class="ecran jeu" id="flame-raid" data-graine="47" data-part=".72,.68" aria-labelledby="t-flame-raid" data-avant="brez-wars" data-apres="iles-de-cendre">
       <div class="affiche">
-        <img class="fond-jeu" src="img/flame.webp" width="2400" height="1440" loading="lazy" alt="La vallée de Flame Raid au soleil couchant : des fleurs et de la terre brûlée au premier plan, la forteresse au fond, et la braise qui perce les montagnes">
+        <div class="lieu"><picture><source media="(max-width:820px)" srcset="img/tel/flame.webp" width="900" height="1600"><img width="2200" height="1320" loading="lazy" class="fond-jeu" src="img/flame.webp" alt="La vallée de Flame Raid au soleil couchant : des fleurs et de la terre brûlée au premier plan, la forteresse au fond, et la braise qui perce les montagnes"></picture></div>
         <div class="affiche-texte">
           <p class="genre">Grand jeu · <span>deux camps</span></p>
           <h2 class="nom-jeu" id="t-flame-raid" tabindex="-1">Flame Raid</h2>
@@ -2929,29 +2973,22 @@ html.js body[data-ecran="top"] .pied{display:none}
         </div>
       </div>
       <div class="page">
-      <div class="temps">
-        <figure class="schema"><div role="img" aria-label="Un joueur traverse la vallée, prend la Flamme de la forteresse d’en face et la ramène sur son socle"><svg viewBox="0 0 240 150" data-fige="6"><path class="trait fond-trait" d="M54 100L88 44l30 30 32-36 36 62"/><path class="trait" d="M8 118h224"/><path class="fort" d="M14 118V74h8v6h8v-6h8v6h8v-6h8v44z"/><path class="fort eux" d="M186 118V74h8v6h8v-6h8v6h8v-6h8v44z"/><rect class="or" x="115" y="108" width="10" height="10"/><rect class="feu" x="118" y="102" width="4" height="4"/><path class="feu" d="M23 70h6v-6h-2v-4h-2v4h-2z"/><path class="trait" d="M38 72h10"/><circle class="gagne" cx="43" cy="62" r="11" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.86;.89;.97;1" dur="10s" repeatCount="indefinite"/></circle><rect class="toi" x="-3" y="-3" width="6" height="6"><animateTransform attributeName="transform" type="translate" values="58,114;58,114;182,114;182,114;58,114;58,114" keyTimes="0;.05;.35;.42;.78;1" dur="10s" repeatCount="indefinite"/></rect><path class="feu" d="M-3 4h6v-6h-2v-4h-2v4h-2z"><animateTransform attributeName="transform" type="translate" values="206,66;206,66;182,104;58,104;43,66;43,66;206,66" keyTimes="0;.35;.42;.78;.86;.97;1" dur="10s" repeatCount="indefinite"/></path></svg></div><figcaption>Vole leur Flamme, ramène-la</figcaption></figure>
-        <div class="pas trois" data-pas="auto">
-          <p class="pas-titre">Une manche en trois temps</p>
-          <div class="pas-tetes" aria-label="Une manche en trois temps">
-            <button type="button"><i>1</i><img class="px" src="img/objets/bow.png" alt=""><b>Choisis ton rôle</b></button>
-            <button type="button"><i>2</i><img class="px" src="img/objets/iron_door.png" alt=""><b>Entre chez eux</b></button>
-            <button type="button"><i>3</i><img class="px" src="img/objets/blaze_powder.png" alt=""><b>Ramène la Flamme</b></button>
-          </div>
-          <div class="pas-corps">
-            <p>Éclaireur au grappin, Archer, Guerrier ou l'Ancien et sa lance.</p>
-            <p>Casse leur porte, qui se fissure à chaque coup, ou prends le long détour par la galerie.</p>
-            <p>Pose-la sur ton socle. La Forge, au milieu de la vallée, répare la porte du camp qui la tient.</p>
-          </div>
-        </div>
+      <div class="regle">
+        <div class="regle-gauche"><h3 class="mots">Vole la Flamme.</h3>
+        <figure class="schema"><div role="img" aria-label="Un joueur traverse la vallée, prend la Flamme de la forteresse d’en face et la ramène sur son socle"><svg viewBox="0 0 240 150" data-fige="6"><path class="trait fond-trait" d="M54 100L88 44l30 30 32-36 36 62"/><path class="trait" d="M8 118h224"/><path class="fort" d="M14 118V74h8v6h8v-6h8v6h8v-6h8v44z"/><path class="fort eux" d="M186 118V74h8v6h8v-6h8v6h8v-6h8v44z"/><rect class="or" x="115" y="108" width="10" height="10"/><rect class="feu" x="118" y="102" width="4" height="4"/><path class="feu" d="M23 70h6v-6h-2v-4h-2v4h-2z"/><path class="trait" d="M38 72h10"/><circle class="gagne" cx="43" cy="62" r="11" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.86;.89;.97;1" dur="10s" repeatCount="indefinite"/></circle><rect class="toi" x="-3" y="-3" width="6" height="6"><animateTransform attributeName="transform" type="translate" values="58,114;58,114;182,114;182,114;58,114;58,114" keyTimes="0;.05;.35;.42;.78;1" dur="10s" repeatCount="indefinite"/></rect><path class="feu" d="M-3 4h6v-6h-2v-4h-2v4h-2z"><animateTransform attributeName="transform" type="translate" values="206,66;206,66;182,104;58,104;43,66;43,66;206,66" keyTimes="0;.35;.42;.78;.86;.97;1" dur="10s" repeatCount="indefinite"/></path></svg></div><figcaption>Vole leur Flamme, ramène-la</figcaption></figure></div>
+        <ol class="trois" aria-label="Une manche en trois temps">
+          <li><img class="px" src="img/objets/bow.png" alt=""><div><h4>Choisis ton rôle</h4><p>Éclaireur au grappin, Archer, Guerrier ou l'Ancien et sa lance.</p></div></li>
+          <li><img class="px" src="img/objets/iron_door.png" alt=""><div><h4>Entre chez eux</h4><p>Casse leur porte, qui se fissure à chaque coup, ou prends le long détour par la galerie.</p></div></li>
+          <li><img class="px" src="img/objets/blaze_powder.png" alt=""><div><h4>Ramène la Flamme</h4><p>Pose-la sur ton socle. La Forge, au milieu de la vallée, répare la porte du camp qui la tient.</p></div></li>
+        </ol>
       </div>
-      <a class="suivant" href="#iles-de-cendre"><span>Jeu suivant</span><img class="px" src="img/objets/oak_sapling.png" width="64" height="64" alt=""><b>Îles de cendre</b></a>
       </div>
+      <a class="suivant" href="#iles-de-cendre"><picture><source media="(max-width:820px)" srcset="img/tel/iles.webp"><img src="img/iles.webp" loading="lazy" alt=""></picture><span>Jeu suivant</span><b>Îles de cendre</b></a>
   </section>
 
-  <section class="ecran jeu" id="iles-de-cendre" aria-labelledby="t-iles-de-cendre" data-avant="flame-raid" data-apres="mini-jeux">
+  <section class="ecran jeu" id="iles-de-cendre" data-graine="55" data-part=".74,.76" data-second="img/jeu/ile-grande.webp" aria-labelledby="t-iles-de-cendre" data-avant="flame-raid" data-apres="mini-jeux">
       <div class="affiche">
-        <img class="fond-jeu" src="img/iles.webp" width="2400" height="1440" loading="lazy" alt="La Place des îles vue d'une petite île voisine, au soleil couchant : un grand cerisier à lanternes, les étals des marchands, et des îles qui flottent autour">
+        <div class="lieu"><picture><source media="(max-width:820px)" srcset="img/tel/iles.webp" width="900" height="1600"><img width="2200" height="1320" loading="lazy" class="fond-jeu" src="img/iles.webp" alt="La Place des îles vue d'une petite île voisine, au soleil couchant : un grand cerisier à lanternes, les étals des marchands, et des îles qui flottent autour"></picture></div>
         <div class="affiche-texte">
           <p class="genre">Toujours ouvert · <span>ton île dans le ciel</span></p>
           <h2 class="nom-jeu" id="t-iles-de-cendre" tabindex="-1">Îles de cendre</h2>
@@ -2964,21 +3001,14 @@ html.js body[data-ecran="top"] .pied{display:none}
         </div>
       </div>
       <div class="page">
-      <div class="temps">
-        <figure class="schema"><div role="img" aria-label="Une île carrée qui grandit de 16 par 16 à 64 par 64 blocs, avec les pièces gagnées"><svg viewBox="0 0 240 150" data-fige="8"><rect class="trait tiret" x="68" y="10" width="104" height="104"/><rect class="ile-qui-grandit" x="107" y="49" width="26" height="26"><animate attributeName="x" values="107;107;68;68;107" keyTimes="0;.12;.7;.95;1" dur="10s" repeatCount="indefinite"/><animate attributeName="y" values="49;49;10;10;49" keyTimes="0;.12;.7;.95;1" dur="10s" repeatCount="indefinite"/><animate attributeName="width" values="26;26;104;104;26" keyTimes="0;.12;.7;.95;1" dur="10s" repeatCount="indefinite"/><animate attributeName="height" values="26;26;104;104;26" keyTimes="0;.12;.7;.95;1" dur="10s" repeatCount="indefinite"/></rect><image class="px" href="img/objets/oak_sapling.png" x="112" y="54" width="16" height="16"/><rect class="or" x="98" y="134" width="4" height="4" opacity="0"><animate attributeName="y" values="134;134;84;84" keyTimes="0;0.14;0.28;1" dur="10s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;0;1;0;0" keyTimes="0;0.14;0.18;0.28;1" dur="10s" repeatCount="indefinite"/></rect><rect class="or" x="120" y="134" width="4" height="4" opacity="0"><animate attributeName="y" values="134;134;84;84" keyTimes="0;0.30;0.44;1" dur="10s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;0;1;0;0" keyTimes="0;0.30;0.34;0.44;1" dur="10s" repeatCount="indefinite"/></rect><rect class="or" x="142" y="134" width="4" height="4" opacity="0"><animate attributeName="y" values="134;134;84;84" keyTimes="0;0.46;0.60;1" dur="10s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;0;1;0;0" keyTimes="0;0.46;0.50;0.60;1" dur="10s" repeatCount="indefinite"/></rect><text class="mesure" x="120" y="141" text-anchor="middle">16 × 16<animate attributeName="opacity" values="1;1;0;0;1" keyTimes="0;.4;.45;.95;1" dur="10s" repeatCount="indefinite"/></text><text class="mesure" x="120" y="141" text-anchor="middle" opacity="0">64 × 64<animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.62;.7;.95;1" dur="10s" repeatCount="indefinite"/></text></svg></div><figcaption>Ton île grandit avec tes pièces</figcaption></figure>
-        <div class="pas trois" data-pas="auto">
-          <p class="pas-titre">Ton île en trois temps</p>
-          <div class="pas-tetes" aria-label="Ton île en trois temps">
-            <button type="button"><i>1</i><img class="px" src="img/objets/wheat.png" alt=""><b>Récolte</b></button>
-            <button type="button"><i>2</i><img class="px" src="img/objets/emerald.png" alt=""><b>Vends et achète</b></button>
-            <button type="button"><i>3</i><img class="px" src="img/objets/oak_sapling.png" alt=""><b>Agrandis</b></button>
-          </div>
-          <div class="pas-corps">
-            <p>Blé, cannes, pastèques, pierre, animaux : tout pousse sur ton île, 100&nbsp;% vanilla.</p>
-            <p>Le négociant achète tes récoltes en pièces. Les marchands vendent le reste : sable, lave, minerais, décoration.</p>
-            <p>De 16 × 16 à 64 × 64 blocs, en pièces. Les défis en rapportent aussi, et le classement montre les plus belles îles.</p>
-          </div>
-        </div>
+      <div class="regle">
+        <div class="regle-gauche"><h3 class="mots">Ton île grandit.</h3>
+        <figure class="schema"><div role="img" aria-label="Une île carrée qui grandit de 16 par 16 à 64 par 64 blocs, avec les pièces gagnées"><svg viewBox="0 0 240 150" data-fige="8"><rect class="trait tiret" x="68" y="10" width="104" height="104"/><rect class="ile-qui-grandit" x="107" y="49" width="26" height="26"><animate attributeName="x" values="107;107;68;68;107" keyTimes="0;.12;.7;.95;1" dur="10s" repeatCount="indefinite"/><animate attributeName="y" values="49;49;10;10;49" keyTimes="0;.12;.7;.95;1" dur="10s" repeatCount="indefinite"/><animate attributeName="width" values="26;26;104;104;26" keyTimes="0;.12;.7;.95;1" dur="10s" repeatCount="indefinite"/><animate attributeName="height" values="26;26;104;104;26" keyTimes="0;.12;.7;.95;1" dur="10s" repeatCount="indefinite"/></rect><image class="px" href="img/objets/oak_sapling.png" x="112" y="54" width="16" height="16"/><rect class="or" x="98" y="134" width="4" height="4" opacity="0"><animate attributeName="y" values="134;134;84;84" keyTimes="0;0.14;0.28;1" dur="10s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;0;1;0;0" keyTimes="0;0.14;0.18;0.28;1" dur="10s" repeatCount="indefinite"/></rect><rect class="or" x="120" y="134" width="4" height="4" opacity="0"><animate attributeName="y" values="134;134;84;84" keyTimes="0;0.30;0.44;1" dur="10s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;0;1;0;0" keyTimes="0;0.30;0.34;0.44;1" dur="10s" repeatCount="indefinite"/></rect><rect class="or" x="142" y="134" width="4" height="4" opacity="0"><animate attributeName="y" values="134;134;84;84" keyTimes="0;0.46;0.60;1" dur="10s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;0;1;0;0" keyTimes="0;0.46;0.50;0.60;1" dur="10s" repeatCount="indefinite"/></rect><text class="mesure" x="120" y="141" text-anchor="middle">16 × 16<animate attributeName="opacity" values="1;1;0;0;1" keyTimes="0;.4;.45;.95;1" dur="10s" repeatCount="indefinite"/></text><text class="mesure" x="120" y="141" text-anchor="middle" opacity="0">64 × 64<animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.62;.7;.95;1" dur="10s" repeatCount="indefinite"/></text></svg></div><figcaption>Ton île grandit avec tes pièces</figcaption></figure></div>
+        <ol class="trois" aria-label="Ton île en trois temps">
+          <li><img class="px" src="img/objets/wheat.png" alt=""><div><h4>Récolte</h4><p>Bois, pierre, blé, animaux : tout vient de ton île, 100&nbsp;% vanilla. Neuf premiers pas te guident.</p></div></li>
+          <li><img class="px" src="img/objets/emerald.png" alt=""><div><h4>Vends et achète</h4><p>Le négociant achète tes récoltes en pièces. Les marchands vendent le reste : sable, lave, minerais, décoration.</p></div></li>
+          <li><img class="px" src="img/objets/oak_sapling.png" alt=""><div><h4>Agrandis</h4><p>De 16 × 16 à 64 × 64 blocs, en pièces. Chaque bloc posé fait monter le niveau de ton île, et le classement suit.</p></div></li>
+        </ol>
       </div>
       <div class="vues">
         <h3>En jeu</h3>
@@ -2989,13 +3019,13 @@ html.js body[data-ecran="top"] .pied{display:none}
         </div>
       </div>
       <p class="note-jeu">Les pièces se gagnent seulement en jouant : elles ne s'achètent pas.</p>
-      <a class="suivant" href="#mini-jeux"><span>Jeu suivant</span><img class="px" src="img/icones/mini.svg" width="64" height="64" alt=""><b>Mini-jeux</b></a>
       </div>
+      <a class="suivant" href="#mini-jeux"><picture><source media="(max-width:820px)" srcset="img/tel/mini.webp"><img src="img/titre/mini.webp" loading="lazy" alt=""></picture><span>Jeu suivant</span><b>Mini-jeux</b></a>
   </section>
 
-  <section class="ecran jeu" id="mini-jeux" aria-labelledby="t-mini-jeux" data-avant="iles-de-cendre" data-apres="survie">
+  <section class="ecran jeu" id="mini-jeux" data-graine="32" data-part=".6,.72" aria-labelledby="t-mini-jeux" data-avant="iles-de-cendre" data-apres="survie">
       <div class="affiche">
-        <img class="fond-jeu" src="img/vrai/duel.webp" width="2400" height="1440" loading="lazy" alt="L'arène de duel de la Forge au soleil couchant : un brasero sur les dalles, et un volcan de basalte derrière le mur">
+        <div class="lieu"><picture><source media="(max-width:820px)" srcset="img/tel/mini.webp" width="900" height="1600"><img width="2200" height="1320" loading="lazy" class="fond-jeu" src="img/titre/mini.webp" alt="L'arène de duel de la Forge au soleil couchant : un brasero sur les dalles, et un volcan de basalte derrière le mur"></picture></div>
         <div class="affiche-texte">
           <p class="genre">En bonus · <span>quelques minutes</span></p>
           <h2 class="nom-jeu" id="t-mini-jeux" tabindex="-1">Mini-jeux</h2>
@@ -3009,35 +3039,23 @@ html.js body[data-ecran="top"] .pied{display:none}
         </div>
       </div>
       <div class="page">
-      <div class="temps sans-schema">
-        <div class="pas six" data-pas="auto">
-          <p class="pas-titre">Les mini-jeux</p>
-          <div class="pas-tetes" aria-label="Les mini-jeux">
-            <button type="button"><img class="px" src="img/objets/bow.png" alt=""><b>Firefight</b></button>
-            <button type="button"><img class="px" src="img/objets/diamond_sword.png" alt=""><b>Duels</b></button>
-            <button type="button"><img class="px" src="img/objets/oak_boat.png" alt=""><b>Course de bateaux</b></button>
-            <button type="button"><img class="px" src="img/objets/lantern.png" alt=""><b>Danse des couleurs</b></button>
-            <button type="button"><img class="px" src="img/objets/water_bucket.png" alt=""><b>Dé à coudre</b></button>
-            <button type="button"><img class="px" src="img/objets/feather.png" alt=""><b>Parcours</b></button>
-          </div>
-          <div class="pas-corps">
-            <p>Le match à mort dans l'une des trois cours du château : 8 minutes, seul ou en équipes, le même équipement pour tous. Le plus d'éliminations gagne.</p>
-            <p>Une manche, le même équipement pour les deux, dans quatre arènes.</p>
-            <p>Deux tours d'un circuit de glace. Vise la médaille d'or.</p>
-            <p>Quand la musique s'arrête, cours sur la couleur annoncée : les autres carreaux tombent. Dernier debout gagne.</p>
-            <p>Saute d'une des trois falaises dans un bassin qui change de forme. 3 vies, le dernier qui reste gagne.</p>
-            <p>Le même dans chaque salle d'attente, avec un seul classement.</p>
-          </div>
-        </div>
-      </div>
+      <h3 class="mots">Toi ou ton pote.</h3>
+        <ul class="tuiles">
+          <li><img src="img/mini/firefight.webp" width="800" height="480" loading="lazy" alt="La cour de Firefight vue d'en haut au soleil couchant : un château de pierre, son donjon au milieu, des sapins tout autour"><h4>Firefight</h4><p>Le match à mort dans la cour d'un château. 8 minutes, seul ou en équipes.</p></li>
+          <li><img src="img/mini/duels.webp" width="800" height="480" loading="lazy" alt="L'arène de duel de la Forge : un brasero sur les dalles, et un volcan de basalte derrière le mur"><h4>Duels</h4><p>Une manche, le même équipement pour les deux, quatre arènes.</p></li>
+          <li><img src="img/mini/course.webp" width="800" height="480" loading="lazy" alt="Le départ de la course de bateaux : une arche à damier, et une longue ligne droite de glace entre les arbres"><h4>Course de bateaux</h4><p>Deux tours d'un circuit de glace. Vise la médaille d'or.</p></li>
+          <li><img src="img/mini/danse.webp" width="800" height="480" loading="lazy" alt="Le Bal des lanternes : une piste ronde de carreaux de toutes les couleurs, au-dessus du vide"><h4>Danse des couleurs</h4><p>La musique s'arrête ? Cours sur la couleur annoncée : le reste tombe.</p></li>
+          <li><img src="img/mini/chute.webp" width="800" height="480" loading="lazy" alt="La falaise aux cascades vue d'en bas, entre les fleurs : deux chutes d'eau et de grands cerisiers"><h4>Dé à coudre</h4><p>Saute de la falaise dans un bassin qui change de forme. 3 vies.</p></li>
+          <li><img src="img/mini/parcours.webp" width="800" height="480" loading="lazy" alt="Le parcours d'une salle d'attente : des blocs de cuivre et des lampes suspendus au-dessus du bassin"><h4>Parcours</h4><p>Dans chaque salle d'attente, pour patienter. Un seul classement.</p></li>
+        </ul>
       <p class="note-jeu">Dans le Village, le portail violet <b>En test</b> ouvre les jeux pas encore finis, comme Torch Run : essaie-les et donne ton avis.</p>
-      <a class="suivant" href="#survie"><span>Jeu suivant</span><img class="px" src="img/icones/survie.svg" width="64" height="64" alt=""><b>Survie</b></a>
       </div>
+      <a class="suivant" href="#survie"><picture><source media="(max-width:820px)" srcset="img/tel/survie.webp"><img src="img/jeu/survie.webp" loading="lazy" alt=""></picture><span>Jeu suivant</span><b>Survie</b></a>
   </section>
 
-  <section class="ecran jeu" id="survie" aria-labelledby="t-survie" data-avant="mini-jeux" data-apres="ash-games">
+  <section class="ecran jeu" id="survie" data-graine="44" data-part=".68,.72" data-jusque=".62" aria-labelledby="t-survie" data-avant="mini-jeux" data-apres="ash-games">
       <div class="affiche">
-        <img class="fond-jeu" src="img/jeu/survie.webp" width="2400" height="1440" loading="lazy" alt="Le lagon de la survie au soleil couchant, au ras de l'eau : un îlot de cerisiers en fleurs et son reflet">
+        <div class="lieu"><picture><source media="(max-width:820px)" srcset="img/tel/survie.webp" width="900" height="1600"><img width="2200" height="1320" loading="lazy" class="fond-jeu" src="img/jeu/survie.webp" alt="Le lagon de la survie au soleil couchant, au ras de l'eau : un îlot de cerisiers en fleurs et son reflet"></picture></div>
         <div class="affiche-texte">
           <p class="genre">Toujours ouverte · <span>un monde qui reste</span></p>
           <h2 class="nom-jeu" id="t-survie" tabindex="-1">Survie</h2>
@@ -3051,8 +3069,9 @@ html.js body[data-ecran="top"] .pied{display:none}
         </div>
       </div>
       <div class="page">
+      <h3 class="mots">Tu peux rester.</h3>
       <div class="vues">
-        <h3>En jeu</h3>
+        <h3 class="vh">En jeu</h3>
         <div class="vues-liste">
           <figure><img src="img/jeu/survie-camp.webp" width="1600" height="1000" loading="lazy" alt="Le camp d'arrivée de la survie au soleil couchant : une terrasse de pierre entre deux abris en bois, des lanternes, la forêt et un bout du lagon"><figcaption><b>Le camp d'arrivée</b><span>Ton point de départ, au bord du lagon. Personne ne peut t'y attaquer.</span></figcaption></figure>
           <figure><img src="img/jeu/survie-cerisiers.webp" width="1600" height="1000" loading="lazy" alt="Une clairière au milieu des cerisiers : des pétales roses au premier plan, et le soleil couchant derrière"><figcaption><b>Les cerisiers</b><span>Une forêt toute rose au sud. Il y a de quoi bâtir partout.</span></figcaption></figure>
@@ -3067,8 +3086,8 @@ html.js body[data-ecran="top"] .pied{display:none}
         <div class="carte-boite" id="carte-boite"><img class="carte-secours px" src="carte/apercu.webp" width="1024" height="1024" loading="lazy" alt="La carte entière de la survie vue d'en haut : des continents verts, des montagnes, des rivières et des lagons"></div>
         <p class="credit">Carte « Utoropos », créée par McMeddon. Pour rentrer au hall : tape /hall et reste immobile 5 secondes.</p>
       </div>
-      <a class="suivant" href="#ash-games"><span>Jeu suivant</span><img class="px" src="img/icones/ash.svg" width="64" height="64" alt=""><b>Ash Games</b></a>
       </div>
+      <a class="suivant" href="#ash-games"><picture><source media="(max-width:820px)" srcset="img/tel/ash.webp"><img src="img/titre/ash.webp" loading="lazy" alt=""></picture><span>Jeu suivant</span><b>Ash Games</b></a>
   </section>
 
   <!-- ====================================================================== REJOINDRE -->
@@ -3083,6 +3102,7 @@ html.js body[data-ecran="top"] .pied{display:none}
           <li><b>2</b><div><h3>Clique sur Multijoueur, puis Ajouter un serveur</h3><p>Donne-lui le nom que tu veux.</p></div></li>
           <li><b>3</b><div><h3>Colle l'adresse et rejoins</h3><div class="champ"><code>cendres-hg.one-mc.com</code><button type="button" class="btn braise petit" data-copie="cendres-hg.one-mc.com" data-quoi="Adresse copiée">Copier</button></div></div></li>
         </ol>
+        <div class="ouvrir pour-b" data-ouvrir hidden><a class="btn braise" href="minecraft://connect?serverUrl=109.238.10.59&amp;serverPort=2716">Ouvrir dans Minecraft</a><p>Rien ne se passe ? Suis les 3 étapes.</p></div>
         <ol class="etapes pour-b" aria-label="Rejoindre sur téléphone ou tablette avec Minecraft Bedrock">
           <li><b>1</b><div><h3>Lance Minecraft</h3><p>Mis à jour, sur téléphone, tablette ou Windows.</p></div></li>
           <li><b>2</b><div><h3>Touche Jouer, onglet Serveurs, puis Ajouter un serveur</h3><p>Le bouton est tout en bas de la liste.</p></div></li>
@@ -3093,8 +3113,8 @@ html.js body[data-ecran="top"] .pied{display:none}
       <aside class="arrivee pas diapo" data-pas="auto" aria-label="Ce que tu vois en arrivant">
         <div class="pas-corps">
           <figure><img src="img/hall-iles.webp" width="1200" height="675" loading="lazy" alt="Le hall du serveur au soleil couchant : un cerisier géant et lumineux sur une île, et des ponts de bois vers les îles Ash Games et Brez Wars"><figcaption><h3>Tu arrives dans le hall</h3><p>Un cerisier géant au-dessus des nuages. Chaque pont mène à un jeu, sans un saut.</p></figcaption></figure>
-          <figure><img src="img/salle-ile.webp" width="744" height="440" loading="lazy" alt="Une salle d'attente : une petite île ronde dans le ciel, avec des cerisiers et un bassin au milieu"><figcaption><h3>Avant chaque partie</h3><p>Tu attends sur une petite île flottante, avec un parcours pour patienter.</p></figcaption></figure>
-          <figure><img src="img/salle-arrivee.webp" width="766" height="412" loading="lazy" alt="L'arrivée dans une salle d'attente : un bassin, des lanternes et les tableaux du jeu au fond"><figcaption><h3>Tout se clique</h3><p>Au fond, les tableaux du jeu : tu choisis, tu cliques, tu es prêt.</p></figcaption></figure>
+          <figure><img src="img/salle-ile.webp" width="1200" height="720" loading="lazy" alt="Une salle d'attente : une petite île ronde dans le ciel, avec des cerisiers et un bassin au milieu"><figcaption><h3>Avant chaque partie</h3><p>Tu attends sur une petite île flottante, avec un parcours pour patienter.</p></figcaption></figure>
+          <figure><img src="img/salle-arrivee.webp" width="1200" height="720" loading="lazy" alt="L'arrivée dans la salle des mini-jeux : un bassin, des lampes de cuivre suspendues et les tableaux du jeu au fond"><figcaption><h3>Tout se clique</h3><p>Au fond, les tableaux du jeu : tu choisis, tu cliques, tu es prêt.</p></figcaption></figure>
         </div>
         <div class="pas-tetes" aria-label="Ce que tu vois en arrivant">
           <button type="button"><b>Le hall</b></button>
@@ -3181,10 +3201,16 @@ html.js body[data-ecran="top"] .pied{display:none}
     <div class="tete"><h2 id="t-nouveautes" tabindex="-1">Nouveautés</h2><p>Ce qui vient d'arriver sur le serveur, et ce qui se prépare.</p></div>
     <div class="deux">
     <div class="nouvelles">
-      <div class="nouveaute"><b>24 décembre</b><p>Toutes les cartes des mini-jeux sont refaites : falaises sculptées, grands cerisiers, forêts et cendre qui refleurit. Le terrain de jeu, lui, ne change pas.</p></div>
-      <div class="nouveaute"><b>24 décembre</b><p>Brez Wars : deux villageois t'attendent au camp, le Recruteur pour les métiers et les golems, l'Améliorateur pour renforcer ton équipe. Et tu perds ton stuff en mourant : une colonne de lumière montre où le reprendre.</p></div>
-      <div class="nouveaute"><b>24 décembre</b><p>Flame Raid : les attaquants partent ensemble et volent la Flamme pour de vrai. Torch Run se gagne maintenant au drapeau.</p></div>
+      <div class="nouveaute"><b>25 décembre</b><p>Ash Games : si tu rejoins juste après le départ, tu es vraiment protégé pendant 30 secondes.</p></div>
+      <div class="nouveaute"><b>24 décembre</b><p>Îles de cendre : chaque bloc que tu poses fait monter le niveau de ton île, et le classement suit ce niveau. Clique sur une île du classement pour la visiter.</p></div>
+      <div class="nouveaute"><b>24 décembre</b><p>Ton île a son Nether : bâtis un portail, et il mène à un petit monde rien qu'à toi, avec un fortin, des verrues et du quartz.</p></div>
       <details class="histoire"><summary class="lien">Tout l'historique</summary>
+        <div class="nouveaute"><b>24 décembre</b><p>Tes coéquipiers tributs viennent t'aider quand on te frappe. Et en fin de partie, tous les tributs jouent le score.</p></div>
+        <div class="nouveaute"><b>24 décembre</b><p>Débuter sur ton île est plus simple : neuf premiers pas, un geste à la fois, et des pièces au bout. De nouveaux défis aussi, avec des animaux à apprivoiser.</p></div>
+        <div class="nouveaute"><b>24 décembre</b><p>En survie, ton lit est gardé quand tu passes par le hall, et ton sac aussi. Plein de petites réparations dans tous les jeux.</p></div>
+        <div class="nouveaute"><b>24 décembre</b><p>Toutes les cartes des mini-jeux sont refaites : falaises sculptées, grands cerisiers, forêts et cendre qui refleurit. Le terrain de jeu, lui, ne change pas.</p></div>
+        <div class="nouveaute"><b>24 décembre</b><p>Brez Wars : deux villageois t'attendent au camp, le Recruteur pour les métiers et les golems, l'Améliorateur pour renforcer ton équipe. Et tu perds ton stuff en mourant : une colonne de lumière montre où le reprendre.</p></div>
+        <div class="nouveaute"><b>24 décembre</b><p>Flame Raid : les attaquants partent ensemble et volent la Flamme pour de vrai. Torch Run se gagne maintenant au drapeau.</p></div>
         <div class="nouveaute"><b>24 décembre</b><p>Nouveau site : il se parcourt comme le menu d'un jeu, à la souris, au doigt, au clavier ou à la manette.</p></div>
         <div class="nouveaute"><b>24 décembre</b><p>Brez Wars entièrement refait : huit formats du 1 contre 1 à quatre équipes de 4, une mission pour chaque tribut, un vrai château qui monte autour de ton feu, une mine sous le camp, cinq métiers et un golem de cuivre qui range tes coffres.</p></div>
         <div class="nouveaute"><b>24 décembre</b><p>De vraies montagnes autour de Flame Raid, Torch Run et Firefight, et la course de bateaux traverse maintenant une île entière.</p></div>
@@ -3220,16 +3246,16 @@ html.js body[data-ecran="top"] .pied{display:none}
       </details>
     </div>
     <div class="route pas chemin" data-pas>
-      <header><h3 id="route-titre">La feuille de route</h3><span>mise à jour le 23 décembre</span></header>
+      <header><h3 id="route-titre">La feuille de route</h3><span>mise à jour le 25 décembre</span></header>
       <div class="pas-tetes" aria-label="La feuille de route">
         <button type="button"><b>En ce moment</b></button>
         <button type="button"><b>Ensuite</b></button>
         <button type="button"><b>Plus tard</b></button>
       </div>
       <div class="pas-corps">
-        <div><h4>En ce moment</h4><ul><li>Les îles de cendre : pièces, marchands, île qui grandit</li><li>Le nouveau Brez Wars : à toi de l'essayer</li><li>Des tributs encore plus vrais, dans tous les jeux</li></ul></div>
-        <div><h4>Ensuite</h4><ul><li>Torch Run, quand il sera prêt</li><li>La 1.0 et sa fête de sortie</li></ul></div>
-        <div><h4>Plus tard</h4><ul><li>De nouveaux mini-jeux</li><li>Encore plus à faire sur ton île</li></ul></div>
+        <div><h4>En ce moment</h4><ul><li>Des menus plus simples à lire, les mêmes sur PC et téléphone</li><li>Des parties mieux équilibrées, surtout quand tu es seul</li><li>Des tributs encore plus vrais</li></ul></div>
+        <div><h4>Ensuite</h4><ul><li>Un hall et des salles d'attente encore plus beaux</li><li>Torch Run, quand il sera prêt</li></ul></div>
+        <div><h4>Plus tard</h4><ul><li>La 1.0 et sa fête de sortie</li><li>De nouveaux mini-jeux</li></ul></div>
       </div>
     </div>
     </div>
@@ -3253,7 +3279,7 @@ html.js body[data-ecran="top"] .pied{display:none}
       <details class="question"><summary>Faut-il s'inscrire quelque part ?</summary><p>Non. Tu ajoutes l'adresse du serveur dans Minecraft et tu joues. Le Discord est conseillé pour trouver des joueurs, mais pas obligatoire.</p></details>
       <details class="question"><summary>Et sur console ?</summary><p>Sur Xbox, PlayStation et Switch, Minecraft ne permet pas d'ajouter un serveur comme celui-ci. Il faut un PC, un téléphone ou une tablette.</p></details>
       <details class="question"><summary>Comment changer de jeu une fois connecté ?</summary><p>Ouvre le Menu : c'est la boussole, toujours rangée dans ta dernière case (ou la touche F sur PC). Depuis la survie, tape /hall et reste immobile 5 secondes.</p></details>
-      <details class="question"><summary>Y a-t-il un classement ?</summary><p>Oui, pour tout : victoires aux Ash Games, en Brez Wars, en Flame Raid et en duel, records de course et de parcours, et les îles qui ont gagné le plus de pièces. Il s'affiche dans le hall, depuis le début et pour la semaine en cours.</p></details>
+      <details class="question"><summary>Y a-t-il un classement ?</summary><p>Oui, pour tout : victoires aux Ash Games, en Brez Wars, en Flame Raid et en duel, records de course et de parcours, et le niveau des îles. Il s'affiche dans le hall, depuis le début et pour la semaine en cours.</p></details>
       <details class="question"><summary>Le nombre de joueurs est-il en direct ?</summary><p>Presque : il est relevé toutes les heures, et l'heure du relevé est toujours écrite à côté. La carte de la survie suit le même rythme : ce que vous construisez y apparaît.</p></details>
     </div>
     </div>
@@ -3275,13 +3301,104 @@ html.js body[data-ecran="top"] .pied{display:none}
   <img class="px icone" src="img/logo-icone.svg" width="74" height="74" alt="">
   <div class="fiche-serveur"><p><b>Cendres MC</b><span class="enligne" data-total hidden></span></p><p class="devise-serveur">Seul ou <em>entre potes</em> !<span> Java et Bedrock, gratuit.</span></p></div>
   <div class="choix" role="group" aria-label="Ton appareil"><button type="button" data-choix="java" aria-pressed="true">PC <span>Java</span></button><button type="button" data-choix="bedrock" aria-pressed="false">Téléphone</button></div>
-  <div class="adresse pour-j"><code>cendres-hg.one-mc.com</code><button type="button" class="btn braise" data-copie="cendres-hg.one-mc.com" data-quoi="Adresse copiée">Copier <span>l'adresse</span></button></div>
-  <div class="adresse pour-b"><code>109.238.10.59</code><button type="button" class="port" data-copie="2716" data-quoi="Port copié" aria-label="Copier le port 2716">port <b>2716</b></button><button type="button" class="btn braise" data-copie="109.238.10.59" data-quoi="Adresse copiée">Copier <span>l'adresse</span></button></div>
+  <div class="adresse pour-j"><code>cendres-hg.one-mc.com</code><button type="button" class="btn braise" data-copie="cendres-hg.one-mc.com" data-quoi="Adresse copiée : colle-la dans Multijoueur">Copier <span>l'adresse</span></button></div>
+  <div class="adresse pour-b"><code>109.238.10.59</code><button type="button" class="port" data-copie="2716" data-quoi="Port copié" aria-label="Copier le port 2716">port <b>2716</b></button><button type="button" class="btn braise" data-copie="109.238.10.59" data-quoi="Adresse copiée : colle-la dans Jouer, Serveurs">Copier <span>l'adresse</span></button></div>
 </aside>
 
 <div class="toast" id="toast" role="status" aria-live="polite" hidden><img class="px" src="img/objets/nether_star.png" alt=""><div><b>Progrès réalisé !</b><span id="toast-texte">Adresse copiée</span></div></div>
 
 <script>
+/* La veine de braise pour le web : la même que tools/fissure, dessin et déchirure, sans bibliothèque.
+   const v = Veine({ large: 390, haut: 640, coupe: .62, graine: 4 })      taille affichée, en pixels
+   v.lignes          la hauteur de la coupe, en pixels, une par bloc
+   v.decoupe()       le clip-path du deuxième moment (sous la veine) ; v.decoupe(true) : celui du premier
+   v.finie(toile)    l'état final, d'un coup
+   v.dechire(toile, { ouvre(){}, ecart(px){}, fini(){} })    un trait, un silence, tout s'ouvre ; renvoie arreter()
+   toile : un <canvas> posé sur l'image, en width:100%;height:100%;image-rendering:pixelated
+   jusque: .62       la survie : la veine s'amincit et s'arrête là, rien ne casse
+   bloc              la taille d'un bloc ; sans rien dire, les mêmes proportions que sur les posts, du téléphone au grand écran */
+globalThis.Veine = function ({ large, haut, coupe = .62, pente = -.055, ampleur = .6, graine = 4, bloc = Math.max(3, Math.round(large / 200)), jusque = 0 }) {
+  const NOIR = [14, 12, 11], ROUGE = [122, 42, 18], BRAISE = [226, 82, 43], VIVE = [255, 122, 61], CLAIR = [251, 224, 138];
+  const w = Math.max(8, Math.round(large / bloc)), h = Math.max(8, Math.round(haut / bloc)), { min, max, abs, exp, floor } = Math;
+  let g = graine * 7919 + 1;
+  const hasard = () => { g = g + 0x6D2B79F5 | 0; let t = Math.imul(g ^ g >>> 15, 1 | g); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 2 ** 32; };
+  const borne = (a) => min(1, max(0, a)), doux = (a) => { a = borne(a); return a * a * a * (a * (6 * a - 15) + 10); };
+  const bruit = (pas) => {                       // un bruit doux, entre -0,5 et 0,5
+    const p = Array.from({ length: floor(w / pas) + 3 }, hasard);
+    return (x) => { const i = floor(x / pas); let f = x / pas - i; f *= f * (3 - 2 * f); return p[i] * (1 - f) + p[i + 1] * f - .5; };
+  };
+  const a = bruit(34), b = bruit(11), c = bruit(4), e = bruit(9), col = Array.from({ length: w }, (_, x) => x);
+  const ligne = col.map((x) => coupe * h + pente * (x - w / 2) + (a(x) * 26 + b(x) * 12) * ampleur + c(x) * 5);
+  const demi = col.map((x) => 1.3 + (e(x) + .5) * 3.2);
+  const tient = col.map((x) => jusque ? borne((jusque - x / w) / .4) ** .7 : 1);
+  const pieds = Array.from({ length: max(4, floor(w / 26)) }, () => ({
+    x: 4 + floor(hasard() * (w - 8)), cote: hasard() < .5 ? -1 : 1, long: 10 + floor(hasard() * 20), pas: Array.from({ length: 30 }, () => [hasard(), hasard()]) }));
+  const eclats = Array.from({ length: jusque ? 0 : min(46, floor(w / 4)) }, () => ({
+    x: hasard() * w, vx: (hasard() - .5) * 50, vy: -hasard() * 70 - 6, vie: .4 + hasard() * .8, gros: hasard() < .4 ? 2 : 1 }));
+
+  function peindre(toile, force, petites, eclat = 1, bouge = 0, t = -1) {
+    if (toile.width !== w || toile.height !== h) { toile.width = w; toile.height = h; }
+    const ctx = toile.getContext('2d'), im = ctx.createImageData(w, h), px = im.data;
+    const mettre = (x, y, k, al = 255) => { if (x >= 0 && x < w && y >= 0 && y < h) { const i = (y * w + x) * 4; px[i] = k[0]; px[i + 1] = k[1]; px[i + 2] = k[2]; px[i + 3] = al; } };
+    const vide = (x, y) => px[(y * w + x) * 4 + 3] < 255;
+    for (const x of col) {
+      const f = force(x) * tient[x], l = ligne[x] + bouge, d = demi[x] * f, bord = d + 2.2 * min(1, f * 3);
+      if (f <= .02) continue;
+      for (let y = floor(l - bord - 15); y <= l + bord + 15; y++) {
+        const r = abs(y - l), lueur = 150 * min(1, f * 1.5) * eclat * exp(-(((r - d) / 6) ** 2));
+        if (r < max(d * .3, .5)) mettre(x, y, CLAIR); else if (r < max(d * .68, .5)) mettre(x, y, VIVE);
+        else if (r < max(d, .5)) mettre(x, y, BRAISE); else if (r < bord) mettre(x, y, NOIR);
+        else if (lueur > 5) mettre(x, y, BRAISE, min(235, lueur));
+      }
+    }
+    for (const p of pieds) {                     // les petites veines descendent dans le deuxième moment
+      let x = p.x, y = floor(ligne[x] + 1);
+      const n = floor(p.long * petites(x) * tient[x]);
+      for (let k = 0; k < n; k++) {
+        if (x < 1 || y < 1 || x >= w - 1 || y >= h - 1) break;
+        for (let i = -1; i < 2; i++) for (let j = -1; j < 2; j++) if (vide(x + i, y + j)) mettre(x + i, y + j, NOIR);
+        mettre(x, y, k < p.long * .45 ? VIVE : k < p.long * .75 ? BRAISE : ROUGE);
+        if (p.pas[k][0] < .62) y++; else x += p.pas[k][1] < .8 ? p.cote : -p.cote;
+      }
+    }
+    if (t >= 0) for (const s of eclats) {        // les éclats : clairs, puis rouges, puis plus rien
+      if (t > s.vie) continue;
+      const frein = (1 - exp(-t * 3.2)) / 3.2, X = Math.round(s.x + s.vx * frein), Y = Math.round(ligne[floor(s.x)] + s.vy * frein + 26 * t * t), v = t / s.vie;
+      for (let i = 0; i < s.gros; i++) for (let j = 0; j < s.gros; j++) mettre(X + i, Y + j, v < .3 ? CLAIR : v < .6 ? VIVE : v < .85 ? BRAISE : ROUGE);
+    }
+    ctx.putImageData(im, 0, 0);
+  }
+
+  return {
+    lignes: ligne.map((l) => (floor(l) + 1) * bloc),
+    decoupe(dessus) {
+      const p = ligne.flatMap((l, x) => { const y = (borne((floor(l) + 1) / h) * 100).toFixed(2); return [`${(x / w * 100).toFixed(2)}% ${y}%`, `${((x + 1) / w * 100).toFixed(2)}% ${y}%`]; });
+      return `polygon(${p.join()},${dessus ? '100% 0,0 0' : '100% 100%,0 100%'})`;
+    },
+    finie(toile) { peindre(toile, () => 1, () => 1); },
+    dechire(toile, { ouvre, ecart, fini } = {}) {
+      const TRAIT = .22, CHOC = .5, FIN = 2.4;   // secondes : le trait, puis plus rien, puis tout d'un coup
+      let debut, ouvert = false, image;
+      const finir = () => { this.finie(toile); if (!ouvert) ouvre?.(); ecart?.(0); fini?.(); };
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) { finir(); return () => {}; }
+      const pas = (la) => {
+        const t = (la - (debut ??= la)) / 1000, s = t - CHOC;
+        if (t >= FIN) return finir();
+        if (s < 0) {
+          const loin = doux(t / TRAIT) * (jusque ? w * jusque + 6 : w / 2 + 6);
+          peindre(toile, (x) => .16 * borne((loin - (jusque ? x : abs(x - w / 2))) / 6), () => 0, .5);
+        } else {
+          if (!ouvert) { ouvert = true; ouvre?.(); }
+          ecart?.(26 * exp(-s * 5) * abs(Math.cos(s * 9)) * min(1, s / .05));
+          peindre(toile, () => 1 + 1.5 * exp(-7 * s), (x) => 1 - (1 - borne((s - .08 - abs(x / w - .5) * .3) / .5)) ** 3, 1 + 1.6 * exp(-8 * s), 1.5 * exp(-6.5 * s) * Math.cos(17 * s), s);
+        }
+        image = requestAnimationFrame(pas);
+      };
+      image = requestAnimationFrame(pas);
+      return () => { cancelAnimationFrame(image); finir(); };
+    },
+  };
+};
 {
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
   // espaces à la française dans les textes écrits par le script (pas de « ? » ni de « : » seul en début de ligne)
@@ -3306,6 +3423,8 @@ html.js body[data-ecran="top"] .pied{display:none}
   }
   for (const b of $$('button[data-choix]')) b.addEventListener('click', () => appareil(b.dataset.choix, true));
   appareil(racine.dataset.app === 'bedrock' ? 'bedrock' : 'java', false);
+  // sur téléphone et tablette, Minecraft sait s'ouvrir sur un serveur depuis un lien (« deep link » documenté par Microsoft)
+  if (/Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1)) for (const o of $$('[data-ouvrir]')) o.hidden = false;
 
   // ---------------------------------------------------------------- copier l'adresse : le message arrive comme un progrès du jeu
   const toast = $('#toast'), toastTitre = $('b', toast), toastTexte = $('#toast-texte');
@@ -3370,7 +3489,12 @@ html.js body[data-ecran="top"] .pied{display:none}
   const petit = matchMedia('(max-width:820px)');
   const nomDe = id => { const li = rangs.find(x => x.dataset.jeu === id); return li ? $('b', li).textContent : ''; };
   let choisi = rangs[0].dataset.jeu, ouvert = 'top';
-  function charger(img) { if (img && img.dataset.src) { img.src = img.dataset.src; delete img.dataset.src; } return img; }
+  function charger(img) {
+    const debout = img && img.previousElementSibling;           // <source> : l'image debout des téléphones, à charger avant l'autre
+    if (debout && debout.dataset.srcset) { debout.srcset = debout.dataset.srcset; delete debout.dataset.srcset; }
+    if (img && img.dataset.src) { img.src = img.dataset.src; delete img.dataset.src; }
+    return img;
+  }
   function montrerFond(id) {
     const img = charger($('.fond[data-fond="' + id + '"]'));
     const poser = () => { if (choisi === id) for (const f of $$('.fond')) f.classList.toggle('on', f === img); };
@@ -3398,6 +3522,88 @@ html.js body[data-ecran="top"] .pied{display:none}
     a.addEventListener('click', e => { if (choisi !== id) { e.preventDefault(); choisirJeu(id); } });
   });
 
+  // ---------------------------------------------------------------- la fissure (veine.js) : le lieu au calme au-dessus, le même en cendre dessous.
+  // Elle déchire une seule fois par page et par visite : un trait, un silence, tout s'ouvre. En survie, elle s'arrête en route et rien ne casse.
+  const dechirees = new Set();
+  function mesurer(c) {
+    const W = c.af.clientWidth, H = c.af.clientHeight;
+    if (!W || !H) return;
+    const bloc = Math.max(3, Math.round(W / 240));               // une veine fine, du téléphone au grand écran
+    const faire = coupe => Veine({large: W, haut: H, coupe, graine: c.graine, jusque: c.reste, bloc});
+    const v = faire(.5), pas = W / v.lignes.length;
+    // la place d'un texte dans l'affiche, sans compter l'animation qui le fait monter, et les colonnes de veine au-dessus de lui
+    const textes = $$('.affiche-texte > *', c.af).filter(e => e.offsetWidth).map(e => {
+      let x = 0, y = 0;
+      for (let n = e; n && n !== c.af; n = n.offsetParent) { x += n.offsetLeft; y += n.offsetTop; }
+      return {haut: y, de: Math.max(0, Math.floor((x - 12) / pas)), a: Math.ceil((x + e.offsetWidth + 12) / pas)};
+    });
+    // jusqu'où une veine descend, colonne par colonne, petites racines comprises
+    const essai = document.createElement('canvas');
+    const fonds = veine => {
+      veine.finie(essai);
+      const L = essai.width, px = essai.getContext('2d').getImageData(0, 0, L, essai.height).data, bas = new Array(L).fill(0);
+      for (let i = 3, n = 0; i < px.length; i += 4, n++) if (px[i] === 255) bas[n % L] = (Math.floor(n / L) + 1) * H / essai.height;
+      return bas;
+    };
+    let place = H;                                               // la veine passe juste au-dessus des mots, jamais dessus
+    for (const t of textes) place = Math.min(place, t.haut - 8 * bloc - Math.max(-H, ...v.lignes.slice(t.de, t.a)));
+    c.v = faire(.5 + place / H);
+    for (let i = 0; i < 4; i++) {
+      const bas = fonds(c.v), trop = Math.max(...textes.map(t => Math.max(0, ...bas.slice(t.de, t.a)) + 2 * bloc - t.haut));
+      if (trop <= 0) break;
+      place -= trop; c.v = faire(.5 + place / H);
+    }
+    // l'image se cale sur la veine : ses fleurs juste au-dessus, le reste part en cendre puis dans le noir
+    const y = H / 2 + place, taille = Math.max(W * (petit.matches ? 16 / 9 : .6), y + 90), part = c.part[petit.matches ? 1 : 0];
+    const dessus = Math.max(Math.min(0, y - part * taille), y + 90 - taille);
+    for (const [k, px] of [['--haut', dessus], ['--taille', taille], ['--y', y], ['--bas', dessus + taille]]) c.af.style.setProperty(k, px.toFixed(1) + 'px');
+    if (c.cendre) { c.cendre.style.clipPath = c.v.decoupe(); c.dessus = c.v.decoupe(true); if (c.af.classList.contains('ouverte')) c.lieu.style.clipPath = c.dessus; }
+    if (c.finie) c.v.finie(c.toile);
+  }
+  function preparer(ecran) {
+    const af = $('.affiche', ecran);
+    if (!af || typeof Veine !== 'function') return null;
+    if (!af._c) {
+      const lieu = $('.lieu', af), reste = +ecran.dataset.jusque || 0, toile = document.createElement('canvas');
+      toile.className = 'veine'; toile.setAttribute('aria-hidden', 'true');
+      const c = af._c = {af, lieu, toile, reste, graine: +ecran.dataset.graine || 4, part: (ecran.dataset.part || '.8,.7').split(',').map(Number), cendre: null, finie: false};
+      if (!reste) {
+        c.cendre = document.createElement('div'); c.cendre.className = 'cendre'; c.cendre.setAttribute('aria-hidden', 'true');
+        const autre = ecran.dataset.second, image = autre ? new Image() : $('picture', lieu).cloneNode(true), img = autre ? image : $('img', image);
+        img.alt = ''; img.removeAttribute('class'); img.loading = 'eager';
+        if (autre) { img.src = autre; c.cendre.classList.add('autre'); }
+        c.cendre.append(image); lieu.after(c.cendre); af.classList.add('fendue');
+      }
+      if (reste) af.classList.add('calee');
+      (c.cendre || lieu).after(toile);
+      if ('ResizeObserver' in window) new ResizeObserver(() => { if (c.finie) mesurer(c); }).observe(af);
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (c.finie) mesurer(c); });
+    }
+    return af._c;
+  }
+  function fendre(ecran, debut) {
+    const c = preparer(ecran);
+    if (!c) return;
+    const af = c.af, id = ecran.id;
+    if (c.arret) c.arret();
+    mesurer(c);
+    const ouvrirLa = () => { af.classList.remove('attend'); af.classList.add('ouverte'); if (c.dessus) c.lieu.style.clipPath = c.dessus; };
+    if (reduit || dechirees.has(id)) { ouvrirLa(); c.finie = true; mesurer(c); return; }
+    dechirees.add(id);
+    af.classList.add('attend');
+    const lancer = () => {
+      if (ouvert !== id) { ouvrirLa(); c.finie = true; return; }
+      mesurer(c);
+      c.arret = c.v.dechire(c.toile, {
+        ouvre() { ouvrirLa(); af.classList.add('vient'); },
+        ecart(px) { if (c.cendre) { c.cendre.style.transform = px ? 'translateY(' + (px * .7).toFixed(1) + 'px)' : ''; c.lieu.style.transform = px ? 'translateY(' + (-px * .4).toFixed(1) + 'px)' : ''; } },
+        fini() { c.finie = true; c.arret = null; af.classList.remove('vient'); }
+      });
+    };
+    const img = $('.fond-jeu', af), attente = new Promise(r => setTimeout(r, 1500));
+    Promise.race([img.decode ? img.decode().catch(() => {}) : attente, attente]).then(() => setTimeout(lancer, debut ? 420 : 640));
+  }
+
   // ---------------------------------------------------------------- un écran à la fois ; l'adresse suit (#survie, #rejoindre), « retour » marche
   // Les liens de l'ancien site marchent encore.
   const ANCIENS = {'hunger-games': 'ash-games', 'modes': 'top', 'jeux': 'top', 'classement': 'questions', 'bientot': 'flame-raid', 'skyblock': 'iles-de-cendre'};
@@ -3408,6 +3614,7 @@ html.js body[data-ecran="top"] .pied{display:none}
     const changer = () => {
       ouvert = id;
       document.body.dataset.ecran = id;
+      document.body.classList.toggle('en-jeu', jeu);
       for (const e of ecrans) e.classList.toggle('on', e === ecran);
       if (jeu) choisirJeu(id);
       saut.hidden = !jeu;
@@ -3417,6 +3624,7 @@ html.js body[data-ecran="top"] .pied{display:none}
       scrollTo({top: 0, behavior: 'instant'});
       if (cible && cible !== ecran) { if (cible.tagName === 'DETAILS') cible.open = true; cible.scrollIntoView({block: 'center', behavior: 'instant'}); }
       if (id === 'survie') chargerCarte();
+      if (jeu) fendre(ecran, debut);
       for (const g of $$('.schema svg', ecran)) { try { g.setCurrentTime(reduit ? +g.dataset.fige || 0 : 0); } catch (e) {} }
       if (!debut && avant !== id) {
         // le clavier et les lecteurs d'écran repartent du bon endroit
