@@ -522,8 +522,8 @@ body.en-jeu .serveur .fissure{display:none}
 /* le jeu suivant : sa vraie image, d'un bord à l'autre */
 .suivant{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;height:300px;padding:0 var(--bord) 30px;font:400 clamp(56px,6.6vw,92px)/1.1 var(--titre);text-transform:uppercase;text-shadow:0 2px 16px rgba(14,12,11,.6)}
 .suivant img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;max-width:none;object-fit:cover;object-position:50% 62%}
-.suivant::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#0E0C0B,rgba(14,12,11,.12) 34%,rgba(14,12,11,.1) 52%,rgba(14,12,11,.82))}
-.suivant span{font:400 24px/1 var(--pixel);text-transform:none;letter-spacing:.02em;color:var(--or-clair)}
+.suivant::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(14,12,11,.66),rgba(14,12,11,0) 64%),linear-gradient(180deg,#0E0C0B,rgba(14,12,11,.12) 34%,rgba(14,12,11,.1) 52%,rgba(14,12,11,.82))}
+.suivant span{margin-bottom:.6em;font:400 24px/1 var(--pixel);text-transform:none;letter-spacing:.02em;color:var(--or-clair)}
 .suivant b{font-weight:400}
 .suivant:hover b{color:var(--or)}
 @media (prefers-reduced-motion:no-preference){.suivant img{transition:transform .5s cubic-bezier(.2,.8,.2,1)}.suivant:hover img{transform:scale(1.03)}}
@@ -3113,7 +3113,7 @@ html.js body[data-ecran="top"] .pied{display:none}
           <li><b>2</b><div><h3>Clique sur Multijoueur, puis Ajouter un serveur</h3><p>Donne-lui le nom que tu veux.</p></div></li>
           <li><b>3</b><div><h3>Colle l'adresse et rejoins</h3><div class="champ"><code>cendres-hg.one-mc.com</code><button type="button" class="btn braise petit" data-copie="cendres-hg.one-mc.com" data-quoi="Adresse copiée">Copier</button></div></div></li>
         </ol>
-        <div class="ouvrir pour-b" data-ouvrir hidden><a class="btn braise" href="minecraft://connect?serverUrl=109.238.10.59&amp;serverPort=2716">Ouvrir dans Minecraft</a><p>Rien ne se passe ? Suis les 3 étapes.</p></div>
+        <div class="ouvrir pour-b" data-ouvrir="109.238.10.59" hidden><a class="btn braise" href="minecraft://connect?serverUrl=109.238.10.59&amp;serverPort=2716">Ouvrir dans Minecraft</a><p>Tu n'arrives pas sur le serveur ? L'adresse est déjà copiée : suis les 3 étapes.</p></div>
         <ol class="etapes pour-b" aria-label="Rejoindre sur téléphone ou tablette avec Minecraft Bedrock">
           <li><b>1</b><div><h3>Lance Minecraft</h3><p>Mis à jour, sur téléphone, tablette ou Windows.</p></div></li>
           <li><b>2</b><div><h3>Touche Jouer, onglet Serveurs, puis Ajouter un serveur</h3><p>Le bouton est tout en bas de la liste.</p></div></li>
@@ -3435,7 +3435,11 @@ globalThis.Veine = function ({ large, haut, coupe = .62, pente = -.055, ampleur 
   for (const b of $$('button[data-choix]')) b.addEventListener('click', () => appareil(b.dataset.choix, true));
   appareil(racine.dataset.app === 'bedrock' ? 'bedrock' : 'java', false);
   // sur téléphone et tablette, Minecraft sait s'ouvrir sur un serveur depuis un lien (« deep link » documenté par Microsoft)
-  if (/Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1)) for (const o of $$('[data-ouvrir]')) o.hidden = false;
+  if (/Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1)) for (const o of $$('[data-ouvrir]')) {
+    o.hidden = false;
+    // l'adresse part aussi dans le presse-papiers : si Minecraft s'ouvre sans rejoindre, il n'y a plus qu'à la coller
+    $('a', o).addEventListener('click', () => { try { navigator.clipboard.writeText(o.dataset.ouvrir).catch(() => {}); } catch (e) {} });
+  }
 
   // ---------------------------------------------------------------- copier l'adresse : le message arrive comme un progrès du jeu
   const toast = $('#toast'), toastTitre = $('b', toast), toastTexte = $('#toast-texte');
@@ -3900,7 +3904,7 @@ globalThis.Veine = function ({ large, haut, coupe = .62, pente = -.055, ampleur 
       ligne('aprem', 'Après-midi<br>14 h') + ligne('soir', 'Soir<br>20 h 30');
     const best = $('#planning-meilleur');
     if (meilleur) best.innerHTML = fr((meilleur.n >= 2 ? 'Ça joue ! ' : '') + 'Le plus de monde : <b>' + meilleur.quand + '</b>, ' + joueurs(meilleur.n) + ' dispo.');
-    else best.textContent = fr('Personne pour l\'instant cette semaine : sois le premier à donner tes dispos !');
+    else best.textContent = fr('Rien de coché pour l\'instant. Donne tes dispos : les autres verront quand te retrouver.');
     if (data && data.maj) { const q = new Date(data.maj); if (!isNaN(q)) $('#planning-maj').textContent = fr('mis à jour ' + heure(q)); }
   }
   planning(null);
