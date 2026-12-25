@@ -105,7 +105,7 @@ def etat(sortie=SORTIE, carte=None):
             p = None   # relevé du plugin trop vieux (plus de 10 min) : on se rabat sur « list »
         if p and isinstance(p.get('modes'), dict):
             out['total'] = int(p.get('total', 0))
-            out['modes'] = {k: int(v) for k, v in p['modes'].items() if k in ('ash', 'brez', 'survie', 'mini', 'hall')}
+            out['modes'] = {k: int(v) for k, v in p['modes'].items() if k in ('ash', 'brez', 'survie', 'iles', 'mini', 'hall')}
         else:
             # 2) sinon le total, par la commande « list »
             oh('send_command', {'command': 'list'})
