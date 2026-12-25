@@ -728,11 +728,38 @@ html.js body[data-ecran="top"] .pied{display:none}
 .liste div:first-child{border-top:0}
 .liste dt{font-weight:600;color:var(--os)}
 .liste dd{margin:0}
+/* un mot, une valeur : toujours sur une seule ligne, la valeur à droite */
+.liste.courte{max-width:460px}
+.liste.courte div{grid-template-columns:1fr auto}
+.liste.courte dd{color:var(--or-clair);text-align:right}
 @media (max-width:760px){
   .savoir{margin-top:52px}
   .reponse{font-size:17px}
-  .liste div{grid-template-columns:1fr;gap:0}
+  .liste:not(.courte) div{grid-template-columns:1fr;gap:0}
 }
+
+/* --- tablette : les trois faits d'un jeu tiennent en trois colonnes égales --------------------------- */
+@media (min-width:761px) and (max-width:1180px){
+  .affiche-texte .faits{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+  .affiche-texte .faits li{margin-right:18px;padding-right:12px;align-items:flex-start}
+  .affiche-texte .faits li:last-child{margin-right:0;padding-right:0}
+}
+/* --- « Ça ne marche pas ? » sous les étapes pour rejoindre -------------------------------------------- */
+.panne{margin-top:26px}
+.panne .liste div{grid-template-columns:230px 1fr}
+@media (max-width:760px){.panne .liste div{grid-template-columns:1fr}}
+/* --- tout petit téléphone : des lignes de menu assez hautes pour le doigt ----------------------------- */
+@media (max-width:820px) and (max-height:700px){.titre{--rang:40px}}
+@media (max-width:365px){
+  .fiche-serveur{font-size:20px}
+  .fiche-serveur p b{white-space:nowrap}
+  .fiche-serveur .devise-serveur{display:none}
+  body[data-ecran="top"]{--barre:118px}
+  .serveur .icone{width:36px;height:36px}
+  .serveur .adresse code{font-size:17px}
+  .menu-bas a{font-size:15px}
+}
+@media (max-width:365px) and (max-height:600px){.titre .quoi{display:none}}
 </style>
 </head>
 <body>
@@ -3058,14 +3085,14 @@ html.js body[data-ecran="top"] .pied{display:none}
         <ol class="trois" aria-label="Une manche en trois temps">
           <li><img class="px" src="img/objets/bow.png" alt=""><div><h4>Choisis ton rôle</h4><p>Éclaireur au grappin, Archer, Guerrier ou l'Ancien et sa lance.</p></div></li>
           <li><img class="px" src="img/objets/iron_door.png" alt=""><div><h4>Entre chez eux</h4><p>Casse leur porte, qui se fissure à chaque coup, ou prends le long détour par la galerie.</p></div></li>
-          <li><img class="px" src="img/objets/blaze_powder.png" alt=""><div><h4>Ramène la Flamme</h4><p>Pose-la sur ton socle. La Forge, au milieu de la vallée, répare la porte du camp qui la tient.</p></div></li>
+          <li><img class="px" src="img/objets/blaze_powder.png" alt=""><div><h4>Ramène la Flamme</h4><p>Pose-la sur ton socle. La Forge, au milieu de la vallée, relève la porte tombée du camp qui la prend.</p></div></li>
         </ol>
       </div>
       <div class="vues">
         <h3>En jeu</h3>
         <div class="vues-liste">
           <figure><img src="img/jeu/flame-porte.webp" width="1600" height="1000" loading="lazy" alt="La forteresse rouge vue du chemin : une grande porte entre deux tours, et la braise dans la montagne"><figcaption><b>La porte</b><span>Le chemin le plus court passe par elle. Il faut la casser.</span></figcaption></figure>
-          <figure><img src="img/jeu/flame-forge.webp" width="1600" height="1000" loading="lazy" alt="La Forge au milieu de la vallée : un toit de pierre sur quatre piliers, dans l'herbe et les fleurs"><figcaption><b>La Forge</b><span>Au milieu de la vallée. Le camp qui la tient répare sa porte.</span></figcaption></figure>
+          <figure><img src="img/jeu/flame-forge.webp" width="1600" height="1000" loading="lazy" alt="La Forge au milieu de la vallée : un toit de pierre sur quatre piliers, dans l'herbe et les fleurs"><figcaption><b>La Forge</b><span>Au milieu de la vallée. Le camp qui la prend relève sa porte tombée.</span></figcaption></figure>
           <figure><img src="img/jeu/flame-galerie.webp" width="1600" height="1000" loading="lazy" alt="L'entrée de la galerie de mine : un cadre de bois et deux lanternes au pied de la falaise"><figcaption><b>La galerie</b><span>L'entrée du long détour : plus lent, mais sans porte à casser.</span></figcaption></figure>
         </div>
       </div>
@@ -3074,8 +3101,9 @@ html.js body[data-ecran="top"] .pied{display:none}
         <div class="questions">
           <details class="question"><summary>Comment lancer une partie ?</summary><div class="reponse"><ul><li>Dans la salle, choisis ton camp et ton rôle, puis clique sur <b>Prêt</b>.</li><li>Même seul, ça démarre : des tributs complètent les deux camps.</li></ul></div></details>
           <details class="question"><summary>Quel rôle choisir ?</summary><div class="reponse"><dl class="liste"><div><dt>Éclaireur</dt><dd>rapide, avec un grappin : parfait pour voler la Flamme</dd></div><div><dt>Archer</dt><dd>un arc et des flèches qui se rechargent seules</dd></div><div><dt>Guerrier</dt><dd>épée, bouclier, et trois fois plus de dégâts sur la porte</dd></div><div><dt>Ancien</dt><dd>une lance ; il soigne et relève ses alliés</dd></div></dl></div></details>
-          <details class="question"><summary>Comment marque-t-on un point ?</summary><div class="reponse"><ul><li>Casse la porte d'en face, ou passe par la galerie de mine : plus long, mais sans porte.</li><li>Prends leur Flamme et ramène-la sur ton socle : 1 point.</li><li>Après 10 minutes, on change de forteresse. Un vol déjà lancé peut encore finir, 30 secondes au plus.</li><li>Égalité ? 3 minutes de prolongation. La Forge peut départager.</li></ul></div></details>
-          <details class="question"><summary>Comment défendre ?</summary><div class="reponse"><ul><li>Accroupis-toi contre ta porte abîmée pour la réparer. Tombée, elle ne se répare plus.</li><li>Un allié est à terre ? Accroupis-toi près de lui dans les 10 secondes.</li><li>Tiens la Forge, au milieu de la vallée : elle répare ta porte et frappe plus fort sur la leur.</li><li>Si tu meurs, tu reviens en 6 secondes.</li></ul></div></details>
+          <details class="question"><summary>Comment marque-t-on un point ?</summary><div class="reponse"><ul><li>Casse la porte d'en face, ou passe par la galerie de mine : plus long, mais sans porte.</li><li>Prends leur Flamme et ramène-la sur ton socle : 1 point.</li><li>Après 10 minutes, ou dès 3 Flammes rapportées, on change de forteresse. Un vol déjà lancé peut encore finir, 30 secondes au plus.</li><li>Égalité ? 3 minutes de prolongation : la première Flamme rapportée gagne. Sinon, le camp qui tient la Forge.</li></ul></div></details>
+          <details class="question"><summary>Comment défendre ?</summary><div class="reponse"><ul><li>Accroupis-toi contre ta porte abîmée pour la réparer un peu.</li><li>Un allié est à terre ? Accroupis-toi près de lui dans les 10 secondes.</li><li>Tiens la Forge, au milieu de la vallée : elle relève ta porte tombée, et tes coups sur la leur comptent plus.</li><li>Si tu meurs, tu reviens en 6 secondes.</li></ul></div></details>
+          <details class="question"><summary>Qu'est-ce que le champion ?</summary><div class="reponse"><ul><li>Un tribut de ton équipe, un peu plus fort que les autres. Il y en a un par équipe, s'il y a des tributs avec toi.</li><li>Pendant la partie, prends le lingot d'or dans ta barre : choisis Archer ou Guerrier, puis son ordre, garder la Flamme, te suivre ou attaquer la porte.</li><li>À plusieurs, c'est un vote : il faut que l'équipe soit d'accord.</li></ul></div></details>
         </div>
       </div>
       </div>
@@ -3118,10 +3146,10 @@ html.js body[data-ecran="top"] .pied{display:none}
       <div class="savoir">
         <h3>Tout savoir</h3>
         <div class="questions">
-          <details class="question"><summary>Par quoi commencer ?</summary><div class="reponse"><p>Le jeu te guide en neuf premiers pas, et chacun rapporte des pièces.</p><ul><li>Ouvre le coffre, coupe du bois, replante une pousse, fabrique une pioche.</li><li>Creuse 4 trous en ligne, à 6 blocs des arbres, le deuxième plus profond d'un bloc. Casse la glace dans le premier, verse la lave dans le quatrième : la pierre naît dans le troisième, sans fin.</li><li>La pierre au milieu de l'île ouvre son menu : marchands, défis, amis, taille.</li></ul></div></details>
-          <details class="question"><summary>Comment gagner des pièces ?</summary><div class="reponse"><ul><li>Vends tes récoltes au négociant. « Tout vendre » garde de quoi manger et replanter.</li><li>Réussis des défis, du plus simple au plus dur : ils donnent des pièces et des cadeaux (animaux, minerais, blocs rares).</li><li>Les marchands acceptent aussi le troc : 32 blés contre une poule, par exemple.</li><li>En survie, le mineur du camp achète tes minerais : c'est la même bourse.</li></ul></div></details>
+          <details class="question"><summary>Par quoi commencer ?</summary><div class="reponse"><p>Le jeu te guide en neuf premiers pas, et ils rapportent des pièces.</p><ul><li>Ouvre le coffre, coupe du bois, replante une pousse, fabrique une pioche.</li><li>Creuse 4 trous en ligne, à 6 blocs des arbres, le deuxième plus profond d'un bloc. Casse la glace dans le premier, verse la lave dans le quatrième : la pierre naît dans le troisième, sans fin.</li><li>La pierre au milieu de l'île ouvre son menu : marchands, défis, amis, taille.</li></ul></div></details>
+          <details class="question"><summary>Comment gagner des pièces ?</summary><div class="reponse"><ul><li>Vends tes récoltes au négociant. « Tout vendre » garde de quoi manger et replanter.</li><li>Transforme avant de vendre : une pierre vaut 1 pièce, une pierre taillée 3. Un pain en vaut 13, un cuir 11, une tarte 10.</li><li>Réussis des défis, du plus simple au plus dur : ils donnent des pièces et des cadeaux (animaux, minerais, blocs rares).</li><li>Les marchands acceptent aussi le troc : 32 blés contre une poule, par exemple.</li><li>En survie, le mineur du camp achète tes minerais : c'est la même bourse.</li></ul></div></details>
           <details class="question"><summary>Quel lien avec la survie ?</summary><div class="reponse"><ul><li>Une seule bourse et un seul niveau de joueur pour les deux. Jouer des deux côtés le fait monter plus vite.</li><li>L'alchimiste te vend un minerai dès que tu en as miné un en survie.</li><li>Tes objets, eux, ne passent jamais d'un monde à l'autre. Pour y aller tout droit : /survie, puis /ile pour revenir.</li></ul></div></details>
-          <details class="question"><summary>Combien coûte une île plus grande ?</summary><div class="reponse"><dl class="liste"><div><dt>24 × 24</dt><dd>2 500 pièces</dd></div><div><dt>32 × 32</dt><dd>7 500 pièces</dd></div><div><dt>48 × 48</dt><dd>20 000 pièces</dd></div><div><dt>64 × 64</dt><dd>50 000 pièces</dd></div></dl><p>Le <b>niveau</b> de l'île, c'est autre chose : il monte avec les blocs que tu poses. C'est lui qui compte au classement.</p></div></details>
+          <details class="question"><summary>Combien coûte une île plus grande ?</summary><div class="reponse"><dl class="liste courte"><div><dt>24 × 24</dt><dd>2 500 pièces</dd></div><div><dt>32 × 32</dt><dd>7 500 pièces</dd></div><div><dt>48 × 48</dt><dd>20 000 pièces</dd></div><div><dt>64 × 64</dt><dd>50 000 pièces</dd></div></dl><p>Le <b>niveau</b> de l'île, c'est autre chose : il monte avec les blocs que tu poses. C'est lui qui compte au classement.</p></div></details>
           <details class="question"><summary>Comment jouer à plusieurs ?</summary><div class="reponse"><ul><li>Menu de l'île, « Amis et visites » : invite un joueur connecté. Il accepte, et vous partagez la même île.</li><li>Tu peux aussi visiter les îles ouvertes, ou fermer la tienne aux visites.</li></ul></div></details>
           <details class="question"><summary>Est-ce que je perds mes affaires en mourant ?</summary><div class="reponse"><p>Non. Sur les îles, tu gardes tout. Cet inventaire est à part : il ne se mélange ni avec la survie, ni avec les autres jeux.</p></div></details>
           <details class="question"><summary>Comment ouvrir le Nether ?</summary><div class="reponse"><p>Bâtis un portail en obsidienne sur ton île et allume-le. L'obsidienne se fabrique avec de l'eau et de la lave, ou s'achète au marché. Tu y trouves des verrues, du quartz et des blazes.</p></div></details>
@@ -3164,7 +3192,7 @@ html.js body[data-ecran="top"] .pied{display:none}
           <details class="question"><summary>Duels</summary><div class="reponse"><ul><li>Contre un joueur, un tribut à ton niveau, ou deux tributs.</li><li>Trois kits, les mêmes pour les deux : Classique, Archer ou Boxe.</li><li>Pour défier un ami : tape /duel.</li></ul></div></details>
           <details class="question"><summary>Course de bateaux</summary><div class="reponse"><ul><li>Deux tours, contre la montre ou à plusieurs. Commande : /course.</li><li>Bronze, argent, or : ton meilleur temps décide de ta médaille.</li></ul></div></details>
           <details class="question"><summary>Danse des couleurs</summary><div class="reponse"><ul><li>Une couleur s'affiche : cours dessus avant que les autres carreaux tombent.</li><li>Tu tombes, tu es éliminé. Le dernier sur la piste gagne.</li></ul></div></details>
-          <details class="question"><summary>Dé à coudre</summary><div class="reponse"><ul><li>Saute dans l'eau, chacun son tour. Là où tu tombes, un bloc bouche le bassin.</li><li>Toucher un bloc coûte une vie, sur 3.</li><li>Tomber dans un trou entouré de blocs (un « dé à coudre ») rend une vie.</li></ul></div></details>
+          <details class="question"><summary>Dé à coudre</summary><div class="reponse"><ul><li>Saute dans l'eau, chacun son tour : tu as 10 secondes. Là où tu tombes, un bloc bouche le bassin.</li><li>Toucher un bloc coûte une vie, sur 3.</li><li>Tomber dans un trou entouré de blocs (un « dé à coudre ») rend une vie.</li></ul></div></details>
           <details class="question"><summary>Parcours</summary><div class="reponse"><ul><li>Il commence dans chaque salle d'attente : saute de marche en marche jusqu'en haut.</li><li>Ton meilleur temps va au classement.</li></ul></div></details>
         </div>
       </div>
@@ -3210,7 +3238,8 @@ html.js body[data-ecran="top"] .pied{display:none}
         <div class="questions">
           <details class="question"><summary>Que se passe-t-il quand je meurs ?</summary><div class="reponse"><ul><li>Tes affaires tombent sur place, comme dans Minecraft. Reviens vite les chercher.</li><li>Dors dans un lit pour choisir où tu réapparais. Sinon, c'est au camp d'arrivée.</li></ul></div></details>
           <details class="question"><summary>Peut-on me voler ?</summary><div class="reponse"><ul><li>Oui. Hors du camp d'arrivée, le combat et le pillage font partie du jeu.</li><li>Ton coffre de l'Ender est le seul endroit sûr : personne d'autre ne voit ce qu'il contient.</li><li>Cache ta base, éloigne-toi du camp : la carte ci-dessus aide à choisir.</li></ul></div></details>
-          <details class="question"><summary>À quoi servent mes minerais ?</summary><div class="reponse"><ul><li>Au camp d'arrivée, le mineur les achète bruts : cuivre, fer, or, diamant, débris antiques. Ne les fonds pas.</li><li>À côté, la teinturière vend de la terre cuite, du béton et des grelampes de toutes les couleurs.</li><li>Tes pièces servent aussi sur ton île du Skyblock, et miner un minerai le débloque là-bas.</li></ul></div></details>
+          <details class="question"><summary>À quoi servent mes minerais ?</summary><div class="reponse"><p>Au camp d'arrivée, le <b>mineur</b> les achète bruts. Ne les fonds pas.</p><dl class="liste courte"><div><dt>Cuivre</dt><dd>1 pièce</dd></div><div><dt>Fer</dt><dd>8 pièces</dd></div><div><dt>Or</dt><dd>12 pièces</dd></div><div><dt>Diamant</dt><dd>20 pièces</dd></div><div><dt>Débris antiques</dt><dd>100 pièces</dd></div></dl><p>À côté, la <b>teinturière</b> vend des blocs de toutes les couleurs.</p><dl class="liste courte"><div><dt>64 terres cuites</dt><dd>200 pièces</dd></div><div><dt>64 bétons</dt><dd>300 pièces</dd></div><div><dt>64 terres cuites émaillées</dt><dd>400 pièces</dd></div><div><dt>16 grelampes</dt><dd>600 pièces</dd></div></dl><p>Tes pièces servent aussi sur ton île du Skyblock, et miner un minerai le débloque là-bas.</p></div></details>
+          <details class="question"><summary>Où trouver les minerais ?</summary><div class="reponse"><p>Comme dans Minecraft. La hauteur, c'est le deuxième nombre de tes coordonnées : F3 sur PC, en haut à gauche sur téléphone.</p><dl class="liste courte"><div><dt>Charbon</dt><dd>dès la surface</dd></div><div><dt>Cuivre</dt><dd>hauteur 48</dd></div><div><dt>Fer</dt><dd>hauteur 16</dd></div><div><dt>Lapis</dt><dd>hauteur 0</dd></div><div><dt>Or</dt><dd>hauteur -16, ou Nether</dd></div><div><dt>Redstone, diamant</dt><dd>hauteur -58</dd></div></dl></div></details>
           <details class="question"><summary>Comment partir et revenir ?</summary><div class="reponse"><ul><li>Tape /hall, ou /ile pour aller droit sur ton île, et reste immobile 5 secondes, hors combat.</li><li>Pour revenir : le Menu, ou /survie. Tu retrouves ta place et tes affaires.</li><li>Ne te déconnecte pas en plein combat : dans les 15 secondes après un coup, tout tombe sur place.</li></ul></div></details>
         </div>
       </div>
@@ -3227,7 +3256,7 @@ html.js body[data-ecran="top"] .pied{display:none}
         <div class="choix" role="group" aria-label="Ton appareil"><button type="button" data-choix="java" aria-pressed="true"><b>PC</b><span><i class="large">Minecraft </i>Java</span></button><button type="button" data-choix="bedrock" aria-pressed="false"><b>Téléphone</b><span>ou tablette<i class="large"> · Bedrock</i></span></button></div>
         <ol class="etapes pour-j" aria-label="Rejoindre sur PC avec Minecraft Java">
           <li><b>1</b><div><h3>Lance Minecraft Java</h3><p>De préférence dans sa dernière version.</p></div></li>
-          <li><b>2</b><div><h3>Clique sur Multijoueur, puis Ajouter un serveur</h3><p>Donne-lui le nom que tu veux.</p></div></li>
+          <li><b>2</b><div><h3>Clique sur Multijoueur, puis Nouveau serveur</h3><p>Dans une version plus ancienne : Ajouter un serveur.</p></div></li>
           <li><b>3</b><div><h3>Colle l'adresse et rejoins</h3><div class="champ"><code>cendres-hg.one-mc.com</code><button type="button" class="btn braise petit" data-copie="cendres-hg.one-mc.com" data-quoi="Adresse copiée">Copier</button></div></div></li>
         </ol>
         <div class="ouvrir pour-b" data-ouvrir="109.238.10.59" hidden><a class="btn braise" href="minecraft://connect?serverUrl=109.238.10.59&amp;serverPort=2716">Ouvrir dans Minecraft</a><p>Tu n'arrives pas sur le serveur ? L'adresse est déjà copiée : suis les 3 étapes.</p></div>
@@ -3236,6 +3265,8 @@ html.js body[data-ecran="top"] .pied{display:none}
           <li><b>2</b><div><h3>Touche Jouer, onglet Serveurs, puis Ajouter un serveur</h3><p>Le bouton est tout en bas de la liste.</p></div></li>
           <li><b>3</b><div><h3>Entre l'adresse et le port, puis rejoins</h3><div class="champ"><code>109.238.10.59</code><button type="button" class="btn braise petit" data-copie="109.238.10.59" data-quoi="Adresse copiée">Copier</button></div><div class="champ le-port"><span class="etq">Port</span><code>2716</code><button type="button" class="btn braise petit" data-copie="2716" data-quoi="Port copié">Copier</button></div></div></li>
         </ol>
+        <details class="question panne pour-j"><summary>Ça ne marche pas ?</summary><div class="reponse"><dl class="liste"><div><dt>« Hôte inconnu »</dt><dd>L'adresse est mal écrite. Recopie-la avec le bouton, sans espace.</dd></div><div><dt>« Client incompatible »</dt><dd>Lance la dernière version officielle de Minecraft, pas une snapshot.</dd></div><div><dt>« Session non valide »</dt><dd>Ferme le jeu et le Launcher, puis relance.</dd></div><div><dt>« Le mode multijoueur est désactivé »</dt><dd>C'est un réglage du compte Microsoft. Compte d'enfant : un parent autorise le multijoueur sur account.xbox.com.</dd></div><div><dt>« Délai de connexion expiré »</dt><dd>Attends deux minutes et réessaie : le serveur redémarre peut-être. Sinon, essaie un autre réseau.</dd></div></dl><p>Toujours bloqué ? <a href="https://discord.gg/XNAFCwQxMy" rel="noopener" target="_blank">Dis-le sur le Discord</a>, avec le message affiché.</p></div></details>
+        <details class="question panne pour-b"><summary>Ça ne marche pas ?</summary><div class="reponse"><dl class="liste"><div><dt>On te demande un compte</dt><dd>Connecte-toi à Minecraft avec un compte Microsoft : c'est gratuit.</dd></div><div><dt>« Impossible de se connecter au monde »</dt><dd>Vérifie l'adresse et le port 2716, sans espace. Mets Minecraft à jour, puis relance-le.</dd></div><div><dt>Le multijoueur est bloqué</dt><dd>Compte d'enfant : un parent autorise le multijoueur sur account.xbox.com.</dd></div><div><dt>Rien ne se passe</dt><dd>Passe du Wi-Fi à la 4G, ou l'inverse : certains réseaux bloquent les jeux.</dd></div></dl><p>Toujours bloqué ? <a href="https://discord.gg/XNAFCwQxMy" rel="noopener" target="_blank">Dis-le sur le Discord</a>, avec le message affiché.</p></div></details>
         <p class="notes">Sur console (Xbox, PlayStation, Switch), Minecraft ne permet pas d'ajouter un serveur comme celui-ci.</p>
       </div>
       <aside class="arrivee pas diapo" data-pas="auto" aria-label="Ce que tu vois en arrivant">
@@ -3875,7 +3906,7 @@ globalThis.Veine = function ({ large, haut, coupe = .62, pente = -.055, ampleur 
     const releve = 'relevé ' + heure(quand);
     if (e.carte && e.carte.maj) {
       const cm = $('#carte-maj'), d = new Date(e.carte.maj);
-      if (cm && !isNaN(d)) cm.textContent = fr('Constructions relevées ' + heure(d));
+      if (cm && !isNaN(d)) cm.textContent = fr('Dernière construction vue ' + heure(d));
     }
     if (age > 4 * 3600 * 1000) return;          // trop ancien : on n'affiche rien plutôt qu'un chiffre faux
     const pastille = $('[data-total]');
