@@ -8,9 +8,37 @@
 <meta name="theme-color" content="#0e0c0b">
 <link rel="icon" type="image/png" href="/cendres-mc/img/icone-180.png">
 <script>
-/* une adresse comme /cendres-mc/skyblock mène au bon écran du site */
-(function(){var m=location.pathname.toLowerCase().match(/\/(h-games|brez-wars|capture-the-flame|skyblock|mini-jeux|survie|rejoindre|participer|nouveautes|questions)(\.html)?\/?$/);
-if(m)location.replace('/cendres-mc/#'+m[1])})();
+/* Une adresse devinée, ancienne ou mal tapée mène à la bonne page : /cendres-mc/Skyblock, /bedwars, /regles, /suvie…
+   Un mot = une page. Contrôlé par verifier-titre.js (partie « perdu »). */
+(function(){
+var R='/cendres-mc/',P={
+'h-games':'hgames hgame ashgames ashgame ash hungergames hungergame hunger hg tributs kits arene battleroyale',
+'brez-wars':'brezwars brezwar brez bedwars bedwar',
+'capture-the-flame':'capturetheflame capturetheflag captureflame capture flame flamme flameraid raid ctf',
+'mini-jeux':'minijeux minijeu minigames torchrun torch pushthefire push firefight danse dansedescouleurs deacoudre parcours jump duel duels course courses coursedebateaux bateau bateaux',
+'skyblock':'skyblock sky iles ile lesiles ilesdecendre island',
+'survie':'survie survival smp carte map plan village',
+'rejoindre':'rejoindre jouer join play adresse ip connexion connecter serveur java bedrock telephone tablette console',
+'participer':'participer discord contact bug bugs idee idees joueurs joueur stats planning formulaire',
+'nouveautes':'nouveautes nouveaute news actu actualites maj miseajour misesajour changelog version versions historique',
+'questions':'questions question faq aide help wiki guide tuto classement',
+'questions/#regles':'regles regle reglement rules',
+'questions/#commandes':'commandes commande commands',
+'':'accueil home menu modes jeux jeu site titre'};
+function net(s){try{s=decodeURIComponent(s)}catch(e){}return s.toLowerCase().normalize('NFD').replace(/\.html?$/,'').replace(/[^a-z0-9]/g,'')}
+/* une lettre changée, oubliée, en trop, ou deux lettres inversées */
+function presque(a,b){if(Math.abs(a.length-b.length)>1)return false;for(var i=0;i<a.length&&a[i]===b[i];)i++;
+return a.slice(i+1)===b.slice(i+1)||a.slice(i+1)===b.slice(i)||a.slice(i)===b.slice(i+1)||(a[i]===b[i+1]&&a[i+1]===b[i]&&a.slice(i+2)===b.slice(i+2))}
+function trouver(m){if(!m)return null;var k,l=[];
+for(k in P)if((' '+P[k]+' ').indexOf(' '+m+' ')>=0)return k;
+if(m.length>3)for(k in P)if(P[k].split(' ').some(function(x){return x.length>3&&(presque(m,x)||(m.length>4&&x.indexOf(m)===0))}))l.push(k);
+return l.length===1?l[0]:null}
+var morceaux=location.pathname.replace(/^\/cendres-mc\//,'').split('/').map(net).filter(function(m){return m&&m!=='index'}),page,i;
+page=morceaux.length?null:'';
+for(i=morceaux.length;i--&&page===null;)page=trouver(morceaux[i]);
+if(page&&page.indexOf('/')<0)page+='/';
+if(page!==null&&R+page.split('#')[0]!==location.pathname)location.replace(R+page);
+})();
 </script>
 <style>
 @font-face{font-family:Anton;src:url(/cendres-mc/fonts/Anton.woff2) format("woff2");font-display:swap}
@@ -20,14 +48,30 @@ body{min-height:100vh;min-height:100svh;display:grid;align-content:center;justif
 img{width:72px;height:72px;image-rendering:pixelated}
 h1{font:400 clamp(48px,10vw,96px)/1.2 Anton,Impact,sans-serif;text-transform:uppercase;text-wrap:balance}
 p{max-width:460px;color:#D9CFC1}
-a{display:inline-flex;align-items:center;min-height:52px;padding:0 26px;background:#E2522B;color:#0E0C0B;font-weight:700;text-decoration:none}
-a:hover{background:#FF7A3D}a:focus-visible{outline:3px solid #FBE08A;outline-offset:3px}
+.menu{display:inline-flex;align-items:center;min-height:52px;padding:0 26px;background:#E2522B;color:#0E0C0B;font-weight:700;text-decoration:none}
+.menu:hover{background:#FF7A3D}
+ul{display:flex;flex-wrap:wrap;gap:0 26px;padding:0;list-style:none;max-width:640px}
+li a{display:inline-flex;align-items:center;min-height:44px;color:#F1E9DC;text-decoration:underline;text-decoration-color:#E2522B;text-decoration-thickness:2px;text-underline-offset:5px}
+li a:hover{color:#FBE08A}
+a:focus-visible{outline:3px solid #FBE08A;outline-offset:3px}
 </style>
 </head>
 <body>
 <img src="/cendres-mc/img/logo-icone.svg" width="72" height="72" alt="">
 <h1>Cette page a brûlé</h1>
-<p>L'adresse est peut-être mal écrite. Tous les jeux et l'adresse du serveur sont sur le site.</p>
-<a href="/cendres-mc/">Aller au menu</a>
+<p>L'adresse est peut-être mal écrite. Où voulais-tu aller ?</p>
+<a class="menu" href="/cendres-mc/">Aller au menu</a>
+<ul>
+<li><a href="/cendres-mc/h-games/">H Games</a></li>
+<li><a href="/cendres-mc/brez-wars/">Brez Wars</a></li>
+<li><a href="/cendres-mc/capture-the-flame/">Capture the Flame</a></li>
+<li><a href="/cendres-mc/skyblock/">Skyblock</a></li>
+<li><a href="/cendres-mc/mini-jeux/">Mini-jeux</a></li>
+<li><a href="/cendres-mc/survie/">Survie</a></li>
+<li><a href="/cendres-mc/rejoindre/">Rejoindre</a></li>
+<li><a href="/cendres-mc/participer/">Participer</a></li>
+<li><a href="/cendres-mc/nouveautes/">Nouveautés</a></li>
+<li><a href="/cendres-mc/questions/">Questions</a></li>
+</ul>
 </body>
 </html>
