@@ -514,6 +514,8 @@ picture{display:contents}
 .veine{position:absolute;inset:0;z-index:-1;width:100%;height:100%;image-rendering:pixelated;pointer-events:none}
 .affiche::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#0E0C0B 8%,rgba(14,12,11,.74) 32%,rgba(14,12,11,0) 56%)}
 .affiche.fendue::before,.affiche.calee::before{content:none}
+/* le texte qui passe sous la barre s'éteint avant la braise, au lieu d'être coupé net */
+body:not([data-ecran="top"]):not(.en-jeu) .serveur::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:52px;margin-bottom:-1px;background:linear-gradient(to top,var(--noir) 20px,rgba(14,12,11,0));pointer-events:none}
 body.en-jeu .serveur{box-shadow:inset 0 1px 0 var(--trait)}
 body.en-jeu .serveur .fissure{display:none}
 .affiche-texte{width:100%;display:grid;grid-template-columns:max-content minmax(0,1fr);column-gap:56px;align-items:end}
@@ -867,6 +869,18 @@ html.js .loupe{display:flex}
 .trouve:not(:empty){margin:-26px 0 18px}
 .d-ou{display:block;margin-bottom:3px;color:var(--or);font:400 18px/1 var(--pixel)}
 .question mark{background:none;color:var(--or-clair)}
+/* les thèmes : un bouton chacun, sa liste dessous ; sans script, les quatre listes à la suite */
+.formes.themes{grid-template-columns:repeat(4,auto);max-width:760px;margin:0 0 26px}
+html:not(.js) .themes,html.js .theme>h3{display:none}
+.theme[hidden]{display:none}
+@media (max-width:400px){.formes.themes{gap:2px;padding:4px}.formes.themes button{padding:0 3px;font-size:14px}}
+.theme+.theme{margin-top:44px}
+html.js .theme+.theme{margin-top:0}
+.theme>h3{margin-bottom:14px}
+.ailleurs{display:flex;flex-wrap:wrap;align-items:center;gap:4px 22px;margin-top:36px;color:var(--doux);font-size:18px}
+.ailleurs span{display:flex;flex-wrap:wrap;gap:0 22px}
+.ailleurs .lien{display:flex;align-items:center;min-height:44px;padding:0;border:0;text-decoration:underline 2px rgba(242,179,61,.4);text-underline-offset:6px}
+.ailleurs .lien:hover{text-decoration-color:var(--or)}
 @media (max-width:820px){.chercher{flex:none;width:100%}.trouve:not(:empty){margin:-14px 0 14px}}
 .reponse{max-width:760px;margin-top:-6px;padding-bottom:22px;color:var(--doux);font-size:18px;line-height:1.5}
 .question .reponse p{margin:0 0 12px;padding:0;max-width:none}
@@ -3166,13 +3180,14 @@ html.js .loupe{display:flex}
           <figure><img src="img/jeu/ash-moulin.webp" srcset="img/petit/jeu/ash-moulin.webp 1020w, img/jeu/ash-moulin.webp 1600w" sizes="(max-width:760px) 76vw, 30vw" width="1600" height="1000" loading="lazy" alt="Le Moulin des Plaines en haut d'une butte, ses ailes blanches devant le ciel du soir"><figcaption><b>Le Moulin</b><span>Chaque terrain a son grand lieu, gardé et bien rempli. Dans les Plaines, c'est lui.</span></figcaption></figure>
         </div>
       </div>
-      <div class="savoir">
+      <div class="savoir" id="savoir-h-games">
         <h3 aria-level="2">Tout savoir</h3>
         <div class="questions">
           <details class="question"><summary>Comment lancer une partie ?</summary><div class="reponse"><ul><li>Dans la salle, choisis ton kit et vote pour le terrain au tableau. « Surprise » le tire au hasard.</li><li>Vote aussi pour la difficulté. En Facile, les tributs te laissent une minute avant de t'attaquer.</li><li>Clique sur <b>Prêt</b> (l'étoile). Seul, ça part tout de suite. À plusieurs, la partie part 5 secondes après le dernier « prêt », ou 1 min 30 après le premier.</li><li>Tu attends un ami ? Ne clique pas encore sur Prêt.</li></ul></div></details>
           <details class="question"><summary>Quel kit choisir ?</summary><div class="reponse"><p>Pour débuter : le <b>Guerrier</b>. Tu changes de kit quand tu veux avant le départ.</p><dl class="liste"><div><dt>Guerrier</dt><dd>épée en pierre et bouclier</dd></div><div><dt>Mineur</dt><dd>pioche en fer, casque et torches</dd></div><div><dt>Bûcheron</dt><dd>hache en pierre et bûches</dd></div><div><dt>Archer</dt><dd>arc, 16 flèches et épée en bois</dd></div><div><dt>Tank</dt><dd>casque et plastron en mailles</dd></div><div><dt>Pyromane</dt><dd>briquet et seau de lave</dd></div><div><dt>Éclaireur</dt><dd>3 perles de l'Ender et bottes en mailles</dd></div><div><dt>Alchimiste</dt><dd>2 potions de soin, 1 de régénération</dd></div><div><dt>Dresseur</dt><dd>un loup et des os</dd></div><div><dt>Bâtisseur</dt><dd>hache, planches, pierres et échelles</dd></div><div><dt>Chasseur</dt><dd>le Traqueur dès le départ</dd></div><div><dt>Survivant</dt><dd>un second souffle, une fois, sous 3 cœurs</dd></div><div><dt>Ombre</dt><dd>les créatures ne te voient que de près</dd></div><div><dt>Cartographe</dt><dd>sa carte montre l'ennemi le plus proche</dd></div></dl></div></details>
-          <details class="question"><summary>Que faire au début ?</summary><div class="reponse"><ul><li>La Pyramide du centre a 9 coffres, mais tout le monde y court. Les autres coffres sont plus calmes.</li><li>Prends d'abord une arme, une armure et de quoi manger. L'armure prise dans un coffre s'enfile toute seule quand tu le refermes, si la place est libre.</li><li>La forge a du fer, la mine des minerais, la tour du mage de quoi enchanter. Le sanctuaire soigne.</li><li>Les domaines (manoir, forteresse, donjon) sont gardés : leur meilleur coffre est tout en haut.</li><li>Les épreuves (tour d'agilité, labyrinthe, stand de tir, observatoire) ouvrent un coffre sans combat.</li></ul></div></details>
-          <details class="question"><summary>La nuit, l'Éclipse, les cendres : que se passe-t-il ?</summary><div class="reponse"><dl class="liste"><div><dt>Après 5 min</dt><dd>tu reçois le Traqueur, une boussole qui montre l'ennemi le plus proche</dd></div><div><dt>À 10 min</dt><dd>le grand largage tombe avec les meilleurs coffres : suis la flèche en haut de l'écran</dd></div><div><dt>Chaque nuit</dt><dd>elle finit par l'Éclipse et ses monstres. Le bois cède, la pierre tient. Une journée dure 12 minutes</dd></div><div><dt>Si tu campes</dt><dd>2 minutes au même endroit et le jeu te prévient. 30 secondes plus tard, tout le monde voit où tu es. S'abriter de l'Éclipse ne compte pas</dd></div><div><dt>Vers la fin</dt><dd>quand près d'un tiers des participants est tombé, les cendres avancent. Dehors, tu perds 1 cœur toutes les 30 secondes. Ta carte en main montre le cercle</dd></div></dl></div></details>
+          <details class="question"><summary>Que faire au début ?</summary><div class="reponse"><ul><li>La Pyramide du centre a 9 coffres, mais tout le monde y court. Les autres coffres sont plus calmes.</li><li>Prends d'abord une arme, une armure et de quoi manger : le ventre plein, tes cœurs remontent.</li><li>L'armure prise dans un coffre s'enfile toute seule quand tu le refermes, si la place est libre.</li><li>La forge a du fer, la mine des minerais, la tour du mage de quoi enchanter. Le sanctuaire soigne.</li><li>Les domaines (manoir, forteresse, donjon) sont gardés : leur meilleur coffre est tout en haut.</li><li>Les épreuves (tour d'agilité, labyrinthe, stand de tir, observatoire) ouvrent un coffre sans combat.</li></ul></div></details>
+          <details class="question"><summary>La nuit, l'Éclipse, les cendres : que se passe-t-il ?</summary><div class="reponse"><dl class="liste"><div><dt>Après 5 min</dt><dd>tu reçois le Traqueur, une boussole qui montre l'ennemi le plus proche</dd></div><div><dt>À 10 min</dt><dd>le grand largage tombe avec les meilleurs coffres : suis la flèche en haut de l'écran</dd></div><div><dt>Chaque nuit</dt><dd>elle finit par l'Éclipse et ses monstres. Le bois cède, la pierre tient. Une journée dure 12 minutes</dd></div><div><dt>Si tu campes</dt><dd>2 minutes au même endroit et le jeu te prévient. 30 secondes plus tard, tout le monde voit où tu es. S'abriter de l'Éclipse ne compte pas</dd></div><div><dt>Vers la fin</dt><dd>quand près d'un tiers des participants est tombé, la zone se resserre et les cendres avancent. Dehors, tu perds 1 cœur toutes les 30 secondes. Ta carte en main montre le cercle</dd></div></dl></div></details>
+          <details class="question"><summary>Que se passe-t-il quand je meurs ?</summary><div class="reponse"><ul><li>Seul, la partie s'arrête : tu reviens dans la salle, et tu peux en relancer une.</li><li>À plusieurs, tu regardes la suite : suis un joueur ou va voir un combat avec /regarder, ou pars avec /hall.</li><li>Tu joues en équipe, et la première nuit n'est pas finie ? Un ami peut te ramener.</li><li>Tu ne perds rien ailleurs : ton île et tes affaires de survie restent à part.</li></ul></div></details>
           <details class="question"><summary>Comment jouer avec mes amis ?</summary><div class="reponse"><ul><li>Dans la salle, prends l'objet <b>Équipe</b> (la laisse) ou tape /duo et son pseudo. Vous pouvez être jusqu'à 4.</li><li>Pas de coups entre vous, et vous gagnez ensemble.</li><li>Un ami tombe avant la fin de la première nuit ? Ramasse son cœur et suis la flèche jusqu'à un Autel du rappel. Pose-le dans le coffre de l'End, et ton ami revient.</li></ul></div></details>
           <details class="question"><summary>Les tributs sont-ils des ennemis ?</summary><div class="reponse"><ul><li>Oui, mais un tribut peut te proposer une alliance : /alliance oui ou /alliance non. Il se bat avec toi, puis peut te trahir. Deux minutes après la fin d'une alliance, une autre est possible.</li><li>Pendant la partie, rien ne les distingue des joueurs. Trois au plus s'en prennent à toi en même temps.</li><li>À 4 éliminations avec 2 d'avance, ta tête est mise à prix : on te traque.</li></ul></div></details>
         </div>
@@ -3214,14 +3229,15 @@ html.js .loupe{display:flex}
           <figure><img src="img/jeu/brez-lac.webp" srcset="img/petit/jeu/brez-lac.webp 1020w, img/jeu/brez-lac.webp 1600w" sizes="(max-width:760px) 76vw, 30vw" width="1600" height="1000" loading="lazy" alt="Le lac de Brez Wars : un îlot vert, des cerisiers sur la rive et le soleil qui se couche derrière"><figcaption><b>Le lac</b><span>Entre deux camps, un îlot avec du fer et du charbon.</span></figcaption></figure>
         </div>
       </div>
-      <div class="savoir">
+      <div class="savoir" id="savoir-brez-wars">
         <h3 aria-level="2">Tout savoir</h3>
         <div class="questions">
           <details class="question"><summary>Comment lancer une partie ?</summary><div class="reponse"><ul><li>Dans la salle, choisis au tableau la taille des équipes, de 1 contre 1 à quatre équipes de 4.</li><li>Règle aussi la difficulté et le temps de préparation : 5, 10, 15 ou 20 minutes.</li><li>Choisis ta couleur, puis clique sur <b>Prêt</b>. Des tributs complètent les équipes.</li><li>Un ami arrive en retard ? Il peut encore entrer pendant la préparation.</li></ul></div></details>
-          <details class="question"><summary>Que faire pendant la préparation ?</summary><div class="reponse"><ul><li>Coupe du bois et mine : le fer et l'or tombent déjà fondus.</li><li>Ramasse les Braises qui apparaissent dans ton camp : c'est la monnaie.</li><li>Entoure ton feu de blocs solides et pose des pièges autour.</li><li>Donne une mission à chaque tribut de ton équipe, sur son tableau.</li></ul></div></details>
+          <details class="question"><summary>Que faire pendant la préparation ?</summary><div class="reponse"><ul><li>Coupe du bois et mine : le fer et l'or tombent déjà fondus.</li><li>Ramasse les Braises qui apparaissent dans ton camp : c'est la monnaie.</li><li>Protège ton feu : entoure-le de blocs solides et pose des pièges autour.</li><li>Donne une mission à chaque tribut de ton équipe, sur son tableau.</li></ul></div></details>
           <details class="question"><summary>Que vendent les deux villageois du camp ?</summary><div class="reponse"><dl class="liste"><div><dt>Le Recruteur</dt><dd>des métiers, 3 au plus par équipe : Bûcheron, Mineur, Bâtisseur, Fermier, Artificier ou Voleur. Il vend aussi des golems</dd></div><div><dt>L'Améliorateur</dt><dd>le kit en cuivre puis en fer pour toute l'équipe, une forge, un feu qui soigne, une alarme, une tourelle</dd></div></dl><p>Ils se paient avec ton sac et les coffres de ton équipe.</p></div></details>
           <details class="question"><summary>Que trouve-t-on au Marché ?</summary><div class="reponse"><p>Le Marché ouvre au centre quand la préparation finit.</p><dl class="liste"><div><dt>Le Puisatier</dt><dd>le seau d'eau, sans lequel on n'éteint aucun feu. Tu le paies 12 Braises d'or, ou 40 lingots de fer, ou 256 bûches et 512 pierres</dd></div><div><dt>L'armurier</dt><dd>armes, armures et flèches</dd></div><div><dt>Le maçon</dt><dd>des blocs pour te protéger ou faire un pont</dd></div><div><dt>Le cuisinier</dt><dd>de quoi manger, et des cultures</dd></div><div><dt>Le colporteur</dt><dd>pièges, perles et objets rares</dd></div></dl></div></details>
-          <details class="question"><summary>Que se passe-t-il quand je meurs ?</summary><div class="reponse"><ul><li>Ton feu brûle : tu reviens dans ton camp en 5 secondes, avec le kit de ton équipe.</li><li>Le reste tombe là où tu es mort. Une colonne de lumière te montre l'endroit pendant 2 minutes.</li><li>Ton feu est éteint : ta prochaine mort est la dernière. Range tes objets précieux dans ton coffre de l'End.</li><li>Coupure de connexion : tu as 60 secondes pour revenir.</li></ul></div></details>
+          <details class="question"><summary>Comment trouver des Braises d'or ?</summary><div class="reponse"><ul><li>C'est la monnaie rare : elle paie le seau d'eau et les améliorations de ton équipe.</li><li>Elles apparaissent au centre, autour du puits, quand le Marché est ouvert.</li><li>Le Colporteur t'en donne une contre 12 Braises ou 3 émeraudes, le Cuisinier contre 48 baies.</li></ul></div></details>
+          <details class="question"><summary>Que se passe-t-il quand je meurs ?</summary><div class="reponse"><ul><li>Ton feu brûle : tu reviens dans ton camp en 5 secondes, avec le kit de ton équipe.</li><li>Tes autres affaires tombent là où tu es mort. Une colonne de lumière te montre l'endroit pendant 2 minutes.</li><li>Ton feu est éteint : ta prochaine mort est la dernière. Range tes objets précieux dans ton coffre de l'End.</li><li>Coupure de connexion : tu as 60 secondes pour revenir.</li></ul></div></details>
         </div>
       </div>
       </div>
@@ -3260,12 +3276,13 @@ html.js .loupe{display:flex}
           <figure><img src="img/jeu/flame-galerie.webp" srcset="img/petit/jeu/flame-galerie.webp 1020w, img/jeu/flame-galerie.webp 1600w" sizes="(max-width:760px) 76vw, 30vw" width="1600" height="1000" loading="lazy" alt="L'entrée de la galerie de mine : un cadre de bois, deux lanternes et une bannière rouge au pied de la falaise, la forteresse au fond"><figcaption><b>La galerie</b><span>L'entrée du long détour : plus lent, mais sans porte à casser.</span></figcaption></figure>
         </div>
       </div>
-      <div class="savoir">
+      <div class="savoir" id="savoir-capture-the-flame">
         <h3 aria-level="2">Tout savoir</h3>
         <div class="questions">
           <details class="question"><summary>Comment lancer une partie ?</summary><div class="reponse"><ul><li>Dans la salle, choisis ton camp et ton rôle, puis clique sur <b>Prêt</b>.</li><li>Même seul, ça démarre : des tributs complètent les deux camps.</li></ul></div></details>
           <details class="question"><summary>Quel rôle choisir ?</summary><div class="reponse"><dl class="liste"><div><dt>Éclaireur</dt><dd>rapide, avec un grappin : parfait pour voler la Flamme</dd></div><div><dt>Archer</dt><dd>un arc et des flèches qui se rechargent seules</dd></div><div><dt>Guerrier</dt><dd>épée, bouclier, et trois fois plus de dégâts sur la porte</dd></div><div><dt>Ancien</dt><dd>une lance ; il soigne et relève ses alliés</dd></div></dl></div></details>
-          <details class="question"><summary>Comment marque-t-on un point ?</summary><div class="reponse"><ul><li>Casse la porte d'en face, ou passe par la galerie de mine : plus long, mais sans porte.</li><li>Leur porte est cassée ? Fonce : ils reviennent moins vite.</li><li>Prends leur Flamme et ramène-la sur ton socle : 1 point. La voler sur leur socle te donne 4 cœurs dorés pendant 20 secondes.</li><li>Après 10 minutes, ou dès 3 Flammes rapportées, on change de forteresse. Un vol déjà lancé peut encore finir, 30 secondes au plus.</li><li>Égalité ? 3 minutes de prolongation : la première Flamme rapportée gagne. Sinon, le camp qui tient la Forge.</li></ul></div></details>
+          <details class="question"><summary>Comment marque-t-on un point ?</summary><div class="reponse"><ul><li>Casse la porte d'en face, ou passe par la galerie de mine : plus long, mais sans porte.</li><li>Leur porte est cassée ? Fonce : ils reviennent moins vite.</li><li>Approche-toi de leur socle : tu prends la Flamme sans cliquer. Ramène-la sur le tien : 1 point. La voler sur leur socle te donne 4 cœurs dorés pendant 20 secondes.</li><li>Après 10 minutes, ou dès 3 Flammes rapportées, on change de forteresse. Un vol déjà lancé peut encore finir, 30 secondes au plus.</li><li>Égalité ? 3 minutes de prolongation : la première Flamme rapportée gagne. Sinon, le camp qui tient la Forge.</li></ul></div></details>
+          <details class="question"><summary>Que devient la Flamme si je tombe ?</summary><div class="reponse"><ul><li>Elle reste au sol 15 secondes. Un allié qui la touche la reprend, un adversaire la renvoie chez lui.</li><li>Personne ne la touche ? Elle rentre toute seule.</li><li>Tu es poursuivi ? Donne-la à un allié tout proche avec « Passer la Flamme », en case 8.</li></ul></div></details>
           <details class="question"><summary>Comment défendre ?</summary><div class="reponse"><ul><li>Accroupis-toi contre ta porte abîmée pour la réparer un peu.</li><li>Un allié est à terre ? Accroupis-toi près de lui dans les 10 secondes pour le relever.</li><li>Toi aussi, un allié peut te relever : l'écran dit qui vient. Les tributs ne t'achèvent pas à terre, mais un joueur ennemi le peut.</li><li>Tiens la Forge, au milieu de la vallée. Elle relève ta porte tombée et renforce tes coups sur la leur.</li><li>Si tu meurs, tu reviens en 6 secondes. Porte cassée, tu attends 6 secondes de plus : relève-la vite.</li></ul></div></details>
           <details class="question"><summary>Qu'est-ce que le champion ?</summary><div class="reponse"><ul><li>Un tribut de ton équipe, un peu plus fort que les autres. Il y en a un par équipe, s'il y a des tributs avec toi.</li><li>Pendant la partie, prends le lingot d'or dans ta barre et choisis Archer ou Guerrier. Donne-lui ensuite un ordre : garder la Flamme, te suivre ou attaquer la porte.</li><li>À plusieurs, c'est un vote : il faut que l'équipe soit d'accord.</li></ul></div></details>
         </div>
@@ -3307,15 +3324,18 @@ html.js .loupe{display:flex}
         </div>
       </div>
       <p class="note-jeu">Plus tard, bâtis un portail : ton île a aussi son propre Nether. Les pièces se gagnent seulement en jouant : elles ne s'achètent pas.</p>
-      <div class="savoir">
+      <div class="savoir" id="savoir-skyblock">
         <h3 aria-level="2">Tout savoir</h3>
         <div class="questions">
-          <details class="question"><summary>Par quoi commencer ?</summary><div class="reponse"><p>Le jeu te guide en neuf premiers pas, et ils rapportent des pièces.</p><ul><li>Ouvre le coffre, coupe du bois, replante une pousse, fabrique une pioche.</li><li>Creuse 4 trous en ligne, à 6 blocs des arbres, le deuxième plus profond d'un bloc. Casse la glace dans le premier et verse la lave dans le quatrième. La pierre naît dans le troisième, sans fin.</li><li>La pierre au milieu de l'île ouvre son menu : marchands, défis, amis, taille.</li></ul></div></details>
+          <details class="question"><summary>Par quoi commencer ?</summary><div class="reponse"><p>Le jeu te guide en neuf premiers pas, et ils rapportent des pièces.</p><ul><li>Ouvre le coffre, coupe du bois, replante une pousse, fabrique une pioche.</li><li>Creuse 4 trous en ligne, à 6 blocs des arbres, le deuxième plus profond d'un bloc. Casse la glace dans le premier et verse la lave dans le quatrième. La pierre naît dans le troisième, sans fin : c'est ton générateur.</li><li>La pierre au milieu de l'île ouvre son menu : marchands, défis, amis, taille.</li></ul></div></details>
           <details class="question"><summary>Comment gagner des pièces ?</summary><div class="reponse"><ul><li>Vends tes récoltes au négociant. « Tout vendre » garde de quoi manger et replanter.</li><li>Transforme avant de vendre : une pierre vaut 1 pièce, une pierre taillée 3. Un pain en vaut 13, un cuir 11, une tarte 10.</li><li>Réussis des défis. Ils donnent des pièces et des cadeaux : animaux, minerais, blocs rares.</li><li>Les marchands acceptent aussi le troc : 32 blés contre une poule, par exemple.</li><li>En survie, le mineur du village achète tes minerais : c'est la même bourse.</li></ul></div></details>
-          <details class="question"><summary>Quel lien avec la survie ?</summary><div class="reponse"><ul><li>Tes pièces et ton niveau de joueur sont les mêmes des deux côtés. Jouer aux deux le fait monter plus vite.</li><li>L'alchimiste te vend un minerai dès que tu en as miné un en survie.</li><li>Tes objets, eux, ne passent jamais d'un monde à l'autre. Pour y aller tout droit : /survie, puis /ile pour revenir.</li></ul></div></details>
-          <details class="question"><summary>Combien coûte une île plus grande ?</summary><div class="reponse"><dl class="liste courte"><div><dt>24 × 24</dt><dd>2 500 pièces</dd></div><div><dt>32 × 32</dt><dd>7 500 pièces</dd></div><div><dt>48 × 48</dt><dd>20 000 pièces</dd></div><div><dt>64 × 64</dt><dd>50 000 pièces</dd></div></dl><p>Le <b>niveau</b> de l'île, c'est autre chose : il monte avec les blocs que tu poses. C'est lui qui compte au classement.</p></div></details>
+          <details class="question"><summary>Quel lien avec la survie ?</summary><div class="reponse"><ul><li>Tes pièces et ton niveau de joueur sont les mêmes des deux côtés. Jouer aux deux le fait monter plus vite.</li><li>L'alchimiste te vend un minerai (fer, or, diamant…) dès que tu en as miné un en survie.</li><li>Tes objets, eux, ne passent jamais d'un monde à l'autre. Pour y aller tout droit : /survie, puis /ile pour revenir.</li></ul></div></details>
+          <details class="question"><summary>Combien coûte une île plus grande ?</summary><div class="reponse"><dl class="liste courte"><div><dt>24 × 24</dt><dd>2 500 pièces</dd></div><div><dt>32 × 32</dt><dd>7 500 pièces</dd></div><div><dt>48 × 48</dt><dd>20 000 pièces</dd></div><div><dt>64 × 64</dt><dd>50 000 pièces</dd></div></dl><p>Le <b>niveau</b> de l'île, c'est autre chose : il monte avec les blocs que tu poses. C'est lui qui compte au classement.</p><p>Pour l'agrandir : la pierre de l'île, puis « Taille et niveau ».</p></div></details>
           <details class="question"><summary>Comment jouer à plusieurs ?</summary><div class="reponse"><ul><li>Menu de l'île, « Amis et visites » : invite un joueur connecté. Il accepte, et vous partagez la même île.</li><li>Pour agrandir l'île ensemble : « Taille et niveau », puis « Payer à plusieurs ». Chacun met ce qu'il veut, et ces pièces restent à l'île.</li><li>Tu peux aussi visiter les îles ouvertes, ou fermer la tienne aux visites.</li></ul></div></details>
-          <details class="question"><summary>Est-ce que je perds mes affaires en mourant ?</summary><div class="reponse"><p>Non, sur les îles tu gardes tout. Tes affaires de survie restent à part.</p></div></details>
+          <details class="question"><summary>Est-ce que je perds mes affaires en mourant ?</summary><div class="reponse"><p>Non, sur les îles tu gardes tout. Si tu tombes dans le vide, le jeu te rattrape et te ramène sur ton île. Tes affaires de survie restent à part.</p></div></details>
+          <details class="question"><summary>Ma lave a durci, ou je n'ai plus de glace : que faire ?</summary><div class="reponse"><ul><li>La lave est devenue de l'obsidienne ? Clique dessus avec un seau vide, dans les 10 minutes : tu la reprends.</li><li>Sinon, l'alchimiste vend un seau de lave (500 pièces ou 64 pierres taillées) et de la glace (120 pièces ou 32 roches).</li></ul></div></details>
+          <details class="question"><summary>Un visiteur peut-il abîmer mon île ?</summary><div class="reponse"><ul><li>Non : il regarde, mais ne casse rien et ne prend rien. Tu peux aussi fermer ton île aux visites.</li><li>Un ami que tu invites à vivre sur l'île, lui, peut tout faire : choisis-le bien.</li></ul></div></details>
+          <details class="question"><summary>Comment recommencer mon île ?</summary><div class="reponse"><ul><li>Menu de l'île, « Taille et niveau », puis « Recommencer ». Ton île, ton sac et tes défis repartent de zéro. Tes pièces restent.</li><li>À plusieurs, c'est impossible : retire d'abord tes amis, dans « Amis et visites ».</li><li>Tu vis sur l'île d'un ami ? « Quitter cette île », au même endroit : une île neuve t'attend.</li></ul></div></details>
           <details class="question"><summary>Comment ouvrir le Nether ?</summary><div class="reponse"><p>Bâtis un portail en obsidienne sur ton île et allume-le. L'obsidienne se fabrique avec de l'eau et de la lave, ou s'achète au marché. Tu y trouves des verrues, du quartz et des blazes.</p></div></details>
         </div>
       </div>
@@ -3349,7 +3369,7 @@ html.js .loupe{display:flex}
           <li><img src="img/mini/parcours.webp" srcset="img/petit/mini/parcours.webp 600w, img/mini/parcours.webp 800w" sizes="(max-width:820px) 46vw, 30vw" width="800" height="480" loading="lazy" alt="Le parcours d'une salle d'attente : un joueur saute de marche en marche autour d'un cerisier fendu par la braise, au-dessus d'un bassin"><h4 aria-level="3">Parcours</h4><p>Dans chaque salle d'attente, pour patienter. Un seul classement.</p></li>
         </ul>
       <p class="note-jeu">Dans le Village, le portail violet <b>En test</b> ouvre les jeux pas encore finis, comme Push the Fire. <span class="insec">Essaie-les</span> et donne ton avis.</p>
-      <div class="savoir">
+      <div class="savoir" id="savoir-mini-jeux">
         <h3 aria-level="2">Tout savoir</h3>
         <div class="questions">
           <details class="question"><summary>Firefight</summary><div class="reponse"><ul><li>Le plus d'éliminations en 5 minutes gagne, chacun pour soi ou en équipes.</li><li>Tout le monde a le même équipement : une épée, un arc et des flèches.</li><li>Des bonus apparaissent sur les socles. Trois éliminations de suite : ta tête vaut un point de plus.</li></ul></div></details>
@@ -3398,12 +3418,12 @@ html.js .loupe{display:flex}
         <div class="carte-cadre"><div class="carte-boite" id="carte-boite"><img class="carte-secours px" src="carte/apercu.webp" width="1024" height="1024" loading="lazy" alt="La carte entière de la survie vue d'en haut : une grande île traversée par une fissure de braise, un volcan, des montagnes enneigées, des forêts et un désert"></div><button type="button" class="ouvre-carte" data-grande-carte hidden>Ouvrir en grand</button></div>
         <p class="credit">Une carte faite pour Cendres, que tu ne trouveras nulle part ailleurs. Pour rentrer au hall : tape /hall et reste immobile 5 secondes.</p>
       </div>
-      <div class="savoir">
+      <div class="savoir" id="savoir-survie">
         <h3 aria-level="2">Tout savoir</h3>
         <div class="questions">
           <details class="question"><summary>Que se passe-t-il quand je meurs ?</summary><div class="reponse"><ul><li>Tes affaires tombent sur place, comme dans Minecraft. L'écran te montre de quel côté, et /survie aussi : reviens vite les chercher.</li><li>Dors dans un lit pour choisir où tu réapparais. Sinon, c'est sur la place du village.</li></ul></div></details>
           <details class="question"><summary>Je débute, ou je suis perdu ?</summary><div class="reponse"><ul><li>Si tu es seul, ta première journée commence le matin. Rentre avant la nuit : les monstres rôdent dès la sortie du village.</li><li>Une boussole montre toujours le village d'arrivée, et /survie te dit à combien de blocs il est.</li><li>Pour passer la nuit, il suffit que la moitié des joueurs en survie soient au lit.</li></ul></div></details>
-          <details class="question"><summary>Peut-on me voler ?</summary><div class="reponse"><ul><li>Oui. Hors de la place du village, le combat et le pillage font partie du jeu.</li><li>Ton coffre de l'Ender est le seul endroit sûr : personne d'autre ne voit ce qu'il contient.</li><li>Cache ta base, éloigne-toi du village : la carte ci-dessus aide à choisir.</li></ul></div></details>
+          <details class="question"><summary>Peut-on me voler ?</summary><div class="reponse"><ul><li>Oui : hors de la place du village, le combat et le pillage font partie du jeu.</li><li>Tu construis où tu veux, sauf sur cette place. Aucun terrain ne se réserve.</li><li>Ton coffre de l'Ender est le seul endroit sûr : personne d'autre ne voit ce qu'il contient.</li><li>Cache ta base, éloigne-toi du village : la carte ci-dessus aide à choisir.</li></ul></div></details>
           <details class="question"><summary>À quoi servent mes minerais ?</summary><div class="reponse"><p>Sur la place du village, le <b>mineur</b> les achète bruts, à l'unité ou en blocs. Ne les fonds pas.</p><dl class="liste courte"><div><dt>Cuivre</dt><dd>1 pièce</dd></div><div><dt>Fer</dt><dd>8 pièces</dd></div><div><dt>Or</dt><dd>12 pièces</dd></div><div><dt>Diamant</dt><dd>20 pièces</dd></div><div><dt>Débris antiques</dt><dd>100 pièces</dd></div></dl><p>À côté, la <b>teinturière</b> vend des blocs de toutes les couleurs.</p><dl class="liste courte"><div><dt>64 terres cuites</dt><dd>200 pièces</dd></div><div><dt>64 bétons</dt><dd>300 pièces</dd></div><div><dt>64 terres cuites émaillées</dt><dd>400 pièces</dd></div><div><dt>16 grelampes</dt><dd>600 pièces</dd></div></dl><p>Tes pièces servent aussi sur ton île du Skyblock, et miner un minerai le débloque là-bas.</p></div></details>
           <details class="question"><summary>Où trouver les minerais ?</summary><div class="reponse"><p>Comme dans Minecraft. La hauteur, c'est le deuxième nombre de tes coordonnées : F3 sur PC, en haut à gauche sur téléphone.</p><dl class="liste courte"><div><dt>Charbon</dt><dd>dès la surface</dd></div><div><dt>Cuivre</dt><dd>hauteur 48</dd></div><div><dt>Fer</dt><dd>hauteur 16</dd></div><div><dt>Lapis</dt><dd>hauteur 0</dd></div><div><dt>Or</dt><dd>hauteur -16, ou Nether</dd></div><div><dt>Redstone, diamant</dt><dd>hauteur -58</dd></div></dl></div></details>
           <details class="question"><summary>Que découvrir sur la carte ?</summary><div class="reponse"><ul><li>Le volcan et son lac, la grande fissure et ses cinq ponts, quatre villages.</li><li>Un manoir, deux temples, deux monuments sous la mer, des salles d'épreuves sous terre et des trésors enterrés.</li><li>Les cartographes des villages vendent des cartes qui mènent à certains de ces lieux.</li></ul></div></details>
@@ -3576,19 +3596,54 @@ html.js .loupe{display:flex}
       <p>Pas de réponse ici ? Pose ta question sur le <a class="lien" href="https://discord.gg/XNAFCwQxMy">Discord</a>.</p></div></div>
     <p class="trouve" id="trouve" role="status"></p>
     <div class="questions" id="trouvees" hidden></div>
-    <div class="questions" id="generales">
-      <details class="question" open><summary>C'est ma première fois, par quel jeu commencer ?</summary><div class="reponse"><ul><li>Par un mini-jeu, ou par les H Games en Facile avec le kit Guerrier.</li><li>Tu arrives dans le hall. Une petite visite te le montre : bouge pour la couper.</li><li>Devant toi, les trois grands jeux : H Games, Brez Wars et Capture the Flame. Derrière le grand arbre, le Village mène au Skyblock, à la survie et aux mini-jeux.</li><li>Entre dans un portail, ou choisis dans le Menu (la boussole, dernière case).</li><li>Dans la salle d'attente, clique sur Prêt. Même seul, la partie démarre.</li><li>Dans le Menu, « Guide et réglages » explique chaque jeu en une page.</li></ul></div></details>
-      <details class="question"><summary>Comment jouer avec un ami ?</summary><div class="reponse"><ul><li>PC, téléphone ou tablette, vous jouez ensemble, sur Java comme sur Bedrock.</li><li>Entrez dans la même salle, puis mettez-vous ensemble avant de cliquer sur Prêt.</li><li>H Games : prends l'objet Équipe, ou tape /duo et son pseudo.</li><li>Brez Wars et Capture the Flame : choisissez la même couleur.</li><li>Skyblock : dans le menu de ton île, « Amis et visites ».</li><li>Pour vous affronter : /duel.</li></ul></div></details>
-      <details class="question"><summary>À quoi servent les pièces ?</summary><div class="reponse"><ul><li>À agrandir ton île et à acheter aux marchands du Skyblock. En survie, elles paient des blocs de couleur.</li><li>Tu en gagnes en vendant tes récoltes sur ton île, tes minerais en survie, et en réussissant des défis.</li><li>Elles ne s'achètent pas, et ne donnent aucun avantage dans les autres jeux.</li></ul></div></details>
-      <details class="question"><summary>Comment ne pas perdre mes affaires ?</summary><div class="reponse"><ul><li>Sur ton île, tu gardes tout, même si tu meurs.</li><li>En survie, elles tombent là où tu meurs, et /survie te dit où.</li><li>Range le plus précieux dans un coffre de l'Ender : personne d'autre ne voit ce qu'il contient.</li><li>Ne te déconnecte pas en plein combat : tout tomberait sur place.</li><li>Dans les autres jeux, tu ne risques rien : ton équipement de survie reste de côté.</li></ul></div></details>
-      <details class="question"><summary>Je suis seul, ça vaut le coup ?</summary><div class="reponse"><p>Oui. Le serveur est ouvert jour et nuit (il redémarre à 5 h du matin, le tchat te prévient avant), et tous les jeux se jouent seul. Des tributs prennent les places libres : ce sont des personnages joués par le serveur, qui fouillent, se battent et font équipe. Dès 2 joueurs, vous pouvez vous affronter ou jouer ensemble.</p></div></details>
-      <details class="question"><summary>C'est gratuit ? Faut-il s'inscrire ?</summary><div class="reponse"><p>Oui, c'est gratuit : rien à acheter, aucun avantage payant. Et non, pas d'inscription. Il te faut seulement Minecraft et un compte officiel. Le Discord aide à trouver des joueurs, mais il n'est pas obligatoire.</p></div></details>
-      <details class="question"><summary>Et sur console ?</summary><div class="reponse"><p>Sur Xbox, PlayStation et Switch, Minecraft ne permet pas d'ajouter un serveur comme celui-ci. Il faut un PC, un téléphone ou une tablette.</p></div></details>
-      <details class="question"><summary>Comment changer de jeu une fois connecté ?</summary><div class="reponse"><p>Ouvre le Menu : c'est la boussole, dans ta dernière case. Sur PC, la touche F l'ouvre aussi. Depuis la survie, tape /hall et reste immobile 5 secondes.</p></div></details>
-      <details class="question" id="commandes"><summary>Quelles sont les commandes ?</summary><div class="reponse"><p>Aucune n'est obligatoire : tout se trouve aussi dans le Menu et sur les tableaux.</p><dl class="liste"><div><dt>/menu</dt><dd>changer de jeu, classement, guide, réglages</dd></div><div><dt>/hall</dt><dd>revenir au hall</dd></div><div><dt>/pret</dt><dd>lancer la partie, ou dire que tu es prêt</dd></div><div><dt>/kit</dt><dd>choisir ton kit aux H Games</dd></div><div><dt>/duo pseudo</dt><dd>inviter un ami dans ton équipe (/duo quitter pour partir)</dd></div><div><dt>/alliance oui</dt><dd>accepter l'alliance d'un tribut (ou non)</dd></div><div><dt>/regarder</dt><dd>regarder une partie sans y jouer (/regarder stop pour arrêter)</dd></div><div><dt>/brez, /duel, /course</dt><dd>aller directement à ce jeu (/duel quitter pour arrêter)</dd></div><div><dt>/survie, /ile</dt><dd>aller en survie ou sur ton île</dd></div><div><dt>/poubelle</dt><dd>jeter ce qui encombre ton sac</dd></div><div><dt>/classement</dt><dd>les meilleurs joueurs</dd></div><div><dt>/bug et ton message</dt><dd>signaler un bug, là où tu es</dd></div><div><dt>/regles, /discord, /formulaire</dt><dd>les règles et les liens</dd></div></dl></div></details>
-      <details class="question" id="regles"><summary>Quelles sont les règles ?</summary><div class="reponse"><ul><li>Respect : pas d'insulte, de moquerie méchante ni de harcèlement.</li><li>Pas de triche : aucun mod ni logiciel qui donne un avantage. Les shaders et les mods contre le lag sont permis.</li><li>Pas de pub pour un autre serveur, pas de spam.</li><li>Ne donne jamais tes infos perso ni ton mot de passe : on ne te les demandera jamais.</li><li>Un bug ? Signale-le avec /bug, sans en profiter.</li><li>En survie, hors de la place du village, les combats et le pillage font partie du jeu.</li></ul><p style="margin-top:12px">Sinon : avertissement, puis exclusion. En jeu : /regles.</p></div></details>
-      <details class="question"><summary>Y a-t-il un classement ?</summary><div class="reponse"><p>Oui, pour presque tout : tes victoires dans les grands jeux et en duel, tes temps en course et en parcours, le niveau de ton île. Il s'affiche dans le hall, depuis le début et pour la semaine en cours.</p></div></details>
-      <details class="question"><summary>Le nombre de joueurs est-il en direct ?</summary><div class="reponse"><p>Presque. Il est relevé toutes les heures, et l'heure est écrite à côté. La carte de la survie suit le même rythme.</p></div></details>
+    <div id="generales">
+      <div class="formes themes" role="tablist" aria-label="Choisis un thème"><button type="button" role="tab" id="t-debuter" aria-controls="debuter" aria-selected="true"><img class="px" src="img/objets/compass.png" alt="">Débuter</button><button type="button" role="tab" id="t-en-jeu" aria-controls="en-jeu" aria-selected="false" tabindex="-1"><img class="px" src="img/objets/iron_sword.png" alt="">En jeu</button><button type="button" role="tab" id="t-a-plusieurs" aria-controls="a-plusieurs" aria-selected="false" tabindex="-1"><img class="px" src="img/objets/lead.png" alt="">À plusieurs</button><button type="button" role="tab" id="t-le-serveur" aria-controls="le-serveur" aria-selected="false" tabindex="-1"><img class="px" src="img/objets/oak_sign.png" alt="">Le serveur</button></div>
+      <div class="theme" id="debuter" role="tabpanel" aria-labelledby="t-debuter">
+        <h3 aria-level="2">Débuter</h3>
+        <div class="questions">
+          <details class="question" open><summary>C'est ma première fois, par quel jeu commencer ?</summary><div class="reponse"><ul><li>Par un mini-jeu, ou par les H Games en Facile avec le kit Guerrier.</li><li>Tu arrives dans le hall. Une petite visite te le montre : bouge pour la couper.</li><li>Devant toi, les trois grands jeux : H Games, Brez Wars et Capture the Flame. Derrière le grand arbre, le Village mène au Skyblock, à la survie et aux mini-jeux.</li><li>Entre dans un portail, ou choisis dans le Menu (la boussole, dernière case).</li><li>Dans la salle d'attente, clique sur Prêt. Même seul, la partie démarre.</li><li>Dans le Menu, « Guide et réglages » explique chaque jeu en une page.</li></ul></div></details>
+          <details class="question" id="adresse"><summary>Quelle est l'adresse du serveur ?</summary><div class="reponse"><dl class="liste"><div><dt>PC, avec Java</dt><dd>cendres-hg.one-mc.com</dd></div><div><dt>Téléphone, tablette ou Windows, avec Bedrock</dt><dd>109.238.10.59, port 2716</dd></div></dl><p><a class="lien" href="#rejoindre">Rejoindre en 3 étapes</a></p></div></details>
+          <details class="question"><summary>C'est gratuit ? Faut-il s'inscrire ?</summary><div class="reponse"><p>Oui, c'est gratuit : rien à acheter, aucun avantage payant. Et non, pas d'inscription. Il te faut seulement Minecraft et un compte officiel. Le Discord aide à trouver des joueurs, mais il n'est pas obligatoire.</p></div></details>
+          <details class="question"><summary>Quelle version de Minecraft faut-il ?</summary><div class="reponse"><p>La dernière version officielle, sur Java comme sur Bedrock. Sur Java, les versions récentes marchent aussi. Il te faut aussi un compte officiel.</p></div></details>
+          <details class="question"><summary>Faut-il installer un mod ou un pack ?</summary><div class="reponse"><p>Non. Minecraft suffit, sur Java comme sur Bedrock : ni mod, ni pack de textures. Sur PC, les shaders et les mods contre le lag sont permis.</p></div></details>
+          <details class="question"><summary>Java ou Bedrock, ça change quoi ?</summary><div class="reponse"><ul><li>Rien pour jouer : mêmes jeux, mêmes parties, même tchat.</li><li>Java, c'est sur PC. Bedrock, c'est sur téléphone, tablette et Windows.</li><li>Ce sont deux comptes séparés : chacun a son île, ses pièces et ses affaires. Reviens toujours avec le même.</li><li>Sur Bedrock, un point s'ajoute devant ton pseudo.</li></ul></div></details>
+          <details class="question"><summary>Et sur console ?</summary><div class="reponse"><p>Sur Xbox, PlayStation et Switch, Minecraft ne permet pas d'ajouter un serveur comme celui-ci. Il faut un PC, un téléphone ou une tablette.</p></div></details>
+        </div>
+      </div>
+      <div class="theme" id="en-jeu" role="tabpanel" aria-labelledby="t-en-jeu">
+        <h3 aria-level="2">En jeu</h3>
+        <div class="questions">
+          <details class="question"><summary>Comment ouvrir le Menu et changer de jeu ?</summary><div class="reponse"><p>Ouvre le Menu : c'est la boussole, dans ta dernière case. Sur PC, la touche F l'ouvre aussi. Depuis la survie, tape /hall et reste immobile 5 secondes.</p></div></details>
+          <details class="question"><summary>Combien de temps dure une partie ?</summary><div class="reponse"><dl class="liste"><div><dt>H Games</dt><dd>jusqu'à 35 min</dd></div><div><dt>Brez Wars</dt><dd>30 min à 1 h</dd></div><div><dt>Capture the Flame</dt><dd>2 manches de 10 min</dd></div><div><dt>Mini-jeux</dt><dd>2 à 5 min</dd></div><div><dt>Skyblock, survie</dt><dd>tu pars et tu reviens quand tu veux</dd></div></dl></div></details>
+          <details class="question"><summary>Puis-je entrer ou partir en cours de partie ?</summary><div class="reponse"><dl class="liste"><div><dt>Partir</dt><dd>/hall, quand tu veux. Aux H Games, tu es éliminé. En équipe, un tribut prend ta place</dd></div><div><dt>Capture the Flame</dt><dd>tu peux entrer à tout moment</dd></div><div><dt>Brez Wars</dt><dd>tu peux entrer pendant la préparation</dd></div><div><dt>H Games</dt><dd>tu regardes la partie en cours, puis tu joues la suivante</dd></div></dl></div></details>
+          <details class="question"><summary>Ma connexion a coupé, que faire ?</summary><div class="reponse"><ul><li>Reviens vite : dans les trois grands jeux, ta place t'attend 60 secondes.</li><li>Attention, aux H Games et en Brez Wars : si tu coupes moins de 15 secondes après un coup, tu es éliminé.</li><li>En survie et sur ton île, rien n'est perdu : /survie ou /ile t'y ramène. En survie aussi, ne coupe pas en plein combat : tout tomberait sur place.</li></ul></div></details>
+          <details class="question"><summary>À quoi servent les pièces ?</summary><div class="reponse"><ul><li>À agrandir ton île et à acheter aux marchands du Skyblock. En survie, elles paient des blocs de couleur.</li><li>Tu en gagnes en vendant tes récoltes sur ton île, tes minerais en survie, et en réussissant des défis.</li><li>Elles ne s'achètent pas, et ne donnent aucun avantage dans les autres jeux.</li></ul></div></details>
+          <details class="question"><summary>Comment ne pas perdre mes affaires ?</summary><div class="reponse"><ul><li>Sur ton île, tu gardes tout, même si tu meurs.</li><li>En survie, elles tombent là où tu meurs, et /survie te dit où.</li><li>Range le plus précieux dans un coffre de l'Ender : personne d'autre ne voit ce qu'il contient.</li><li>Ne te déconnecte pas en plein combat : tout tomberait sur place.</li><li>Dans les autres jeux, tu ne risques rien : ton équipement de survie reste de côté.</li></ul></div></details>
+          <details class="question"><summary>Comment couper les sons ou les astuces ?</summary><div class="reponse"><p>Ouvre le Menu, puis « Guide et réglages ». Un clic coupe les sons d'ambiance ou les astuces, un autre les remet. Tu peux aussi y revoir la visite du hall.</p></div></details>
+          <details class="question"><summary>Peut-on se téléporter ?</summary><div class="reponse"><ul><li>D'un jeu à l'autre, oui : le Menu, /hall, /survie et /ile.</li><li>En survie, non : ni /home, ni /tpa. On voyage à pied, à cheval ou en barque, et la boussole montre toujours le village.</li></ul></div></details>
+          <details class="question" id="commandes"><summary>Quelles sont les commandes ?</summary><div class="reponse"><p>Aucune n'est obligatoire : tout se trouve aussi dans le Menu et sur les tableaux.</p><dl class="liste"><div><dt>/menu</dt><dd>changer de jeu, classement, guide, réglages</dd></div><div><dt>/hall</dt><dd>revenir au hall</dd></div><div><dt>/pret</dt><dd>lancer la partie, ou dire que tu es prêt</dd></div><div><dt>/kit</dt><dd>choisir ton kit aux H Games</dd></div><div><dt>/duo pseudo</dt><dd>inviter un ami dans ton équipe (/duo quitter pour partir)</dd></div><div><dt>/alliance oui</dt><dd>accepter l'alliance d'un tribut (ou non)</dd></div><div><dt>/regarder</dt><dd>aux H Games, une fois éliminé : suivre un joueur ou voir un combat (/regarder stop pour arrêter)</dd></div><div><dt>/brez, /duel, /course</dt><dd>aller directement à ce jeu (/duel quitter pour arrêter)</dd></div><div><dt>/survie, /ile</dt><dd>aller en survie ou sur ton île</dd></div><div><dt>/poubelle</dt><dd>jeter ce qui encombre ton sac</dd></div><div><dt>/classement</dt><dd>les meilleurs joueurs</dd></div><div><dt>/bug et ton message</dt><dd>signaler un bug, là où tu es</dd></div><div><dt>/regles, /discord, /formulaire</dt><dd>les règles et les liens</dd></div></dl></div></details>
+        </div>
+      </div>
+      <div class="theme" id="a-plusieurs" role="tabpanel" aria-labelledby="t-a-plusieurs">
+        <h3 aria-level="2">À plusieurs</h3>
+        <div class="questions">
+          <details class="question"><summary>Comment jouer avec un ami ?</summary><div class="reponse"><ul><li>PC, téléphone ou tablette, vous jouez ensemble, sur Java comme sur Bedrock.</li><li>Entrez dans la même salle, puis mettez-vous ensemble avant de cliquer sur Prêt.</li><li>H Games : prends l'objet Équipe, ou tape /duo et son pseudo.</li><li>Brez Wars et Capture the Flame : choisissez la même couleur.</li><li>Skyblock : dans le menu de ton île, « Amis et visites ».</li><li>Pour vous affronter : /duel.</li></ul></div></details>
+          <details class="question"><summary>Je suis seul, ça vaut le coup ?</summary><div class="reponse"><p>Oui. Le serveur est ouvert jour et nuit (il redémarre à 5 h du matin, le tchat te prévient avant), et tous les jeux se jouent seul. Des tributs prennent les places libres : ce sont des personnages joués par le serveur, qui fouillent, se battent et font équipe. Dès 2 joueurs, vous pouvez vous affronter ou jouer ensemble.</p></div></details>
+          <details class="question"><summary>Comment parler aux autres joueurs ?</summary><div class="reponse"><ul><li>Dans le tchat : la touche T sur PC, la bulle en haut de l'écran sur téléphone. Tout le serveur le lit.</li><li>Un message privé : /msg, un pseudo, puis ton message.</li><li>De vive voix : le salon vocal du <a class="lien" href="https://discord.gg/XNAFCwQxMy">Discord</a>.</li></ul></div></details>
+          <details class="question"><summary>Quand y a-t-il du monde ?</summary><div class="reponse"><ul><li>La page <a class="lien" href="#participer">Participer</a> montre combien de joueurs sont dispo, jour par jour.</li><li>Coche les moments où tu peux jouer : les autres sauront quand venir.</li><li>Personne en ligne ? Les tributs, joués par le serveur, prennent les places libres à toute heure.</li></ul></div></details>
+          <details class="question"><summary>Le nombre de joueurs est-il en direct ?</summary><div class="reponse"><p>Presque. Il est relevé toutes les heures, et l'heure est écrite à côté. La carte de la survie suit le même rythme.</p></div></details>
+        </div>
+      </div>
+      <div class="theme" id="le-serveur" role="tabpanel" aria-labelledby="t-le-serveur">
+        <h3 aria-level="2">Le serveur</h3>
+        <div class="questions">
+          <details class="question" id="regles"><summary>Quelles sont les règles ?</summary><div class="reponse"><ul><li>Respect : pas d'insulte, de moquerie méchante ni de harcèlement.</li><li>Pas de triche : aucun mod ni logiciel qui donne un avantage. Les shaders et les mods contre le lag sont permis.</li><li>Pas de pub pour un autre serveur, pas de spam.</li><li>Ne donne jamais tes infos perso ni ton mot de passe : on ne te les demandera jamais.</li><li>Un bug ? Signale-le avec /bug, sans en profiter.</li><li>En survie, hors de la place du village, les combats et le pillage font partie du jeu.</li></ul><p style="margin-top:12px">Sinon : avertissement, puis exclusion. En jeu : /regles.</p></div></details>
+          <details class="question"><summary>Comment signaler un bug ou un joueur ?</summary><div class="reponse"><ul><li>En jeu : /bug, puis ton message. L'endroit où tu es est noté tout seul.</li><li>Un joueur triche ou t'embête ? Pareil, avec son pseudo.</li><li>Sur le site : la page <a class="lien" href="#participer">Participer</a>, sans compte. Tu peux y proposer une idée aussi.</li></ul></div></details>
+          <details class="question"><summary>Ça rame, que faire ?</summary><div class="reponse"><ul><li>Dans les options vidéo de Minecraft, baisse la distance d'affichage.</li><li>Ferme les autres applis. En Wi-Fi, rapproche-toi de la box.</li><li>Sur PC, un mod contre le lag, comme Sodium, est permis.</li><li>Ça continue ? Dis-le avec /bug, pendant que ça rame.</li></ul></div></details>
+          <details class="question"><summary>Y a-t-il un classement ?</summary><div class="reponse"><p>Oui, pour presque tout : tes victoires dans les grands jeux et en duel, tes temps en course et en parcours, le niveau de ton île. Il s'affiche dans le hall, depuis le début et pour la semaine en cours.</p></div></details>
+        </div>
+      </div>
+      <p class="ailleurs">Une question sur un jeu ? <span><a class="lien" href="#savoir-h-games">H Games</a> <a class="lien" href="#savoir-brez-wars">Brez Wars</a> <a class="lien" href="#savoir-capture-the-flame">Capture the Flame</a> <a class="lien" href="#savoir-skyblock">Skyblock</a> <a class="lien" href="#savoir-survie">Survie</a> <a class="lien" href="#savoir-mini-jeux">Mini-jeux</a></span></p>
     </div>
     </div>
   </section>
@@ -3897,6 +3952,10 @@ void main(){
     }
     return document.getElementById(b.getAttribute('aria-controls'));
   }
+  // la page Questions : un thème à la fois
+  const themes = $$('.themes [role=tab]');
+  choisir(themes, themes[0]);
+  onglets(themes, b => rejouer(choisir(themes, b), 'entre'));
   function rejouer(el, classe) {
     if (!el || reduit) return;
     el.classList.remove(classe); void el.offsetWidth; el.classList.add(classe);
@@ -4158,7 +4217,13 @@ void main(){
       const h = $('h2', ecran);
       document.title = id === 'top' ? 'Cendres MC, serveur Minecraft gratuit, Java et Bedrock' : (jeu ? nomDe(id) : h.textContent) + ' · Cendres MC';
       scrollTo({top: 0, behavior: 'instant'});
-      if (cible && cible !== ecran) { if (cible.tagName === 'DETAILS') { viderRecherche(); montrer(cible); } cible.scrollIntoView({block: 'center', behavior: 'instant'}); }
+      if (cible && cible !== ecran) {
+        const q = cible.tagName === 'DETAILS', t = cible.closest('.theme');
+        if (q || t) viderRecherche();
+        if (t) choisir(themes, $('#t-' + t.id));               // la page Questions s'ouvre sur le thème de cette réponse
+        if (q) montrer(cible);
+        cible.scrollIntoView({block: q ? 'center' : 'start', behavior: 'instant'});
+      }
       if (id === 'survie') chargerCarte();
       if (id === 'top') { setTimeout(avancerFonds, 600); eveiller($('.fond.on')); } else dormir();
       if (jeu) fendre(ecran, debut);
@@ -4344,16 +4409,97 @@ void main(){
   // ---------------------------------------------------------------- chercher un mot dans toutes les réponses du site, tous jeux confondus
   const recherche = $('#cherche'), trouvees = $('#trouvees'), generales = $('#generales'), trouve = $('#trouve');
   const plat = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9/]/g, ' ');   // une lettre pour une lettre
-  const VIDES = new Set('le la les un une des du de et ou au aux en dans sur pour par avec que qui quoi quel quelle quels quelles comment combien est suis sont ce ca je tu on il elle mon ma mes ton ta tes son sa ses se me te ne pas y avoir faire fait peut peux dois faut'.split(' '));
-  const PAREILS = {argent: 'piece', monnaie: 'piece', sous: 'piece', copain: 'ami', copine: 'ami', pote: 'ami', mort: 'meur', mourir: 'meur', mourant: 'meur', tuer: 'elimin', mob: 'monstre', ordi: 'pc', mobile: 'telephone', portable: 'telephone', ipad: 'tablette', xbox: 'console', ps4: 'console', ps5: 'console', playstation: 'console', nintendo: 'console', hub: 'hall', lobby: 'hall', spawn: 'hall', triche: 'mod', cheat: 'mod', prix: 'coute', payer: 'gratuit', payant: 'gratuit', connecter: 'adresse', connexion: 'adresse', ip: 'adresse', robot: 'tribut'};
-  const racineDe = m => { const s = m.length > 3 ? m.replace(/[sx]$/, '') : m; return [...new Set([s, PAREILS[m] || PAREILS[s] || s])]; };
-  let fiches = null;
+  const lettres = s => s.toLowerCase().replace(/[^\p{L}\p{N}/]/gu, ' ');                                                    // la même chose, avec les accents
+  const VIDES = new Set('le la les un une des du de et ou au aux en dans sur pour par avec que qui quoi quel quelle quels quelles comment combien est suis sont ce ca cela cet cette je tu on il elle nous vous mon ma mes ton ta tes son sa ses se me te ne ni pas plus trop tout toute tous beaucoup assez y ai as avoir eu etre faire fais fait peut peux peuvent dois doit faut falloir veux veut voudrais aimerais savoir voir vu trouver trouve donner donne si mais alors bonjour salut svp stp merci truc chose'.split(' '));
+  // le mot du site, puis ceux que les joueurs tapent à sa place
+  const PAREILS = {};
+  for (const [vers, mots] of Object.entries({
+    ami: 'copain copine pote frere soeur',
+    equipe: 'team duo',
+    tribut: 'robot ia npc pnj',
+    ennemi: 'fort forts difficile dur',
+    signaler: 'report denoncer staff admin moderateur modo insulte harcelement proposer suggestion',
+    discord: 'contact contacter',
+    vocal: 'micro voix',
+    tchat: 'chat discuter message mp',
+    piece: 'argent monnaie sous thune gold',
+    coute: 'prix cout',
+    grande: 'agrandir',
+    gratuit: 'payer payant payante boutique shop vip grade euro',
+    affaire: 'stuff inventaire objet item sac',
+    voler: 'claim proteger protection grief griefer pillage piller vol',
+    visiteur: 'griefer casser',
+    combat: 'pvp taper attaquer',
+    vend: 'acheter achat',
+    achete: 'vendre vente',
+    officiel: 'crack cracke tlauncher premium',
+    permis: 'autorise accepte interdit',
+    meur: 'mort morte mourir mourant respawn reapparaitre revivre ressusciter',
+    elimin: 'tuer kill',
+    monstre: 'mob creeper zombie',
+    connexion: 'deco deconnexion deconnecte deconnecter crash coupure planter',
+    partir: 'quitter abandonner sortir',
+    rame: 'lag lagge laguer lagger fps freeze saccade lent ralenti bug',
+    dure: 'duree long longue longtemps minute heure',
+    teleporter: 'tp tpa home teleportation warp sethome',
+    recommencer: 'reset reinitialiser supprimer effacer',
+    triche: 'tricher tricheur cheat cheater hack hacker',
+    coupe: 'enlever desactiver couper',
+    reglage: 'option parametre regler',
+    cendre: 'zone cercle',
+    pc: 'ordi ordinateur mac linux',
+    telephone: 'tel mobile portable android iphone',
+    tablette: 'ipad',
+    console: 'xbox ps4 ps5 playstation nintendo switch',
+    adresse: 'connecter connecte ip rejoindre port',
+    hall: 'hub lobby spawn',
+    mod: 'modpack optifine shader launcher',
+    classement: 'top stat score record',
+    enfant: 'fils fille parent',
+    bloque: 'panne probleme erreur impossible',
+    direct: 'ligne connectes',
+    monde: 'peuple actif',
+    nuit: 'eclipse soir',
+    menu: 'boussole mode',
+  })) for (const m of mots.split(' ')) (PAREILS[m] = PAREILS[m] || []).push(vers);
+  // « acheter » trouve « achète », « pièces » trouve « pièce », « perdre » trouve « perdu » ; puis les mots voisins
+  const radical = m => m.length > 4 ? m.replace(/[sx]$/, '').replace(/er$/, 'e').replace(/([dt])re$/, '$1') : m.length > 3 ? m.replace(/[sx]$/, '') : m;
+  const racinesDe = m => { const p = PAREILS[m] || PAREILS[radical(m)] || PAREILS[m.replace(/[sx]$/, '')]; return [p && m.length < 5 ? m + ' ' : radical(m)].concat(p || []); };   // « deco » n'est pas « découvrir »
+  // un mot de trois lettres au plus se cherche entier (« end » n'est pas « endroit »)
+  const contient = (texte, r) => r.length > 3 || r.endsWith(' ') ? texte.includes(' ' + r) : texte.includes(' ' + r + ' ') || texte.includes(' ' + r + 's ');
+  let fiches = null, vocabulaire = null;
   function indexer() {
-    return fiches || (fiches = $$('.question').filter(d => !trouvees.contains(d)).map(d => {
+    if (fiches) return fiches;
+    fiches = $$('.question').filter(d => !trouvees.contains(d)).map(d => {
       const e = d.closest('.ecran'), jeu = !!e.dataset.apres;
-      return {d, jeu: jeu && e.id, ou: jeu ? nomDe(e.id) : e.id === 'rejoindre' ? 'Rejoindre, ' + (d.classList.contains('pour-j') ? 'PC' : 'téléphone') : 'Le serveur',
-        titre: ' ' + plat($('summary', d).textContent + ' ' + (jeu ? nomDe(e.id) : '')), texte: ' ' + plat($('.reponse', d).textContent)};
-    }));
+      return {d, jeu: jeu && e.id, ou: jeu ? nomDe(e.id) : e.id === 'rejoindre' ? 'Rejoindre, ' + (d.classList.contains('pour-j') ? 'PC' : 'téléphone') : $('h3', d.closest('.theme')).textContent,
+        titre: ' ' + plat($('summary', d).textContent + ' ' + (jeu ? nomDe(e.id) : '')) + ' ', texte: ' ' + plat($('.reponse', d).textContent) + ' ', exact: ' ' + lettres($('summary', d).textContent + ' ' + $('.reponse', d).textContent) + ' '};
+    });
+    vocabulaire = new Set(fiches.flatMap(f => (f.titre + f.texte).split(' ')).concat(Object.keys(PAREILS)).filter(m => m.length > 3));
+    return fiches;
+  }
+  // deux mots à une faute de frappe près : une lettre changée, oubliée, en trop, ou deux lettres inversées
+  function presque(a, b) {
+    if (Math.abs(a.length - b.length) > 1) return false;
+    let i = 0; while (i < a.length && a[i] === b[i]) i++;
+    const suite = (x, y) => a.slice(i + x) === b.slice(i + y);
+    return suite(1, 1) || suite(1, 0) || suite(0, 1) || (a[i] === b[i + 1] && a[i + 1] === b[i] && suite(2, 2));
+  }
+  // Chaque mot cherché compte d'autant plus qu'il est rare sur le site, et plus dans une question que dans sa réponse.
+  function classer(mots) {
+    const l = indexer(), cles = [], ecrits = [], connu = r => l.some(f => contient(f.titre, r) || contient(f.texte, r));
+    for (const mot of mots) {
+      const m = plat(mot); let r = racinesDe(m).filter(connu);
+      if (!r.length && m.length > 4) r = [...new Set([...vocabulaire].filter(v => presque(m, v)).flatMap(racinesDe))].filter(connu);
+      if (r.length) { cles.push(r); ecrits.push(' ' + mot + ' '); }
+    }
+    const poids = cles.map(c => Math.log(1 + l.length / l.filter(f => c.some(r => contient(f.titre, r) || contient(f.texte, r))).length));
+    const notes = l.map((f, rang) => {
+      let note = 0, n = 0;
+      cles.forEach((c, i) => { const t = c.some(r => contient(f.titre, r)), x = c.some(r => contient(f.texte, r)); if (t || x) n++; note += poids[i] * ((t ? 2.5 : 0) + (x ? 1 : 0) + (f.exact.includes(ecrits[i]) ? .5 : 0)); });   // « marche » n'est pas « Marché »
+      return {f, rang, note: note * n / (cles.length || 1)};
+    }).filter(x => x.note).sort((a, b) => b.note - a.note || a.rang - b.rang);
+    return {cles: cles.flat(), l: notes.filter(x => x.note > notes[0].note * .2).slice(0, 8)};
   }
   function surligner(el, debuts) {                               // les mots cherchés, en doré dans la réponse
     const marche = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), noeuds = [];
@@ -4369,21 +4515,16 @@ void main(){
     }
   }
   function chercher() {
-    const dit = recherche.value.trim(), mots = plat(dit).split(/\s+/).filter(m => m.length > 1), utiles = mots.filter(m => !VIDES.has(m)), cles = (utiles.length ? utiles : mots).map(racineDe);
-    generales.hidden = cles.length > 0; trouvees.hidden = !cles.length;
+    const dit = recherche.value.trim(), mots = lettres(dit.normalize()).replace(/(marche|fonctionne)(nt)? (pas|plus)/, 'panne').split(/\s+/).filter(m => m.length > 1), utiles = mots.filter(m => !VIDES.has(plat(m)));
+    generales.hidden = mots.length > 0; trouvees.hidden = !mots.length;
     trouvees.replaceChildren(); trouve.textContent = '';
-    if (!cles.length) return;
-    const notes = indexer().map((f, rang) => {
-      let n = 0, note = 0;
-      for (const c of cles) { const t = c.some(m => f.titre.includes(' ' + m)), r = c.some(m => f.texte.includes(' ' + m)); if (t || r) n++; note += (t ? 3 : 0) + (r ? 1 : 0); }
-      return {f, n, note, rang};
-    });
-    const plein = Math.max(...notes.map(x => x.n)), l = plein ? notes.filter(x => x.n === plein).sort((a, b) => b.note - a.note || a.rang - b.rang).slice(0, 8) : [];
+    if (!mots.length) return;
+    const {cles, l} = classer(utiles.length ? utiles : mots);
     trouve.textContent = fr(l.length ? l.length + (l.length > 1 ? ' réponses' : ' réponse') : 'Rien sur « ' + dit + ' ». Essaie un autre mot.');
     for (const {f} of l) {
       const d = document.createElement('details'), s = document.createElement('summary'), q = document.createElement('span'), ou = document.createElement('i'), r = $('.reponse', f.d).cloneNode(true);
       d.className = 'question'; ou.className = 'd-ou'; ou.textContent = f.ou;
-      q.textContent = $('summary', f.d).textContent; surligner(q, cles.flat()); q.prepend(ou); s.append(q); surligner(r, cles.flat());
+      q.textContent = $('summary', f.d).textContent; surligner(q, cles); q.prepend(ou); s.append(q); surligner(r, cles);
       if (f.jeu) { const p = document.createElement('p'), a = document.createElement('a'); a.className = 'lien'; a.href = '#' + f.jeu; a.textContent = 'Voir ' + f.ou; p.append(a); r.append(p); }
       d.append(s, r); trouvees.append(d);
     }
@@ -4627,7 +4768,7 @@ void main(){
       m === 'aprem' && !APREM.has(j) ? '<span class="rien" aria-hidden="true"></span>' :
         '<label class="case"><input type="checkbox" id="dispo-' + j + '-' + m + '" value="' + option(j, m) + '" aria-label="' + long + ' ' + (m === 'aprem' ? 'après-midi' : 'soir') + '"><span>\u2713</span></label>').join('')).join('');
 
-  const tabsFormes = $$('.formes [role=tab]');
+  const tabsFormes = $$('#participer .formes [role=tab]');
   function montrerForme(b, parUnClic) {
     const f = choisir(tabsFormes, b);
     if (parUnClic) rejouer(f, 'entre');
