@@ -412,7 +412,7 @@ html.js body:not([data-ecran="top"]) .brouillon{display:none}
 .fonds{position:absolute;inset:0;z-index:-2;overflow:hidden}
 .fond{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;opacity:0;transition:opacity .55s ease}
 .fond.on{opacity:1}
-.titre::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(14,12,11,.9),rgba(14,12,11,.68) 34%,rgba(14,12,11,0) 64%)}
+.fonds::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(14,12,11,.9),rgba(14,12,11,.68) 34%,rgba(14,12,11,0) 64%)}
 .gauche{display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;gap:clamp(8px,2svh,24px)}
 .titre-blocs{margin:0 0 0 -12px;display:flex;align-items:flex-end;width:clamp(230px,42svh,380px)}
 .titre-blocs .grand{flex:1;width:auto;min-width:0}
@@ -484,6 +484,7 @@ html.js body:not([data-ecran="top"]) .haut{position:fixed;z-index:25;left:var(--
 /* --- la page d'un jeu : le lieu au calme au-dessus de la fissure, le même en cendre dessous (choix de Simon, 25/12) --- */
 picture{display:contents}
 .affiche{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:flex-end;min-height:clamp(600px,calc(100svh - var(--barre)),1040px);padding:var(--calme,50svh) var(--bord) 24px;background:var(--noir)}
+.scene{position:absolute;inset:0;z-index:-2;isolation:isolate;overflow:hidden}                       /* tout ce qui est derrière les mots : le lieu, sa cendre, la veine */
 .lieu,.cendre{position:absolute;inset:0;z-index:-2;overflow:hidden}
 .lieu img,.cendre img{width:100%;height:100%;max-width:none;object-fit:cover}
 .cendre{z-index:-1;visibility:hidden;background:var(--noir)}
@@ -500,7 +501,7 @@ body.en-jeu .serveur{box-shadow:inset 0 1px 0 var(--trait)}
 body.en-jeu .serveur .fissure{display:none}
 .affiche-texte{width:100%;display:grid;grid-template-columns:max-content minmax(0,1fr);column-gap:56px;align-items:end}
 .affiche.attend .affiche-texte>:not(.nom-jeu){opacity:0}
-.affiche.attend .nom-jeu{text-shadow:0 0 24px rgba(14,12,11,.9),0 2px 8px rgba(14,12,11,.8)}
+.affiche.calme .nom-jeu{text-shadow:0 0 24px rgba(14,12,11,.9),0 2px 8px rgba(14,12,11,.8)}
 @media (prefers-reduced-motion:no-preference){
   .affiche.vient .affiche-texte>:not(.nom-jeu){animation:monte .5s cubic-bezier(.2,.8,.2,1) both}
   .affiche.vient .affiche-texte>.faits{animation-delay:.12s}
@@ -541,7 +542,7 @@ html.js .affiche-texte .direct:empty{display:flex;visibility:hidden;min-height:2
 .suivant img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;max-width:none;object-fit:cover;object-position:50% 62%}
 .suivant::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(14,12,11,.66),rgba(14,12,11,0) 64%),linear-gradient(180deg,#0E0C0B,rgba(14,12,11,.12) 34%,rgba(14,12,11,.1) 52%,rgba(14,12,11,.82))}
 .suivant span{margin-bottom:.6em;font:400 24px/1 var(--pixel);text-transform:none;letter-spacing:.02em;color:var(--or-clair)}
-.suivant b{font-weight:400}
+.suivant b{align-self:flex-start;font-weight:400}
 .suivant:hover b{color:var(--or)}
 @media (prefers-reduced-motion:no-preference){.suivant img{transition:transform .5s cubic-bezier(.2,.8,.2,1)}.suivant:hover img{transform:scale(1.03)}}
 .ouvrir{margin-top:24px}
@@ -588,16 +589,37 @@ html.js body[data-ecran="top"] .pied{display:none}
 @media (prefers-reduced-motion:no-preference){
   html.js .fond.on{animation:derive 30s ease-in-out infinite alternate}
   .menu .on .fiche{transition:opacity .3s ease}
-  .ecran.entre .affiche-texte>:not(.nom-jeu),.ecran.entre .tete>p{animation:monte .55s cubic-bezier(.2,.8,.2,1) both}
-  .ecran.entre .affiche-texte>.faits{animation-delay:.08s}
+  .ecran.entre .tete>p{animation:monte .55s cubic-bezier(.2,.8,.2,1) both}
+  /* Quatre couches, toujours dans le même ordre : l'image avec son ombre, les mots, le nom, la barre du serveur.
+     Chacune passe d'une page à l'autre pour elle-même : l'image ne recouvre plus les mots et rien n'apparaît d'un coup à la fin. */
+  .fonds,.ecran.on .scene{view-transition-name:image}
+  .gauche{view-transition-name:menu}
+  .ecran.on .affiche-texte{view-transition-name:mots}
   .menu .on>a b,.ecran.on .nom-jeu{view-transition-name:nom}
-  .fonds,.ecran.on .affiche:not(.ouverte) .fond-jeu{view-transition-name:image} /* une page déjà ouverte se fond d'un bloc : sinon l'image passerait devant les mots */
+  .haut>a:not(.saut){view-transition-name:retour}
+  .haut>.saut{view-transition-name:suite}
   .serveur{view-transition-name:serveur}
-  ::view-transition-group(nom),::view-transition-group(image),::view-transition-group(serveur){animation-duration:.42s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}
-  ::view-transition-group(nom){z-index:2}::view-transition-group(serveur){z-index:3}
+  /* page déjà descendue : son image n'est plus à l'écran, tout se fond d'un bloc ; par « Jeu suivant », le bandeau devient la grande image */
+  html.loin .ecran.on .scene,html.loin .ecran.on .affiche-texte,html.loin .ecran.on .nom-jeu{view-transition-name:none}
+  html.par-suivant .ecran.on .suivant{view-transition-name:image}
+  html.par-suivant .ecran.on .suivant b{view-transition-name:nom}
+  html.par-suivant .ecran.on .suivant span{view-transition-name:etiquette}
+  ::view-transition{pointer-events:none}
+  ::view-transition-group(*){animation-duration:.42s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}
+  ::view-transition-group(menu),::view-transition-group(mots),::view-transition-group(etiquette){z-index:1;animation:none}
+  ::view-transition-group(nom),::view-transition-group(retour),::view-transition-group(suite){z-index:2}
+  ::view-transition-group(serveur){z-index:3}
   ::view-transition-old(image),::view-transition-new(image){height:100%;object-fit:cover}
-  ::view-transition-old(root),::view-transition-new(root){animation-duration:.26s}
+  ::view-transition-old(root){animation-duration:.16s}
+  ::view-transition-new(root){animation-duration:.26s;animation-delay:.08s}
+  /* la barre du serveur ne se fond pas : c'est la même, posée au même endroit */
+  ::view-transition-old(serveur){display:none}
+  ::view-transition-new(serveur){animation:none;inset-block:auto 0}
+  ::view-transition-old(menu),::view-transition-old(mots),::view-transition-old(etiquette){animation:part .16s ease both}
+  ::view-transition-new(menu),::view-transition-new(mots){animation:arrive .42s .08s cubic-bezier(.2,.8,.2,1) both}
 }
+@keyframes part{to{opacity:0}}
+@keyframes arrive{from{opacity:0;transform:translateY(14px)}}
 @keyframes derive{from{transform:scale(1.02)}to{transform:scale(1.08) translate3d(-1%,-.6%,0)}}
 @media (prefers-reduced-motion:reduce){.fond,.menu li>a,.menu li>a img{transition:none}}
 
@@ -620,7 +642,7 @@ html.js body[data-ecran="top"] .pied{display:none}
   body:not([data-ecran="top"]){--barre:66px}
   html:not(.js) body{--barre:66px}
   .titre{--rang:clamp(38px,5.9svh,48px);padding-top:16px;padding-bottom:26px}
-  .titre::before{background:linear-gradient(0deg,#0E0C0B 24%,rgba(14,12,11,.6) 54%,rgba(14,12,11,.12) 74%,rgba(14,12,11,.05))}
+  .fonds::after{background:linear-gradient(0deg,#0E0C0B 24%,rgba(14,12,11,.6) 54%,rgba(14,12,11,.12) 74%,rgba(14,12,11,.05))}
   .fonds{bottom:0}
   .gauche{width:100%;gap:10px}
   .titre-blocs{width:230px;margin-left:-8px;margin-bottom:auto}
@@ -2985,7 +3007,7 @@ html.js body[data-ecran="top"] .pied{display:none}
   <!-- ====================================================================== LA PAGE DE CHAQUE JEU -->
   <section class="ecran jeu" id="h-games" data-graine="36" data-part=".8,.75" aria-labelledby="t-h-games" data-avant="survie" data-apres="brez-wars">
       <div class="affiche">
-        <div class="lieu"><picture><source media="(max-width:820px)" srcset="img/tel/ash.webp" width="900" height="1600"><img width="2200" height="1320" loading="lazy" class="fond-jeu" src="img/titre/ash.webp" srcset="img/titre/ash-1600.webp 1600w, img/titre/ash.webp 2200w" sizes="100vw" alt="Le centre d'une arène des H Games au soleil couchant : des rangées de coquelicots, une allée de pierre, et une corne d'abondance en fer autour des coffres"></picture></div>
+        <div class="scene"><div class="lieu"><picture><source media="(max-width:820px)" srcset="img/tel/ash.webp" width="900" height="1600"><img width="2200" height="1320" loading="lazy" class="fond-jeu" src="img/titre/ash.webp" srcset="img/titre/ash-1600.webp 1600w, img/titre/ash.webp 2200w" sizes="100vw" alt="Le centre d'une arène des H Games au soleil couchant : des rangées de coquelicots, une allée de pierre, et une corne d'abondance en fer autour des coffres"></picture></div></div>
         <div class="affiche-texte">
           <p class="genre">Grand jeu · <span>façon Hunger Games</span></p>
           <h2 class="nom-jeu" id="t-h-games" role="heading" aria-level="1" tabindex="-1">H Games</h2>
@@ -3033,7 +3055,7 @@ html.js body[data-ecran="top"] .pied{display:none}
 
   <section class="ecran jeu" id="brez-wars" data-graine="14" data-part=".7,.76" aria-labelledby="t-brez-wars" data-avant="h-games" data-apres="capture-the-flame">
       <div class="affiche">
-        <div class="lieu"><picture><source media="(max-width:820px)" srcset="img/tel/brez.webp" width="900" height="1600"><img width="2200" height="1320" loading="lazy" class="fond-jeu" src="img/titre/brez.webp" alt="Le Marché de Brez Wars vu depuis la rivière, au soleil couchant : un étal à rayures, le drapeau aux quatre couleurs, et des cerisiers qui se reflètent dans l'eau"></picture></div>
+        <div class="scene"><div class="lieu"><picture><source media="(max-width:820px)" srcset="img/tel/brez.webp" width="900" height="1600"><img width="2200" height="1320" loading="lazy" class="fond-jeu" src="img/titre/brez.webp" alt="Le Marché de Brez Wars vu depuis la rivière, au soleil couchant : un étal à rayures, le drapeau aux quatre couleurs, et des cerisiers qui se reflètent dans l'eau"></picture></div></div>
         <div class="affiche-texte">
           <p class="genre">Grand jeu · <span>en équipe</span></p>
           <h2 class="nom-jeu" id="t-brez-wars" role="heading" aria-level="1" tabindex="-1">Brez Wars</h2>
@@ -3080,7 +3102,7 @@ html.js body[data-ecran="top"] .pied{display:none}
 
   <section class="ecran jeu" id="capture-the-flame" data-graine="47" data-part=".72,.68" aria-labelledby="t-capture-the-flame" data-avant="brez-wars" data-apres="skyblock">
       <div class="affiche">
-        <div class="lieu"><picture><source media="(max-width:820px)" srcset="img/tel/flame.webp" width="900" height="1600"><img width="2200" height="1320" loading="lazy" class="fond-jeu" src="img/flame.webp" alt="La vallée de Capture the Flame au soleil couchant : des fleurs et de la terre brûlée au premier plan, la forteresse au fond, et la braise qui perce les montagnes"></picture></div>
+        <div class="scene"><div class="lieu"><picture><source media="(max-width:820px)" srcset="img/tel/flame.webp" width="900" height="1600"><img width="2200" height="1320" loading="lazy" class="fond-jeu" src="img/flame.webp" alt="La vallée de Capture the Flame au soleil couchant : des fleurs et de la terre brûlée au premier plan, la forteresse au fond, et la braise qui perce les montagnes"></picture></div></div>
         <div class="affiche-texte">
           <p class="genre">Grand jeu · <span>vole la Flamme</span></p>
           <h2 class="nom-jeu" id="t-capture-the-flame" role="heading" aria-level="1" tabindex="-1">Capture the Flame</h2>
@@ -3126,7 +3148,7 @@ html.js body[data-ecran="top"] .pied{display:none}
 
   <section class="ecran jeu" id="skyblock" data-graine="55" data-part=".74,.76" data-second="img/jeu/ile-grande.webp" aria-labelledby="t-skyblock" data-avant="capture-the-flame" data-apres="mini-jeux">
       <div class="affiche">
-        <div class="lieu"><picture><source media="(max-width:820px)" srcset="img/tel/iles.webp" width="900" height="1600"><img width="2200" height="1320" loading="lazy" class="fond-jeu" src="img/iles.webp" alt="La Place des îles vue d'une petite île voisine, au soleil couchant : un grand cerisier à lanternes, les étals des marchands, et des îles qui flottent autour"></picture></div>
+        <div class="scene"><div class="lieu"><picture><source media="(max-width:820px)" srcset="img/tel/iles.webp" width="900" height="1600"><img width="2200" height="1320" loading="lazy" class="fond-jeu" src="img/iles.webp" alt="La Place des îles vue d'une petite île voisine, au soleil couchant : un grand cerisier à lanternes, les étals des marchands, et des îles qui flottent autour"></picture></div></div>
         <div class="affiche-texte">
           <p class="genre">Toujours ouvert · <span>ton île dans le ciel</span></p>
           <h2 class="nom-jeu" id="t-skyblock" role="heading" aria-level="1" tabindex="-1">Skyblock</h2>
@@ -3175,7 +3197,7 @@ html.js body[data-ecran="top"] .pied{display:none}
 
   <section class="ecran jeu" id="mini-jeux" data-graine="32" data-part=".6,.72" aria-labelledby="t-mini-jeux" data-avant="skyblock" data-apres="survie">
       <div class="affiche">
-        <div class="lieu"><picture><source media="(max-width:820px)" srcset="img/tel/mini.webp" width="900" height="1600"><img width="2200" height="1320" loading="lazy" class="fond-jeu" src="img/titre/mini.webp" alt="L'arène de duel de la Forge au soleil couchant : un brasero sur les dalles, et un volcan de basalte derrière le mur"></picture></div>
+        <div class="scene"><div class="lieu"><picture><source media="(max-width:820px)" srcset="img/tel/mini.webp" width="900" height="1600"><img width="2200" height="1320" loading="lazy" class="fond-jeu" src="img/titre/mini.webp" alt="L'arène de duel de la Forge au soleil couchant : un brasero sur les dalles, et un volcan de basalte derrière le mur"></picture></div></div>
         <div class="affiche-texte">
           <p class="genre">En bonus · <span>quelques minutes</span></p>
           <h2 class="nom-jeu" id="t-mini-jeux" role="heading" aria-level="1" tabindex="-1">Mini-jeux</h2>
@@ -3217,7 +3239,7 @@ html.js body[data-ecran="top"] .pied{display:none}
 
   <section class="ecran jeu" id="survie" data-graine="44" data-part=".68,.72" data-jusque=".62" aria-labelledby="t-survie" data-avant="mini-jeux" data-apres="h-games">
       <div class="affiche">
-        <div class="lieu"><picture><source media="(max-width:820px)" srcset="img/tel/survie.webp" width="900" height="1600"><img width="2200" height="1320" loading="lazy" class="fond-jeu" src="img/jeu/survie.webp" alt="Le lagon de la survie au soleil couchant, au ras de l'eau : un îlot de cerisiers en fleurs et son reflet"></picture></div>
+        <div class="scene"><div class="lieu"><picture><source media="(max-width:820px)" srcset="img/tel/survie.webp" width="900" height="1600"><img width="2200" height="1320" loading="lazy" class="fond-jeu" src="img/jeu/survie.webp" alt="Le lagon de la survie au soleil couchant, au ras de l'eau : un îlot de cerisiers en fleurs et son reflet"></picture></div></div>
         <div class="affiche-texte">
           <p class="genre">Toujours ouverte · <span>un monde qui reste</span></p>
           <h2 class="nom-jeu" id="t-survie" role="heading" aria-level="1" tabindex="-1">Survie</h2>
@@ -3232,7 +3254,7 @@ html.js body[data-ecran="top"] .pied{display:none}
       </div>
       <div class="page">
       <h3 aria-level="2" class="mots">Tu peux rester.</h3>
-      <div class="vues">
+      <div class="vues" hidden>
         <h3 aria-level="2" class="vh">En jeu</h3>
         <div class="vues-liste" tabindex="0" role="group" aria-label="Les vues en jeu">
           <figure><img src="img/jeu/survie-camp.webp" srcset="img/petit/jeu/survie-camp.webp 1020w, img/jeu/survie-camp.webp 1600w" sizes="(max-width:760px) 76vw, 30vw" width="1600" height="1000" loading="lazy" alt="Le camp d'arrivée de la survie au soleil couchant : une terrasse de pierre entre deux abris en bois, des lanternes, la forêt et un bout du lagon"><figcaption><b>Le camp d'arrivée</b><span>Ton point de départ, au bord du lagon. Personne ne peut t'y attaquer.</span></figcaption></figure>
@@ -3243,10 +3265,10 @@ html.js body[data-ecran="top"] .pied{display:none}
       <div class="carte-survie">
         <div class="carte-tete">
           <div><h3 aria-level="2">La carte de la survie</h3><p>Vos constructions y apparaissent au fil des heures. Glisse pour te déplacer, zoome avec la molette ou deux doigts.</p></div>
-          <p class="carte-info"><span id="carte-coords">x 2048 · z 2048</span><span id="carte-maj">Carte d'origine</span></p>
+          <p class="carte-info"><span id="carte-coords">x 2200 · z 2253</span><span id="carte-maj">Carte neuve du 26 décembre</span></p>
         </div>
-        <div class="carte-boite" id="carte-boite"><img class="carte-secours px" src="carte/apercu.webp" width="1024" height="1024" loading="lazy" alt="La carte entière de la survie vue d'en haut : des continents verts, des montagnes, des rivières et des lagons"></div>
-        <p class="credit">Carte « Utoropos », créée par McMeddon. Pour rentrer au hall : tape /hall et reste immobile 5 secondes.</p>
+        <div class="carte-boite" id="carte-boite"><img class="carte-secours px" src="carte/apercu.webp" width="1024" height="1024" loading="lazy" alt="La carte entière de la survie vue d'en haut : une grande île traversée par une fissure de braise, un volcan, des montagnes enneigées, des forêts et un désert"></div>
+        <p class="credit">Une carte faite pour Cendres, que tu ne trouveras nulle part ailleurs. Pour rentrer au hall : tape /hall et reste immobile 5 secondes.</p>
       </div>
       <div class="savoir">
         <h3 aria-level="2">Tout savoir</h3>
@@ -3769,15 +3791,16 @@ globalThis.Veine = function ({ large, haut, coupe = .62, pente = -.055, ampleur 
     const af = c.af, id = ecran.id;
     if (c.arret) c.arret();
     mesurer(c);
-    const ouvrirLa = () => { af.classList.remove('attend'); af.classList.add('ouverte'); if (c.dessus) c.lieu.style.clipPath = c.dessus; };
+    const ouvrirLa = () => { af.classList.remove('attend', 'calme'); af.classList.add('ouverte'); if (c.dessus) c.lieu.style.clipPath = c.dessus; };
     if (reduit || dechirees.has(id)) { ouvrirLa(); c.finie = true; mesurer(c); return; }
     dechirees.add(id);
-    af.classList.add('attend');
+    // en arrivant par un lien direct, les mots attendent la veine ; d'une page à l'autre, ils sont déjà là
+    af.classList.add('calme'); if (debut) af.classList.add('attend');
     const lancer = () => {
       if (ouvert !== id) { ouvrirLa(); c.finie = true; return; }
       mesurer(c);
       c.arret = c.v.dechire(c.toile, {
-        ouvre() { ouvrirLa(); af.classList.add('vient'); },
+        ouvre() { const mots = af.classList.contains('attend'); ouvrirLa(); if (mots) af.classList.add('vient'); },
         ecart(px) { if (c.cendre) { c.cendre.style.transform = px ? 'translateY(' + (px * .7).toFixed(1) + 'px)' : ''; c.lieu.style.transform = px ? 'translateY(' + (-px * .4).toFixed(1) + 'px)' : ''; } },
         fini() { c.finie = true; c.arret = null; af.classList.remove('vient'); if ($('.affiche-texte', af).offsetHeight !== c.texte) mesurer(c); }
       });
@@ -3791,9 +3814,14 @@ globalThis.Veine = function ({ large, haut, coupe = .62, pente = -.055, ampleur 
   const ANCIENS = {'hunger-games': 'h-games', 'modes': 'top', 'jeux': 'top', 'classement': 'questions', 'bientot': 'capture-the-flame', 'ash-games': 'h-games', 'flame-raid': 'capture-the-flame', 'iles-de-cendre': 'skyblock'};
   const saut = $('[data-saut]');
   try { history.scrollRestoration = 'manual'; } catch (e) {}
+  let bandeauTouche = null;                                    // le « Jeu suivant » qu'on vient de toucher
+  for (const a of $$('.suivant')) a.addEventListener('click', () => { bandeauTouche = a; });
   function ouvrir(ecran, cible, debut) {
     const avant = ouvert, id = ecran.id, jeu = ecran.classList.contains('jeu');
+    const parSuivant = !!bandeauTouche && jeu && bandeauTouche.hash === '#' + id && bandeauTouche.closest('.ecran').id === avant;
+    bandeauTouche = null;
     const changer = () => {
+      racine.classList.remove('loin', 'par-suivant');
       ouvert = id;
       const d = document.getElementById('debut'); if (d) d.remove();   // le style qui montrait la bonne page avant ce script
       document.body.dataset.ecran = id;
@@ -3817,9 +3845,11 @@ globalThis.Veine = function ({ large, haut, coupe = .62, pente = -.055, ampleur 
       }
     };
     if (debut || reduit || !document.startViewTransition || avant === id || document.hidden) { changer(); return; }
+    racine.classList.toggle('loin', scrollY > innerHeight * .35);
+    racine.classList.toggle('par-suivant', parSuivant);
     const t = document.startViewTransition(changer);
     t.ready.catch(() => {});
-    t.updateCallbackDone.then(() => rejouer(ecran, 'entre'), () => {});
+    if (!jeu) t.updateCallbackDone.then(() => rejouer(ecran, 'entre'), () => {});
   }
   function route(debut) {
     let id = '';
@@ -3962,7 +3992,7 @@ globalThis.Veine = function ({ large, haut, coupe = .62, pente = -.055, ampleur 
     if (secours) secours.remove();
     L.tileLayer('carte/{z}/{x}_{y}.webp?v=' + v, {tileSize: 512, minZoom: -1, maxZoom: 6, minNativeZoom: 0, maxNativeZoom: 3,
       noWrap: true, bounds: [[0, 0], [4096, 4096]], keepBuffer: 3}).addTo(carte);
-    const spawn = [2048, 2048];
+    const spawn = [2253, 2200];                                 // z, x : l'arrivée, dans le village des cerisiers
     L.marker(spawn, {interactive: false, keyboard: false, icon: L.divIcon({className: 'repere',
       html: '<img class="px" src="img/objets/campfire.png" alt=""><span>Camp d\u2019arrivée</span>', iconSize: [150, 64], iconAnchor: [75, 17]})}).addTo(carte);
     carte.setView(spawn, matchMedia('(max-width:760px)').matches ? 0.5 : 1);
