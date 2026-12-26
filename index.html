@@ -417,6 +417,17 @@ html.js body:not([data-ecran="top"]) .brouillon{display:none}
 .fond{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;opacity:0;transition:opacity .55s ease}
 .fond.on{opacity:1}
 .fonds::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(14,12,11,.9),rgba(14,12,11,.68) 34%,rgba(14,12,11,0) 64%)}
+.vivant{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;opacity:0;transition:opacity .55s ease;pointer-events:none}   /* la même image, qui bouge (vivant.js) */
+.vivant.on{opacity:1;transition:none}
+.braises{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.braises i{position:absolute;left:var(--x);bottom:-8px;width:var(--c);height:var(--c);opacity:0;background:var(--k);box-shadow:0 0 calc(var(--c)*1.6) rgba(255,122,61,.75);animation:braise var(--t) linear var(--r) infinite}
+@keyframes braise{
+  0%{opacity:0;transform:none}4%{opacity:1}
+  22%{transform:translate3d(calc(var(--d)*.9),calc(var(--h)*-.22),0)}38%{opacity:.95}44%{opacity:.55}
+  48%{opacity:.9;transform:translate3d(calc(var(--d)*-.35),calc(var(--h)*-.48),0)}
+  74%{opacity:.6;transform:translate3d(calc(var(--d)*.7),calc(var(--h)*-.74),0)}80%{opacity:.25}86%{opacity:.45}
+  100%{opacity:0;transform:translate3d(calc(var(--d)*.1),calc(var(--h)*-1),0)}
+}
 .gauche{display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;gap:clamp(8px,2svh,24px)}
 .titre-blocs{margin:0 0 0 -12px;display:flex;align-items:flex-end;width:clamp(230px,42svh,380px)}
 .titre-blocs .grand{flex:1;width:auto;min-width:0}
@@ -617,6 +628,7 @@ dialog.grand .carte-boite{height:100%;border:0;cursor:grab}
 .ouvrir{margin-top:24px}
 .ouvrir .btn{width:100%;max-width:520px;min-height:60px;font-size:20px}
 .ouvrir p{margin-top:10px;color:var(--doux);font-size:17px}
+.ouvrir.secours p{padding-left:14px;border-left:3px solid var(--braise-vive);color:var(--os)}   /* rien ne s'est ouvert, ou retour de Minecraft */
 
 /* --- les autres écrans ----------------------------------------------------------------------------- */
 .tete{display:flex;align-items:flex-end;justify-content:space-between;gap:32px 56px;margin-bottom:52px}
@@ -656,7 +668,7 @@ html.js body[data-ecran="top"] .pied{display:none}
 
 /* --- le mouvement : le nom choisi devient le titre de la page, l'image reste ----------------------- */
 @media (prefers-reduced-motion:no-preference){
-  html.js .fond.on{animation:derive 30s ease-in-out infinite alternate}
+  html.js .fond.on,.vivant{animation:derive 30s ease-in-out infinite alternate}
   .menu .on .fiche{transition:opacity .3s ease}
   .ecran.entre .tete>p{animation:monte .55s cubic-bezier(.2,.8,.2,1) both}
   /* Quatre couches, toujours dans le même ordre : l'image avec son ombre, les mots, le nom, la barre du serveur.
@@ -731,6 +743,7 @@ html.js body[data-ecran="top"] .pied{display:none}
   .menu-bas{justify-content:space-between;width:100%;gap:0 8px}
   .menu-bas a{font-size:16.5px}
   .menu-bas li:last-child{position:absolute;right:20px;top:20px}
+  .menu li>a,.menu-bas a{text-shadow:0 1px 3px rgba(14,12,11,.7),0 0 16px rgba(14,12,11,.6)}
   .legal{display:none}
   .quoi{font-size:18px;max-width:270px;text-shadow:0 1px 10px rgba(14,12,11,.75)}
   .fissure{height:22px}
@@ -761,7 +774,7 @@ html.js body[data-ecran="top"] .pied{display:none}
   #capture-the-flame .nom-jeu{font-size:11.4vw}     /* le nom le plus long tient sur une ligne */
   .menu [data-jeu="capture-the-flame"]>a{font-size:min(calc(var(--rang)*.8),9.2vw)}
   .menu .on[data-jeu="capture-the-flame"]>a{transform:scale(1.08)}
-  .fond{height:78%;object-position:50% 100%}
+  .fond,.vivant{height:78%;object-position:50% 100%}
   .pitch{font-size:19px}
   .page h3{font-size:28px}
   .page .etapes h3{font-size:19px}
@@ -892,12 +905,12 @@ html.js body[data-ecran="top"] .pied{display:none}
   <!-- ====================================================================== L'ÉCRAN TITRE : le menu des jeux -->
   <section class="ecran titre on" id="top" data-ici="h-games" aria-label="Le menu">
     <div class="fonds" aria-hidden="true">
-      <picture><source media="(max-width:820px)" srcset="img/tel/ash.webp"><img class="fond on" data-fond="h-games" loading="lazy" src="img/titre/ash.webp" srcset="img/titre/ash-1600.webp 1600w, img/titre/ash.webp 2200w" sizes="100vw" alt=""></picture>
-      <picture><source media="(max-width:820px)" data-srcset="img/tel/brez.webp"><img class="fond" data-fond="brez-wars" data-src="img/titre/brez.webp" alt=""></picture>
-      <picture><source media="(max-width:820px)" data-srcset="img/tel/flame.webp"><img class="fond" data-fond="capture-the-flame" data-src="img/flame.webp" alt=""></picture>
-      <picture><source media="(max-width:820px)" data-srcset="img/tel/iles.webp"><img class="fond" data-fond="skyblock" data-src="img/iles.webp" alt=""></picture>
-      <picture><source media="(max-width:820px)" data-srcset="img/tel/mini.webp"><img class="fond" data-fond="mini-jeux" data-src="img/titre/mini.webp" alt=""></picture>
-      <picture><source media="(max-width:820px)" data-srcset="img/tel/survie.webp"><img class="fond" data-fond="survie" data-src="img/jeu/survie.webp" alt=""></picture>
+      <picture><source media="(max-width:820px)" srcset="img/tel/ash.webp"><img class="fond on" data-fond="h-games" data-vie="img/vie/h-games.webp 1" loading="lazy" src="img/titre/ash.webp" srcset="img/titre/ash-1600.webp 1600w, img/titre/ash.webp 2200w" sizes="100vw" alt=""></picture>
+      <picture><source media="(max-width:820px)" data-srcset="img/tel/brez.webp"><img class="fond" data-fond="brez-wars" data-vie="img/vie/brez-wars.webp .613" data-vie-tel="img/vie/brez-wars-tel.webp 1" data-src="img/titre/brez.webp" alt=""></picture>
+      <picture><source media="(max-width:820px)" data-srcset="img/tel/flame.webp"><img class="fond" data-fond="capture-the-flame" data-vie="img/vie/capture-the-flame.webp 1" data-vie-tel="img/vie/capture-the-flame-tel.webp 1" data-src="img/flame.webp" alt=""></picture>
+      <picture><source media="(max-width:820px)" data-srcset="img/tel/iles.webp"><img class="fond" data-fond="skyblock" data-vie="img/vie/skyblock.webp 1" data-vie-tel="img/vie/skyblock-tel.webp 1" data-src="img/iles.webp" alt=""></picture>
+      <picture><source media="(max-width:820px)" data-srcset="img/tel/mini.webp"><img class="fond" data-fond="mini-jeux" data-vie="img/vie/mini-jeux.webp 1" data-vie-tel="img/vie/mini-jeux-tel.webp 1" data-src="img/titre/mini.webp" alt=""></picture>
+      <picture><source media="(max-width:820px)" data-srcset="img/tel/survie.webp"><img class="fond" data-fond="survie" data-vie="img/vie/survie.webp .567" data-vie-tel="img/vie/survie-tel.webp .567" data-src="img/jeu/survie.webp" alt=""></picture>
     </div>
     <div class="gauche">
       <h1 class="titre-blocs" aria-label="Cendres MC"><span class="grand"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 912 237">
@@ -3131,7 +3144,7 @@ html.js body[data-ecran="top"] .pied{display:none}
         <div class="questions">
           <details class="question"><summary>Comment lancer une partie ?</summary><div class="reponse"><ul><li>Dans la salle, choisis ton kit et vote pour le terrain au tableau. « Surprise » le tire au hasard.</li><li>Vote aussi pour la difficulté. En Facile, les tributs te laissent une minute avant de t'attaquer.</li><li>Clique sur <b>Prêt</b> (l'étoile). Seul, ça part tout de suite. À plusieurs, la partie part 5 secondes après le dernier « prêt », ou 1 min 30 après le premier.</li><li>Tu attends un ami ? Ne clique pas encore sur Prêt.</li></ul></div></details>
           <details class="question"><summary>Quel kit choisir ?</summary><div class="reponse"><p>Pour débuter : le <b>Guerrier</b>. Tu changes de kit quand tu veux avant le départ.</p><dl class="liste"><div><dt>Guerrier</dt><dd>épée en pierre et bouclier</dd></div><div><dt>Mineur</dt><dd>pioche en fer, casque et torches</dd></div><div><dt>Bûcheron</dt><dd>hache en pierre et bûches</dd></div><div><dt>Archer</dt><dd>arc, 16 flèches et épée en bois</dd></div><div><dt>Tank</dt><dd>casque et plastron en mailles</dd></div><div><dt>Pyromane</dt><dd>briquet et seau de lave</dd></div><div><dt>Éclaireur</dt><dd>3 perles de l'Ender et bottes en mailles</dd></div><div><dt>Alchimiste</dt><dd>2 potions de soin, 1 de régénération</dd></div><div><dt>Dresseur</dt><dd>un loup et des os</dd></div><div><dt>Bâtisseur</dt><dd>hache, planches, pierres et échelles</dd></div><div><dt>Chasseur</dt><dd>le Traqueur dès le départ</dd></div><div><dt>Survivant</dt><dd>un second souffle, une fois, sous 3 cœurs</dd></div><div><dt>Ombre</dt><dd>les créatures ne te voient que de près</dd></div><div><dt>Cartographe</dt><dd>sa carte montre l'ennemi le plus proche</dd></div></dl></div></details>
-          <details class="question"><summary>Que faire au début ?</summary><div class="reponse"><ul><li>La Pyramide du centre a 9 coffres, mais tout le monde y court. Les autres coffres sont plus calmes.</li><li>Prends d'abord une arme, une armure et de quoi manger.</li><li>La forge a du fer, la mine des minerais, la tour du mage de quoi enchanter. Le sanctuaire soigne.</li><li>Les domaines (manoir, forteresse, donjon) sont gardés : leur meilleur coffre est tout en haut.</li><li>Les épreuves (tour d'agilité, labyrinthe, stand de tir, observatoire) ouvrent un coffre sans combat.</li></ul></div></details>
+          <details class="question"><summary>Que faire au début ?</summary><div class="reponse"><ul><li>La Pyramide du centre a 9 coffres, mais tout le monde y court. Les autres coffres sont plus calmes.</li><li>Prends d'abord une arme, une armure et de quoi manger. L'armure prise dans un coffre s'enfile toute seule quand tu le refermes, si la place est libre.</li><li>La forge a du fer, la mine des minerais, la tour du mage de quoi enchanter. Le sanctuaire soigne.</li><li>Les domaines (manoir, forteresse, donjon) sont gardés : leur meilleur coffre est tout en haut.</li><li>Les épreuves (tour d'agilité, labyrinthe, stand de tir, observatoire) ouvrent un coffre sans combat.</li></ul></div></details>
           <details class="question"><summary>La nuit, l'Éclipse, les cendres : que se passe-t-il ?</summary><div class="reponse"><dl class="liste"><div><dt>Après 5 min</dt><dd>tu reçois le Traqueur, une boussole qui montre l'ennemi le plus proche</dd></div><div><dt>À 10 min</dt><dd>le grand largage tombe avec les meilleurs coffres : suis la flèche en haut de l'écran</dd></div><div><dt>Chaque nuit</dt><dd>elle finit par l'Éclipse et ses monstres. Le bois cède, la pierre tient. Une journée dure 12 minutes</dd></div><div><dt>Si tu campes</dt><dd>2 minutes au même endroit et le jeu te prévient. 30 secondes plus tard, tout le monde voit où tu es. S'abriter de l'Éclipse ne compte pas</dd></div><div><dt>Vers la fin</dt><dd>quand près d'un tiers des participants est tombé, les cendres avancent. Dehors, tu perds 1 cœur toutes les 30 secondes. Ta carte en main montre le cercle</dd></div></dl></div></details>
           <details class="question"><summary>Comment jouer avec mes amis ?</summary><div class="reponse"><ul><li>Dans la salle, prends l'objet <b>Équipe</b> (la laisse) ou tape /duo et son pseudo. Vous pouvez être jusqu'à 4.</li><li>Pas de coups entre vous, et vous gagnez ensemble.</li><li>Un ami tombe avant la fin de la première nuit ? Ramasse son cœur et suis la flèche jusqu'à un Autel du rappel. Pose-le dans le coffre de l'End, et ton ami revient.</li></ul></div></details>
           <details class="question"><summary>Les tributs sont-ils des ennemis ?</summary><div class="reponse"><ul><li>Oui, mais un tribut peut te proposer une alliance : /alliance oui ou /alliance non. Il se bat avec toi, puis peut te trahir. Deux minutes après la fin d'une alliance, une autre est possible.</li><li>Pendant la partie, rien ne les distingue des joueurs. Trois au plus s'en prennent à toi en même temps.</li><li>À 4 éliminations avec 2 d'avance, ta tête est mise à prix : on te traque.</li></ul></div></details>
@@ -3327,7 +3340,7 @@ html.js body[data-ecran="top"] .pied{display:none}
 
   <section class="ecran jeu" id="survie" data-graine="44" data-part=".68,.72" data-jusque=".62" aria-labelledby="t-survie" data-avant="mini-jeux" data-apres="h-games">
       <div class="affiche">
-        <div class="scene"><div class="lieu"><picture><source media="(max-width:820px)" srcset="img/tel/survie.webp" width="900" height="1600"><img width="2200" height="1320" loading="lazy" class="fond-jeu" src="img/jeu/survie.webp" alt="Le lagon de la survie au soleil couchant, au ras de l'eau : un îlot de cerisiers en fleurs et son reflet"></picture></div></div>
+        <div class="scene"><div class="lieu"><picture><source media="(max-width:820px)" srcset="img/tel/survie.webp" width="900" height="1600"><img width="2400" height="1440" loading="lazy" class="fond-jeu" src="img/jeu/survie.webp" alt="Le volcan de la survie au soleil couchant, vu du lac : une coulée de lave sur son flanc, son reflet dans l'eau et des cerisiers en fleurs sur la rive"></picture></div></div>
         <div class="affiche-texte">
           <p class="genre">Toujours ouverte · <span>un monde qui reste</span></p>
           <h2 class="nom-jeu" id="t-survie" role="heading" aria-level="1" tabindex="-1">Survie</h2>
@@ -3342,12 +3355,12 @@ html.js body[data-ecran="top"] .pied{display:none}
       </div>
       <div class="page">
       <h3 aria-level="2" class="mots">Tu peux rester.</h3>
-      <div class="vues" hidden>
+      <div class="vues">
         <h3 aria-level="2" class="vh">En jeu</h3>
         <div class="vues-liste" tabindex="0" role="group" aria-label="Les vues en jeu">
-          <figure><img src="img/jeu/survie-camp.webp" srcset="img/petit/jeu/survie-camp.webp 1020w, img/jeu/survie-camp.webp 1600w" sizes="(max-width:760px) 76vw, 30vw" width="1600" height="1000" loading="lazy" alt="Le camp d'arrivée de la survie au soleil couchant : une terrasse de pierre entre deux abris en bois, des lanternes, la forêt et un bout du lagon"><figcaption><b>Le camp d'arrivée</b><span>Ton point de départ, au bord du lagon. Personne ne peut t'y attaquer.</span></figcaption></figure>
-          <figure><img src="img/jeu/survie-cerisiers.webp" srcset="img/petit/jeu/survie-cerisiers.webp 1020w, img/jeu/survie-cerisiers.webp 1600w" sizes="(max-width:760px) 76vw, 30vw" width="1600" height="1000" loading="lazy" alt="Une clairière au milieu des cerisiers : des pétales roses au premier plan, et le soleil couchant derrière"><figcaption><b>Les cerisiers</b><span>Une forêt toute rose au sud. Il y a de quoi bâtir partout.</span></figcaption></figure>
-          <figure><img src="img/jeu/survie-montagnes.webp" srcset="img/petit/jeu/survie-montagnes.webp 1020w, img/jeu/survie-montagnes.webp 1600w" sizes="(max-width:760px) 76vw, 30vw" width="1600" height="1000" loading="lazy" alt="Le lagon et ses îlots vus du haut des montagnes de l'est, au soleil couchant"><figcaption><b>Les montagnes</b><span>À l'est, de quoi grimper et creuser, avec tout le lagon en contrebas.</span></figcaption></figure>
+          <figure><img src="img/jeu/survie-village.webp" srcset="img/petit/jeu/survie-village.webp 1020w, img/jeu/survie-village.webp 1600w" sizes="(max-width:760px) 76vw, 30vw" width="1600" height="1000" loading="lazy" alt="Une rue du village d'arrivée au soleil couchant : des maisons de bois, une lanterne allumée et des cerisiers en fleurs"><figcaption><b>Le village d'arrivée</b><span>Ton point de départ, sous les cerisiers. Sur sa place, personne ne peut t'attaquer.</span></figcaption></figure>
+          <figure><img src="img/jeu/survie-fissure.webp" srcset="img/petit/jeu/survie-fissure.webp 1020w, img/jeu/survie-fissure.webp 1600w" sizes="(max-width:760px) 76vw, 30vw" width="1600" height="1000" loading="lazy" alt="Au fond de la grande fissure : une rivière de lave passe entre deux falaises, sous les arches d'un grand pont de pierre"><figcaption><b>La grande fissure</b><span>Une rivière de lave de 3,5 km au milieu de la carte. Cinq ponts la traversent.</span></figcaption></figure>
+          <figure><img src="img/jeu/survie-arche.webp" srcset="img/petit/jeu/survie-arche.webp 1020w, img/jeu/survie-arche.webp 1600w" sizes="(max-width:760px) 76vw, 30vw" width="1600" height="1000" loading="lazy" alt="Une arche de pierre géante entre deux montagnes, au soleil couchant, vue depuis un pré de coquelicots"><figcaption><b>L'arche des montagnes</b><span>À l'est, à mille blocs du village. De quoi grimper et creuser.</span></figcaption></figure>
         </div>
       </div>
       <div class="carte-survie">
@@ -3385,7 +3398,7 @@ html.js body[data-ecran="top"] .pied{display:none}
           <li><b>2</b><div><h3 aria-level="2">Clique sur Multijoueur, puis Nouveau serveur</h3><p>Dans une version plus ancienne : Ajouter un serveur.</p></div></li>
           <li><b>3</b><div><h3 aria-level="2">Colle l'adresse et rejoins</h3><div class="champ"><code>cendres-hg.one-mc.com</code><button type="button" class="btn braise petit" data-copie="cendres-hg.one-mc.com" data-quoi="Adresse copiée">Copier</button></div></div></li>
         </ol>
-        <div class="ouvrir pour-b" data-ouvrir="109.238.10.59" hidden><a class="btn braise" href="minecraft://connect?serverUrl=109.238.10.59&amp;serverPort=2716">Ouvrir dans Minecraft</a><p>Tu n'arrives pas sur le serveur ? L'adresse est déjà copiée : suis les 3 étapes.</p></div>
+        <div class="ouvrir pour-b" data-ouvrir="109.238.10.59" hidden><a class="btn braise" href="minecraft://connect?serverUrl=109.238.10.59&amp;serverPort=2716">Ouvrir dans Minecraft</a><p role="status">Un appui, et Minecraft s'ouvre sur le serveur.</p></div>
         <ol class="etapes pour-b" aria-label="Rejoindre sur téléphone ou tablette avec Minecraft Bedrock">
           <li><b>1</b><div><h3 aria-level="2">Lance Minecraft</h3><p>Mis à jour, sur téléphone, tablette ou Windows.</p></div></li>
           <li><b>2</b><div><h3 aria-level="2">Touche Jouer, onglet Serveurs, puis Ajouter un serveur</h3><p>Le bouton est tout en bas de la liste.</p></div></li>
@@ -3490,7 +3503,7 @@ html.js body[data-ecran="top"] .pied{display:none}
       <div class="nouveaute"><b>26 décembre</b><p>Capture the Flame : voler la Flamme te donne 4 cœurs dorés, et les tributs ne t'achèvent plus quand tu es à terre. Porte cassée, les défenseurs reviennent 6 secondes plus tard.</p></div>
       <div class="nouveaute"><b>25 décembre</b><p>Skyblock et survie sont reliés. Tes pièces et ton niveau de joueur servent aux deux, et deux marchands s'installent en survie. /ile et /survie mènent de l'un à l'autre.</p></div>
       <details class="histoire"><summary class="lien">Tout l'historique</summary>
-        <div class="nouveaute jour"><b>26 décembre</b><ul><li>H Games : le jeu te prévient avant de montrer à tous que tu campes.</li><li>Quand tu tombes, l'écran dit qui t'a battu.</li><li>Skyblock : à plusieurs, chacun met ses pièces pour agrandir l'île.</li><li>Survie : ta monture passe les portails du Nether avec toi, et t'attend là où tu as quitté le jeu.</li><li>Survie : après une mort, l'écran te guide jusqu'à tes affaires.</li><li>Survie : si tu es seul, ta première journée commence le matin. La nuit passe dès que la moitié des joueurs sont au lit.</li><li>Brez Wars et Capture the Flame : un adversaire battu se voit et s'entend tout de suite.</li><li>Skyblock : quand tu rejoins un ami, tu arrives à côté de lui.</li><li>Skyblock : tu arrives face à ton coffre, sous un ciel dégagé.</li><li>Le Guide s'ouvre à la page du jeu où tu es.</li></ul></div>
+        <div class="nouveaute jour"><b>26 décembre</b><ul><li>H Games : l'armure prise dans un coffre s'enfile toute seule, si la place est libre.</li><li>Un point marqué, un feu éteint, une finale : les grands moments s'affichent en grand.</li><li>H Games : le jeu te prévient avant de montrer à tous que tu campes.</li><li>Quand tu tombes, l'écran dit qui t'a battu.</li><li>Skyblock : à plusieurs, chacun met ses pièces pour agrandir l'île.</li><li>Survie : ta monture passe les portails du Nether avec toi, et t'attend là où tu as quitté le jeu.</li><li>Survie : après une mort, l'écran te guide jusqu'à tes affaires.</li><li>Survie : si tu es seul, ta première journée commence le matin. La nuit passe dès que la moitié des joueurs sont au lit.</li><li>Brez Wars et Capture the Flame : un adversaire battu se voit et s'entend tout de suite.</li><li>Skyblock : quand tu rejoins un ami, tu arrives à côté de lui.</li><li>Skyblock : tu arrives face à ton coffre, sous un ciel dégagé.</li><li>Le Guide s'ouvre à la page du jeu où tu es.</li></ul></div>
         <div class="nouveaute jour"><b>25 décembre</b><ul><li>De nouveaux noms : Ash Games devient H Games, Flame Raid devient Capture the Flame, Torch Run devient Push the Fire.</li><li>H Games : les huit grands lieux sont redessinés, de la forge à la tour du mage.</li><li>Les tributs jouent avec les mêmes moyens que toi : ils mangent pour se soigner, rament en mer et ouvrent les coffres.</li><li>Le hall et les salles d'attente sont refaits : une fissure de braise part de tes pieds et mène à chaque jeu.</li><li>Des menus plus simples, les mêmes sur Java et Bedrock, et un guide d'une page par jeu.</li><li>Mini-jeux : des records personnels, et la revanche en un clic.</li><li>Plus de cent petits bugs corrigés dans tous les jeux.</li></ul></div>
         <div class="nouveaute jour"><b>24 décembre</b><ul><li>Brez Wars refait : jusqu'à quatre équipes de 4, une mission pour chaque tribut, une mine et deux villageois dans ton camp.</li><li>Skyblock : le niveau de ton île, son classement, son propre Nether, et neuf premiers pas pour débuter.</li><li>Capture the Flame : une vallée entre de vraies montagnes, et des attaquants qui partent ensemble.</li><li>Toutes les cartes des mini-jeux sont refaites.</li><li>Ce site : il se parcourt comme le menu d'un jeu.</li></ul></div>
         <div class="nouveaute jour"><b>23 décembre</b><ul><li>Skyblock : les pièces, les marchands de la Place des îles, et ton île qui s'agrandit jusqu'à 64 × 64.</li></ul></div>
@@ -3673,6 +3686,58 @@ globalThis.Veine = function ({ large, haut, coupe = .62, pente = -.055, ampleur 
     },
   };
 };
+/* L'image de l'écran titre vit : l'eau avance, la lave respire, les fleurs et les arbres se balancent.
+   Un masque dit où : rouge = lave, vert = ce qui se balance (0 au pied, 1 en haut des plantes proches), bleu = eau.
+   Vivant(toile, image, masque, horizon) rend peindre(secondes, force) ; force 0 = l'image exacte. */
+const Vivant = (() => {
+  const SOMMET = 'attribute vec2 p;varying vec2 v;void main(){v=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,0.,1.);}';
+  const FRAG = `precision highp float;varying vec2 v;uniform sampler2D im,ma;uniform float t,h,f;uniform vec2 px;
+float al(vec2 c){return fract(sin(dot(c,vec2(12.9898,78.233)))*43758.5453);}
+void main(){
+  vec3 m=texture2D(ma,v).rgb;vec2 d=vec2(0.);
+  float bas=max(v.y-h,.0008),plan=step(h,v.y),loin=.055/bas,pres=smoothstep(.012,.42,bas);
+  float a=sin(loin*9.+v.x*3.+t*1.25)+.55*sin(loin*17.-v.x*9.+t*1.9)+.35*sin(loin*5.+v.x*21.-t*.8);
+  float b=cos(loin*11.-v.x*5.+t*1.45)+.5*sin(loin*23.+v.x*13.+t*2.1);
+  d+=plan*m.b*vec2(a*5.5,b*2.4)*pres*px;
+  float vent=.72+.28*sin(t*.31+v.x*2.);
+  d.x+=m.g*vent*(sin(t*.95-v.x*4.+v.y*2.)*4.2+sin(t*2.1-v.x*17.+v.y*9.)*1.3)*px.x;
+  d.y+=m.g*vent*abs(sin(t*.95-v.x*4.+v.y*2.))*-.9*px.y;
+  d*=f;
+  float berge=step(.5,m.b)*(1.-step(.5,texture2D(ma,v+d).b));
+  vec3 c=texture2D(im,v+d*(1.-berge)).rgb;
+  vec2 k=floor(v/px/7.);float q=al(k),g=al(floor(v/px/23.)+7.);
+  c*=1.+m.r*f*((.5+.5*sin(t*(.7+q*.9)+q*40.))*.16+(.5+.5*sin(v.y*34.-t*1.1+g*3.))*.20-.14);
+  c*=1.+smoothstep(.28,.62,c.r-c.b)*plan*m.b*f*(.10*sin(t*1.7+v.y*60.)+.05*sin(t*2.9));
+  c+=smoothstep(.72,.95,dot(c,vec3(.3,.5,.2)))*plan*m.b*f*.10*sin(t*3.1+al(k+3.)*30.);
+  c*=1.+(1.-plan)*m.b*f*.13*sin(v.y*95.-t*6.+al(vec2(floor(v.x/px.x/5.),1.))*6.3);
+  gl_FragColor=vec4(c,1.);
+}`;
+  function shader(gl, type, code) {
+    const s = gl.createShader(type);
+    gl.shaderSource(s, code); gl.compileShader(s);
+    if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s));
+    return s;
+  }
+  function texture(gl, unite, image) {
+    gl.activeTexture(gl.TEXTURE0 + unite); gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
+    for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, image);
+  }
+  return function (toile, image, masque, horizon) {
+    const gl = toile.getContext('webgl', {alpha: false, antialias: false, depth: false, stencil: false, powerPreference: 'low-power'});
+    if (!gl) return null;
+    const p = gl.createProgram();
+    gl.attachShader(p, shader(gl, gl.VERTEX_SHADER, SOMMET)); gl.attachShader(p, shader(gl, gl.FRAGMENT_SHADER, FRAG)); gl.linkProgram(p); gl.useProgram(p);
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+    const l = gl.getAttribLocation(p, 'p'), u = n => gl.getUniformLocation(p, n), pas = toile.width > toile.height ? 1440 : 620;
+    gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, 2, gl.FLOAT, false, 0, 0);
+    texture(gl, 0, image); texture(gl, 1, masque);
+    gl.uniform1i(u('im'), 0); gl.uniform1i(u('ma'), 1); gl.uniform1f(u('h'), horizon); gl.uniform2f(u('px'), 1 / pas, toile.width / toile.height / pas);
+    gl.viewport(0, 0, toile.width, toile.height);
+    const t = u('t'), f = u('f');
+    return (secondes, force) => { gl.uniform1f(t, secondes); gl.uniform1f(f, force); gl.drawArrays(gl.TRIANGLES, 0, 3); };
+  };
+})();
 {
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
   // espaces à la française dans les textes écrits par le script (pas de « ? » ni de « : » seul en début de ligne)
@@ -3700,8 +3765,23 @@ globalThis.Veine = function ({ large, haut, coupe = .62, pente = -.055, ampleur 
   // sur téléphone et tablette, Minecraft sait s'ouvrir sur un serveur depuis un lien (« deep link » documenté par Microsoft)
   if (/Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1)) for (const o of $$('[data-ouvrir]')) {
     o.hidden = false;
-    // l'adresse part aussi dans le presse-papiers : si Minecraft s'ouvre sans rejoindre, il n'y a plus qu'à la coller
-    $('a', o).addEventListener('click', () => { copier(o.dataset.ouvrir); });
+    // l'adresse part aussi dans le presse-papiers : si Minecraft s'ouvre sans rejoindre, il n'y a plus qu'à la coller.
+    // Et si rien ne s'ouvre (jeu absent, navigateur intégré à TikTok ou Instagram qui refuse), la phrase sous le bouton dit quoi faire.
+    const integre = /Instagram|FBA[NV]\b|musical_ly|Bytedance|TikTok|Snapchat/i.test(navigator.userAgent), mot = $('p', o);
+    let attente = 0, parti = false, copiee = false;
+    const dire = (t, menu) => {
+      mot.textContent = fr(t + (menu ? ' Touche les trois points, puis « Ouvrir dans le navigateur ». Ou suis' : copiee ? ' L\'adresse est copiée : suis' : ' Suis') + ' les 3 étapes juste en dessous.');
+      o.classList.add('secours');
+    };
+    $('a', o).addEventListener('click', async () => {
+      parti = false;
+      clearTimeout(attente);
+      attente = setTimeout(() => dire('Rien ne s\'est ouvert ?', integre), 2500);
+      copiee = await copier(o.dataset.ouvrir);
+    });
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) { if (attente) { clearTimeout(attente); parti = true; } } else if (parti) { parti = false; dire('Pas arrivé sur le serveur ?'); }
+    });
   }
 
   // ---------------------------------------------------------------- copier l'adresse : le message arrive comme un progrès du jeu
@@ -3798,7 +3878,7 @@ globalThis.Veine = function ({ large, haut, coupe = .62, pente = -.055, ampleur 
   }
   function montrerFond(id) {
     const img = charger($('.fond[data-fond="' + id + '"]'));
-    const poser = () => { if (choisi === id) for (const f of $$('.fond')) f.classList.toggle('on', f === img); };
+    const poser = () => { if (choisi !== id) return; for (const f of $$('.fond')) f.classList.toggle('on', f === img); eveiller(img); };
     // l'ancienne image reste tant que la nouvelle n'est pas prête : jamais de trou noir
     if (img.decode) img.decode().then(poser, poser); else poser();
   }
@@ -3821,6 +3901,67 @@ globalThis.Veine = function ({ large, haut, coupe = .62, pente = -.055, ampleur 
     charger(f);
   }
   addEventListener('load', () => setTimeout(avancerFonds, 600));
+
+  // l'image du menu vit (vivant.js) : l'eau avance, la lave respire, les plantes se balancent ; des braises montent de la fissure.
+  // En essai : seulement avec « ?vivant » dans l'adresse. Jamais avec « moins d'animations » ni pour qui économise ses données.
+  const vivant = !reduit && !reseau.saveData && typeof Vivant === 'function' && /[?&]vivant\b/.test(location.search);
+  const vie = {actif: null, trame: 0, avant: 0};
+  function dormir() { vie.actif = null; cancelAnimationFrame(vie.trame); }
+  async function eveiller(img) {
+    if (!vivant) return;
+    dormir();
+    const fonds = $('.fonds');
+    for (const t of $$('.vivant', fonds)) if (t._img !== img) { t.classList.remove('on'); setTimeout(() => t.remove(), 700); }   // elle s'efface sur la nouvelle image
+    const dit = img && img.dataset[petit.matches ? 'vieTel' : 'vie'];
+    if (!dit || ouvert !== 'top') return;
+    const sienne = () => $$('.vivant', fonds).find(t => t._img === img);
+    let toile = sienne();
+    if (!toile) {
+      const [adresse, horizon] = dit.split(' '), masque = new Image();
+      masque.src = adresse;
+      try { await Promise.all([img.decode(), masque.decode()]); } catch (e) { return; }
+      if (!img.classList.contains('on') || ouvert !== 'top' || sienne()) return;
+      const L = img.naturalWidth, H = img.naturalHeight, k = Math.min(1, Math.max(img.clientWidth / L, img.clientHeight / H) * Math.min(devicePixelRatio || 1, 2));
+      toile = document.createElement('canvas');
+      toile.className = 'vivant'; toile.setAttribute('aria-hidden', 'true'); toile._img = img;
+      toile.width = Math.round(L * k); toile.height = Math.round(H * k);
+      toile.style.objectPosition = getComputedStyle(img).objectPosition;
+      try { toile._peindre = Vivant(toile, img, masque, +horizon); } catch (e) { toile._peindre = null; }
+      if (!toile._peindre) return;
+      toile.addEventListener('webglcontextlost', () => { dormir(); toile.remove(); });
+      fonds.append(toile);
+    }
+    // elle part de l'image exacte, posée au même endroit : on ne voit pas le passage de l'une à l'autre
+    toile._peindre(0, 0); toile.classList.add('on'); toile._debut = 0;
+    const a = img.getAnimations()[0], b = toile.getAnimations()[0];
+    if (a && b) b.currentTime = a.currentTime;
+    vie.actif = toile;
+    vie.trame = requestAnimationFrame(animer);
+  }
+  function animer(ms) {
+    const t = vie.actif;
+    if (!t) return;
+    vie.trame = requestAnimationFrame(animer);
+    if (ms - vie.avant < 30) return;                             // 30 images par seconde suffisent, et le téléphone ne chauffe pas
+    vie.avant = ms;
+    if (!t._debut) t._debut = ms;
+    const s = (ms - t._debut) / 1000;
+    t._peindre(s, Math.min(1, s / 1.4));
+  }
+  if (vivant) {
+    let graine = 7;
+    const hasard = (a, b) => { graine = graine * 16807 % 2147483647; return a + (b - a) * graine / 2147483647; };
+    const boite = document.createElement('div'), n = petit.matches ? 22 : 48, teintes = ['#FBE08A', '#F2B33D', '#FF7A3D', '#FF7A3D', '#E2522B'];
+    boite.className = 'braises'; boite.setAttribute('aria-hidden', 'true');
+    for (let i = 0; i < n; i++) {
+      const haute = i % 5 < 2, t = haute ? hasard(8, 15) : hasard(3.5, 7), e = document.createElement('i');   // deux sur cinq montent haut, les autres s'éteignent près de la fissure
+      for (const [k, v] of [['x', (100 * (i + hasard(.1, .9)) / n).toFixed(1) + '%'], ['c', [2, 3, 3, 4, 4, 6][Math.floor(hasard(0, 6))] + 'px'], ['t', t.toFixed(1) + 's'], ['r', '-' + hasard(0, t).toFixed(1) + 's'],
+        ['d', (hasard(-1, 1) * (haute ? 46 : 20)).toFixed(0) + 'px'], ['h', (haute ? hasard(38, 92) : hasard(9, 30)).toFixed(0) + 'vh'], ['k', teintes[Math.floor(hasard(0, 5))]]]) e.style.setProperty('--' + k, v);
+      boite.append(e);
+    }
+    $('.fonds').after(boite);
+    addEventListener('load', () => setTimeout(() => eveiller($('.fond.on')), 300));
+  }
   rangs.forEach((li, i) => {
     const a = liens[i], id = li.dataset.jeu;
     a.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse' && !petit.matches) choisirJeu(id); });
@@ -3944,7 +4085,7 @@ globalThis.Veine = function ({ large, haut, coupe = .62, pente = -.055, ampleur 
       scrollTo({top: 0, behavior: 'instant'});
       if (cible && cible !== ecran) { if (cible.tagName === 'DETAILS') montrer(cible); cible.scrollIntoView({block: 'center', behavior: 'instant'}); }
       if (id === 'survie') chargerCarte();
-      if (id === 'top') setTimeout(avancerFonds, 600);
+      if (id === 'top') { setTimeout(avancerFonds, 600); eveiller($('.fond.on')); } else dormir();
       if (jeu) fendre(ecran, debut);
       for (const g of $$('.schema svg', ecran)) { try { g.setCurrentTime(reduit ? +g.dataset.fige || 0 : 0); } catch (e) {} }
       if (!debut && avant !== id) {
@@ -4272,8 +4413,8 @@ globalThis.Veine = function ({ large, haut, coupe = .62, pente = -.055, ampleur 
       html: '<img class="px" src="img/objets/campfire.png" alt=""><span>Village d\u2019arrivée</span>', iconSize: [150, 64], iconAnchor: [75, 17]})}).addTo(carte);
     const tout = [[0, 0], [4096, 4096]];
     // les lieux nommés, sur la grande carte seulement ; les ponts quand on s'approche (z, x)
-    const LIEUX = [[936, 2672, 'Village de la taïga'], [3088, 1232, 'Village de la savane'], [3572, 2622, 'Village du désert'],
-      [1053, 783, 'Le volcan'], [2164, 3188, 'L\u2019arche'],
+    const VOLCAN = [1053, 783], LIEUX = [[936, 2672, 'Village de la taïga'], [3088, 1232, 'Village de la savane'], [3572, 2622, 'Village du désert'],
+      [...VOLCAN, 'Le volcan'], [2164, 3188, 'L\u2019arche'],
       [2148, 2200, 'Grand pont', 1], [1277, 1076, 'Pont du volcan', 1], [1638, 1602, 'Pont suspendu', 1], [1996, 1927, 'Pont couvert', 1], [3073, 2905, 'Vieux pont', 1]];
     const lieux = L.layerGroup(LIEUX.map(([z, x, nom, pres]) => L.marker([z, x], {interactive: false, keyboard: false,
       icon: L.divIcon({className: 'repere lieu-dit' + (pres ? ' de-pres' : ''), html: '<i></i><span>' + nom + '</span>', iconSize: [190, 40], iconAnchor: [95, 6]})})));
@@ -4297,6 +4438,10 @@ globalThis.Veine = function ({ large, haut, coupe = .62, pente = -.055, ampleur 
       $('.place', grandeCarte).append(boite);
       grandeCarte.showModal();
       poser(vue[0]);                                             // d'un bord à l'autre de l'écran, jamais plus petite que dans la page
+      if (vue[0].equals(L.latLng(spawn), 40)) {                  // pas encore bougée : elle descend un peu si le volcan est coupé par le haut
+        const manque = 120 - carte.latLngToContainerPoint(VOLCAN).y;
+        if (manque > 0 && manque < carte.getSize().y * .4) carte.panBy([0, -manque], {animate: false});
+      }
       carte.scrollWheelZoom.enable(); carte.dragging.enable();
       lieux.addTo(carte);
       lieu.innerHTML = consigne;
