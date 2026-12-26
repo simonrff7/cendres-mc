@@ -416,10 +416,12 @@ html.js body:not([data-ecran="top"]) .brouillon{display:none}
 .fonds{position:absolute;inset:0;z-index:-2;overflow:hidden}
 .fond{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;opacity:0;transition:opacity .55s ease}
 .fond.on{opacity:1}
-.fonds::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(14,12,11,.9),rgba(14,12,11,.68) 34%,rgba(14,12,11,0) 64%)}
+.fonds::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(14,12,11,.9),rgba(14,12,11,.82) 16%,rgba(14,12,11,.68) 31%,rgba(14,12,11,.46) 42%,rgba(14,12,11,.22) 52%,rgba(14,12,11,.07) 61%,rgba(14,12,11,0) 72%)}   /* le voile s'efface en douceur : un arrêt net se voyait dans le ciel */
 .vivant{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;opacity:0;transition:opacity .55s ease;pointer-events:none}   /* la même image, qui bouge (vivant.js) */
 .vivant.on{opacity:1;transition:none}
-.braises{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.braises{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none;opacity:0;visibility:hidden;transition:opacity 1.4s,visibility 0s 1.4s}
+html.vit:not(.repos) .braises{opacity:1;visibility:visible;transition:opacity 1.4s}
+html.repos .fond,html.repos .vivant{animation-play-state:paused!important}
 .braises i{position:absolute;left:var(--x);bottom:-8px;width:var(--c);height:var(--c);opacity:0;background:var(--k);box-shadow:0 0 calc(var(--c)*1.6) rgba(255,122,61,.75);animation:braise var(--t) linear var(--r) infinite}
 @keyframes braise{
   0%{opacity:0;transform:none}4%{opacity:1}
@@ -775,6 +777,8 @@ html.js body[data-ecran="top"] .pied{display:none}
   .menu [data-jeu="capture-the-flame"]>a{font-size:min(calc(var(--rang)*.8),9.2vw)}
   .menu .on[data-jeu="capture-the-flame"]>a{transform:scale(1.08)}
   .fond,.vivant{height:78%;object-position:50% 100%}
+  /* H Games : la pyramide est en bas de l'image ; elle monte derrière son nom, un peu plus sur un grand téléphone */
+  :is(.fond,.vivant)[data-fond="h-games"]{object-position:50% 100%;translate:0 min(0px,calc((664px - 100svh)*.35));-webkit-mask-image:linear-gradient(0deg,transparent,#000 16%);mask-image:linear-gradient(0deg,transparent,#000 16%)}
   .pitch{font-size:19px}
   .page h3{font-size:28px}
   .page .etapes h3{font-size:19px}
@@ -813,8 +817,9 @@ html.js body[data-ecran="top"] .pied{display:none}
 }
 /* petit téléphone */
 @media (max-width:820px) and (max-height:700px){
-  .titre{--rang:35px;padding-top:12px;padding-bottom:20px}.titre-blocs{width:190px}.gauche{gap:6px}
-  .quoi{font-size:16px;max-width:240px}.fiche p{font-size:16.5px;line-height:1.3}.voir{min-height:44px;margin-top:8px}.menu .on .fiche{padding-bottom:8px}
+  .fond,.vivant{object-position:50% 72%}      /* le haut du volcan et du château ne passe pas sous le logo */
+  .titre{--rang:35px;padding-top:9px;padding-bottom:16px}.titre-blocs{width:190px}.gauche{gap:5px}
+  .quoi{margin-top:4px;font-size:16px;max-width:240px}.fiche p{font-size:16.5px;line-height:1.3}.voir{min-height:44px;margin-top:8px}.menu .on .fiche{padding-bottom:8px}
 }
 /* tablette debout */
 @media (min-width:600px) and (max-width:820px){
@@ -849,6 +854,20 @@ html.js body[data-ecran="top"] .pied{display:none}
   @keyframes repond{from{opacity:0;transform:translateX(-14px)}}
 }
 .savoir>h3{margin-bottom:18px}
+/* chercher dans toutes les réponses du site */
+.chercher{flex:0 1 480px}
+.loupe{display:none;align-items:center;gap:12px;padding:0 14px;background:#0A0807;border:1.5px solid var(--trait);transition:border-color .16s}
+html.js .loupe{display:flex}
+.loupe img{width:28px;height:28px}
+.loupe:focus-within{border-color:var(--or)}
+.loupe input{flex:1;min-width:0;height:56px;padding:0;border:0;outline:0;background:none;color:var(--os);font:400 20px/1 var(--texte);-webkit-appearance:none;appearance:none}
+.loupe input::-webkit-search-cancel-button{-webkit-appearance:none;width:22px;height:22px;margin-left:8px;cursor:pointer;background:linear-gradient(45deg,transparent 45%,var(--doux) 45% 55%,transparent 55%),linear-gradient(-45deg,transparent 45%,var(--doux) 45% 55%,transparent 55%)}
+.chercher p{margin-top:12px;font-size:17px}
+.trouve{color:var(--doux);font-size:18px}
+.trouve:not(:empty){margin:-26px 0 18px}
+.d-ou{display:block;margin-bottom:3px;color:var(--or);font:400 18px/1 var(--pixel)}
+.question mark{background:none;color:var(--or-clair)}
+@media (max-width:820px){.chercher{flex:none;width:100%}.trouve:not(:empty){margin:-14px 0 14px}}
 .reponse{max-width:760px;margin-top:-6px;padding-bottom:22px;color:var(--doux);font-size:18px;line-height:1.5}
 .question .reponse p{margin:0 0 12px;padding:0;max-width:none}
 .reponse ul{display:grid;gap:10px;margin:0;padding:0;list-style:none}
@@ -882,6 +901,7 @@ html.js body[data-ecran="top"] .pied{display:none}
 @media (max-width:760px){.panne .liste div{grid-template-columns:1fr}}
 /* --- tout petit téléphone : des lignes de menu assez hautes pour le doigt ----------------------------- */
 @media (max-width:820px) and (max-height:700px){.titre{--rang:40px}}
+@media (max-width:365px) and (max-height:700px){.titre{padding-bottom:10px}}
 @media (max-width:365px){
   .fiche-serveur{font-size:20px}
   .fiche-serveur p b{white-space:nowrap}
@@ -892,6 +912,13 @@ html.js body[data-ecran="top"] .pied{display:none}
   .menu-bas a{font-size:15px}
 }
 @media (max-width:365px) and (max-height:600px){.titre .quoi{display:none}}
+/* iPhone SE dans Safari ou TikTok : tout le menu se voit ; le serveur tient sur une ligne, comme sur les pages */
+@media (max-width:820px) and (min-height:521px) and (max-height:600px){
+  body[data-ecran="top"]{--barre:66px}
+  .serveur .icone,.fiche-serveur,.serveur .choix{display:none}
+  .titre{padding-top:8px;padding-bottom:12px}.gauche{gap:4px}
+  .menu .on .fiche{display:flex;align-items:center;gap:14px;padding-top:0}.fiche p{flex:1}.voir{flex:none;margin-top:0;padding:0 16px}
+}
 
 /* --- l'historique : un bloc par jour, une phrase courte par nouveauté --------------------------------- */
 .nouveaute.jour ul{display:grid;gap:8px;margin:12px 0 0;padding:0;list-style:none;max-width:680px}
@@ -905,12 +932,12 @@ html.js body[data-ecran="top"] .pied{display:none}
   <!-- ====================================================================== L'ÉCRAN TITRE : le menu des jeux -->
   <section class="ecran titre on" id="top" data-ici="h-games" aria-label="Le menu">
     <div class="fonds" aria-hidden="true">
-      <picture><source media="(max-width:820px)" srcset="img/tel/ash.webp"><img class="fond on" data-fond="h-games" data-vie="img/vie/h-games.webp 1" loading="lazy" src="img/titre/ash.webp" srcset="img/titre/ash-1600.webp 1600w, img/titre/ash.webp 2200w" sizes="100vw" alt=""></picture>
+      <picture><source media="(max-width:820px)" srcset="img/tel/ash.webp"><img class="fond on" data-fond="h-games" data-vie="img/vie/h-games.webp 1" data-vie-tel="img/vie/h-games-tel.webp 1" loading="lazy" src="img/titre/ash.webp" srcset="img/titre/ash-1600.webp 1600w, img/titre/ash.webp 2200w" sizes="100vw" alt=""></picture>
       <picture><source media="(max-width:820px)" data-srcset="img/tel/brez.webp"><img class="fond" data-fond="brez-wars" data-vie="img/vie/brez-wars.webp .613" data-vie-tel="img/vie/brez-wars-tel.webp 1" data-src="img/titre/brez.webp" alt=""></picture>
       <picture><source media="(max-width:820px)" data-srcset="img/tel/flame.webp"><img class="fond" data-fond="capture-the-flame" data-vie="img/vie/capture-the-flame.webp 1" data-vie-tel="img/vie/capture-the-flame-tel.webp 1" data-src="img/flame.webp" alt=""></picture>
       <picture><source media="(max-width:820px)" data-srcset="img/tel/iles.webp"><img class="fond" data-fond="skyblock" data-vie="img/vie/skyblock.webp 1" data-vie-tel="img/vie/skyblock-tel.webp 1" data-src="img/iles.webp" alt=""></picture>
       <picture><source media="(max-width:820px)" data-srcset="img/tel/mini.webp"><img class="fond" data-fond="mini-jeux" data-vie="img/vie/mini-jeux.webp 1" data-vie-tel="img/vie/mini-jeux-tel.webp 1" data-src="img/titre/mini.webp" alt=""></picture>
-      <picture><source media="(max-width:820px)" data-srcset="img/tel/survie.webp"><img class="fond" data-fond="survie" data-vie="img/vie/survie.webp .567" data-vie-tel="img/vie/survie-tel.webp .567" data-src="img/jeu/survie.webp" alt=""></picture>
+      <picture><source media="(max-width:820px)" data-srcset="img/tel/survie.webp"><img class="fond" data-fond="survie" data-vie="img/vie/survie.webp .46" data-vie-tel="img/vie/survie-tel.webp .567" data-src="img/jeu/survie.webp" alt=""></picture>
     </div>
     <div class="gauche">
       <h1 class="titre-blocs" aria-label="Cendres MC"><span class="grand"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 912 237">
@@ -3092,7 +3119,7 @@ html.js body[data-ecran="top"] .pied{display:none}
         <li data-jeu="capture-the-flame"><a href="#capture-the-flame"><img class="px" src="img/icones/flamme.svg" width="64" height="64" alt=""><b>Capture the Flame</b></a>
           <div class="fiche"><p>Vole la Flamme de l'autre camp et ramène-la chez toi.</p><p class="qui">Seul avec des tributs, ou deux camps dès 2 joueurs</p><a class="voir" href="#capture-the-flame" tabindex="-1" aria-label="Voir le jeu : Capture the Flame">Voir le jeu</a></div></li>
         <li data-jeu="skyblock"><a href="#skyblock"><img class="px" src="img/objets/oak_sapling.png" width="64" height="64" alt=""><b>Skyblock</b><i class="compte" data-mode="iles" hidden></i></a>
-          <div class="fiche"><p>Une île rien qu'à toi, au-dessus du vide. Fais-la grandir.</p><p class="qui">Seul, ou jusqu'à 4 sur la même île</p><a class="voir" href="#skyblock" tabindex="-1" aria-label="Voir le jeu : Skyblock">Voir le jeu</a></div></li>
+          <div class="fiche"><p>Une île rien qu'à toi, au-dessus du vide. <span class="insec">Fais-la</span> grandir.</p><p class="qui">Seul, ou jusqu'à 4 sur la même île</p><a class="voir" href="#skyblock" tabindex="-1" aria-label="Voir le jeu : Skyblock">Voir le jeu</a></div></li>
         <li data-jeu="mini-jeux"><a href="#mini-jeux"><img class="px" src="img/icones/mini.svg" width="64" height="64" alt=""><b>Mini-jeux</b><i class="compte" data-mode="mini" hidden></i></a>
           <div class="fiche"><p>Des parties de quelques minutes, lancées en un clic.</p><p class="qui">Seul contre un tribut ou la montre, ou contre un ami</p><a class="voir" href="#mini-jeux" tabindex="-1" aria-label="Voir le jeu : Mini-jeux">Voir le jeu</a></div></li>
         <li data-jeu="survie"><a href="#survie"><img class="px" src="img/icones/survie.svg" width="64" height="64" alt=""><b>Survie</b><i class="compte" data-mode="survie" hidden></i></a>
@@ -3340,7 +3367,7 @@ html.js body[data-ecran="top"] .pied{display:none}
 
   <section class="ecran jeu" id="survie" data-graine="44" data-part=".68,.72" data-jusque=".62" aria-labelledby="t-survie" data-avant="mini-jeux" data-apres="h-games">
       <div class="affiche">
-        <div class="scene"><div class="lieu"><picture><source media="(max-width:820px)" srcset="img/tel/survie.webp" width="900" height="1600"><img width="2400" height="1440" loading="lazy" class="fond-jeu" src="img/jeu/survie.webp" alt="Le volcan de la survie au soleil couchant, vu du lac : une coulée de lave sur son flanc, son reflet dans l'eau et des cerisiers en fleurs sur la rive"></picture></div></div>
+        <div class="scene"><div class="lieu"><picture><source media="(max-width:820px)" srcset="img/tel/survie.webp" width="900" height="1600"><img width="2400" height="1440" loading="lazy" class="fond-jeu" src="img/jeu/survie.webp" alt="Le volcan de la survie au soleil couchant : des coulées de lave sur ses flancs, des cerisiers en fleurs à ses pieds"></picture></div></div>
         <div class="affiche-texte">
           <p class="genre">Toujours ouverte · <span>un monde qui reste</span></p>
           <h2 class="nom-jeu" id="t-survie" role="heading" aria-level="1" tabindex="-1">Survie</h2>
@@ -3379,6 +3406,8 @@ html.js body[data-ecran="top"] .pied{display:none}
           <details class="question"><summary>Peut-on me voler ?</summary><div class="reponse"><ul><li>Oui. Hors de la place du village, le combat et le pillage font partie du jeu.</li><li>Ton coffre de l'Ender est le seul endroit sûr : personne d'autre ne voit ce qu'il contient.</li><li>Cache ta base, éloigne-toi du village : la carte ci-dessus aide à choisir.</li></ul></div></details>
           <details class="question"><summary>À quoi servent mes minerais ?</summary><div class="reponse"><p>Sur la place du village, le <b>mineur</b> les achète bruts, à l'unité ou en blocs. Ne les fonds pas.</p><dl class="liste courte"><div><dt>Cuivre</dt><dd>1 pièce</dd></div><div><dt>Fer</dt><dd>8 pièces</dd></div><div><dt>Or</dt><dd>12 pièces</dd></div><div><dt>Diamant</dt><dd>20 pièces</dd></div><div><dt>Débris antiques</dt><dd>100 pièces</dd></div></dl><p>À côté, la <b>teinturière</b> vend des blocs de toutes les couleurs.</p><dl class="liste courte"><div><dt>64 terres cuites</dt><dd>200 pièces</dd></div><div><dt>64 bétons</dt><dd>300 pièces</dd></div><div><dt>64 terres cuites émaillées</dt><dd>400 pièces</dd></div><div><dt>16 grelampes</dt><dd>600 pièces</dd></div></dl><p>Tes pièces servent aussi sur ton île du Skyblock, et miner un minerai le débloque là-bas.</p></div></details>
           <details class="question"><summary>Où trouver les minerais ?</summary><div class="reponse"><p>Comme dans Minecraft. La hauteur, c'est le deuxième nombre de tes coordonnées : F3 sur PC, en haut à gauche sur téléphone.</p><dl class="liste courte"><div><dt>Charbon</dt><dd>dès la surface</dd></div><div><dt>Cuivre</dt><dd>hauteur 48</dd></div><div><dt>Fer</dt><dd>hauteur 16</dd></div><div><dt>Lapis</dt><dd>hauteur 0</dd></div><div><dt>Or</dt><dd>hauteur -16, ou Nether</dd></div><div><dt>Redstone, diamant</dt><dd>hauteur -58</dd></div></dl></div></details>
+          <details class="question"><summary>Que découvrir sur la carte ?</summary><div class="reponse"><ul><li>Le volcan et son lac, la grande fissure et ses cinq ponts, quatre villages.</li><li>Un manoir, deux temples, deux monuments sous la mer, des salles d'épreuves sous terre et des trésors enterrés.</li><li>Les cartographes des villages vendent des cartes qui mènent à certains de ces lieux.</li></ul></div></details>
+          <details class="question"><summary>Comment aller dans le Nether et dans l'End ?</summary><div class="reponse"><ul><li>Le Nether : un portail en obsidienne, comme dans Minecraft. Ta monture passe avec toi.</li><li>L'End : lance un œil de l'Ender (une perle de l'Ender et de la poudre de blaze). Il part vers le portail le plus proche, et s'enfonce dans le sol quand tu es au-dessus.</li><li>Garde jusqu'à 12 yeux pour ouvrir ce portail.</li></ul></div></details>
           <details class="question"><summary>Comment partir et revenir ?</summary><div class="reponse"><ul><li>Tape /hall, ou /ile pour aller droit sur ton île, et reste immobile 5 secondes, hors combat.</li><li>Pour revenir : le Menu, ou /survie. Tu retrouves ta place et tes affaires.</li><li>Ne te déconnecte pas en plein combat : dans les 15 secondes après un coup, tout tombe sur place.</li></ul></div></details>
         </div>
       </div>
@@ -3503,7 +3532,7 @@ html.js body[data-ecran="top"] .pied{display:none}
       <div class="nouveaute"><b>26 décembre</b><p>Capture the Flame : voler la Flamme te donne 4 cœurs dorés, et les tributs ne t'achèvent plus quand tu es à terre. Porte cassée, les défenseurs reviennent 6 secondes plus tard.</p></div>
       <div class="nouveaute"><b>25 décembre</b><p>Skyblock et survie sont reliés. Tes pièces et ton niveau de joueur servent aux deux, et deux marchands s'installent en survie. /ile et /survie mènent de l'un à l'autre.</p></div>
       <details class="histoire"><summary class="lien">Tout l'historique</summary>
-        <div class="nouveaute jour"><b>26 décembre</b><ul><li>H Games : l'armure prise dans un coffre s'enfile toute seule, si la place est libre.</li><li>Un point marqué, un feu éteint, une finale : les grands moments s'affichent en grand.</li><li>H Games : le jeu te prévient avant de montrer à tous que tu campes.</li><li>Quand tu tombes, l'écran dit qui t'a battu.</li><li>Skyblock : à plusieurs, chacun met ses pièces pour agrandir l'île.</li><li>Survie : ta monture passe les portails du Nether avec toi, et t'attend là où tu as quitté le jeu.</li><li>Survie : après une mort, l'écran te guide jusqu'à tes affaires.</li><li>Survie : si tu es seul, ta première journée commence le matin. La nuit passe dès que la moitié des joueurs sont au lit.</li><li>Brez Wars et Capture the Flame : un adversaire battu se voit et s'entend tout de suite.</li><li>Skyblock : quand tu rejoins un ami, tu arrives à côté de lui.</li><li>Skyblock : tu arrives face à ton coffre, sous un ciel dégagé.</li><li>Le Guide s'ouvre à la page du jeu où tu es.</li></ul></div>
+        <div class="nouveaute jour"><b>26 décembre</b><ul><li>H Games : l'armure prise dans un coffre s'enfile toute seule, si la place est libre.</li><li>Un point marqué, un feu éteint, une finale : les grands moments s'affichent en grand.</li><li>H Games : le jeu te prévient avant de montrer à tous que tu campes.</li><li>Quand tu tombes, l'écran dit qui t'a battu.</li><li>Skyblock : à plusieurs, chacun met ses pièces pour agrandir l'île.</li><li>Survie : ta monture passe les portails du Nether avec toi, et t'attend là où tu as quitté le jeu.</li><li>Survie : après une mort, l'écran te guide jusqu'à tes affaires.</li><li>Survie : l'œil de l'Ender part vers le portail de l'End, et les cartes des cartographes mènent à de vrais lieux.</li><li>Survie : si tu es seul, ta première journée commence le matin. La nuit passe dès que la moitié des joueurs sont au lit.</li><li>Brez Wars et Capture the Flame : un adversaire battu se voit et s'entend tout de suite.</li><li>Skyblock : quand tu rejoins un ami, tu arrives à côté de lui.</li><li>Skyblock : tu arrives face à ton coffre, sous un ciel dégagé.</li><li>Les voyages se font dans un fondu au noir : tu n'arrives plus dans le vide, et la carte s'affiche plus vite.</li><li>Un ciel de crépuscule au-dessus du hall et des salles d'attente, sur Java.</li><li>Le Guide s'ouvre à la page du jeu où tu es.</li></ul></div>
         <div class="nouveaute jour"><b>25 décembre</b><ul><li>De nouveaux noms : Ash Games devient H Games, Flame Raid devient Capture the Flame, Torch Run devient Push the Fire.</li><li>H Games : les huit grands lieux sont redessinés, de la forge à la tour du mage.</li><li>Les tributs jouent avec les mêmes moyens que toi : ils mangent pour se soigner, rament en mer et ouvrent les coffres.</li><li>Le hall et les salles d'attente sont refaits : une fissure de braise part de tes pieds et mène à chaque jeu.</li><li>Des menus plus simples, les mêmes sur Java et Bedrock, et un guide d'une page par jeu.</li><li>Mini-jeux : des records personnels, et la revanche en un clic.</li><li>Plus de cent petits bugs corrigés dans tous les jeux.</li></ul></div>
         <div class="nouveaute jour"><b>24 décembre</b><ul><li>Brez Wars refait : jusqu'à quatre équipes de 4, une mission pour chaque tribut, une mine et deux villageois dans ton camp.</li><li>Skyblock : le niveau de ton île, son classement, son propre Nether, et neuf premiers pas pour débuter.</li><li>Capture the Flame : une vallée entre de vraies montagnes, et des attaquants qui partent ensemble.</li><li>Toutes les cartes des mini-jeux sont refaites.</li><li>Ce site : il se parcourt comme le menu d'un jeu.</li></ul></div>
         <div class="nouveaute jour"><b>23 décembre</b><ul><li>Skyblock : les pièces, les marchands de la Place des îles, et ton île qui s'agrandit jusqu'à 64 × 64.</li></ul></div>
@@ -3542,8 +3571,12 @@ html.js body[data-ecran="top"] .pied{display:none}
   <!-- ====================================================================== QUESTIONS -->
   <section class="ecran" id="questions" aria-labelledby="t-questions">
     <div class="page">
-    <div class="tete"><h2 id="t-questions" role="heading" aria-level="1" tabindex="-1">Questions</h2><p>Une autre question ? Pose-la sur le <a class="lien" href="https://discord.gg/XNAFCwQxMy">Discord</a>.</p></div>
-    <div class="questions">
+    <div class="tete"><h2 id="t-questions" role="heading" aria-level="1" tabindex="-1">Questions</h2>
+      <div class="chercher"><label class="vh" for="cherche">Chercher dans toutes les réponses du site</label><div class="loupe"><img class="px" src="img/objets/spyglass.png" width="32" height="32" alt=""><input type="search" id="cherche" placeholder="Cherche : kit, pièces, Nether…" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"></div>
+      <p>Pas de réponse ici ? Pose ta question sur le <a class="lien" href="https://discord.gg/XNAFCwQxMy">Discord</a>.</p></div></div>
+    <p class="trouve" id="trouve" role="status"></p>
+    <div class="questions" id="trouvees" hidden></div>
+    <div class="questions" id="generales">
       <details class="question" open><summary>C'est ma première fois, par quel jeu commencer ?</summary><div class="reponse"><ul><li>Par un mini-jeu, ou par les H Games en Facile avec le kit Guerrier.</li><li>Tu arrives dans le hall. Une petite visite te le montre : bouge pour la couper.</li><li>Devant toi, les trois grands jeux : H Games, Brez Wars et Capture the Flame. Derrière le grand arbre, le Village mène au Skyblock, à la survie et aux mini-jeux.</li><li>Entre dans un portail, ou choisis dans le Menu (la boussole, dernière case).</li><li>Dans la salle d'attente, clique sur Prêt. Même seul, la partie démarre.</li><li>Dans le Menu, « Guide et réglages » explique chaque jeu en une page.</li></ul></div></details>
       <details class="question"><summary>Comment jouer avec un ami ?</summary><div class="reponse"><ul><li>PC, téléphone ou tablette, vous jouez ensemble, sur Java comme sur Bedrock.</li><li>Entrez dans la même salle, puis mettez-vous ensemble avant de cliquer sur Prêt.</li><li>H Games : prends l'objet Équipe, ou tape /duo et son pseudo.</li><li>Brez Wars et Capture the Flame : choisissez la même couleur.</li><li>Skyblock : dans le menu de ton île, « Amis et visites ».</li><li>Pour vous affronter : /duel.</li></ul></div></details>
       <details class="question"><summary>À quoi servent les pièces ?</summary><div class="reponse"><ul><li>À agrandir ton île et à acheter aux marchands du Skyblock. En survie, elles paient des blocs de couleur.</li><li>Tu en gagnes en vendant tes récoltes sur ton île, tes minerais en survie, et en réussissant des défis.</li><li>Elles ne s'achètent pas, et ne donnent aucun avantage dans les autres jeux.</li></ul></div></details>
@@ -3688,7 +3721,8 @@ globalThis.Veine = function ({ large, haut, coupe = .62, pente = -.055, ampleur 
 };
 /* L'image de l'écran titre vit : l'eau avance, la lave respire, les fleurs et les arbres se balancent.
    Un masque dit où : rouge = lave, vert = ce qui se balance (0 au pied, 1 en haut des plantes proches), bleu = eau.
-   Vivant(toile, image, masque, horizon) rend peindre(secondes, force) ; force 0 = l'image exacte. */
+   Vivant(toile, forcer) rend { poser(image, masque, horizon), peindre(secondes, force) } ; force 0 = l'image exacte.
+   Sans vraie carte graphique, il ne rend rien (sauf « forcer ») : l'ordinateur calculerait chaque point à la main. */
 const Vivant = (() => {
   const SOMMET = 'attribute vec2 p;varying vec2 v;void main(){v=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,0.,1.);}';
   const FRAG = `precision highp float;varying vec2 v;uniform sampler2D im,ma;uniform float t,h,f;uniform vec2 px;
@@ -3718,24 +3752,29 @@ void main(){
     if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s));
     return s;
   }
-  function texture(gl, unite, image) {
-    gl.activeTexture(gl.TEXTURE0 + unite); gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
-    for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v);
-    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, image);
-  }
-  return function (toile, image, masque, horizon) {
-    const gl = toile.getContext('webgl', {alpha: false, antialias: false, depth: false, stencil: false, powerPreference: 'low-power'});
+  return function (toile, forcer) {
+    const gl = toile.getContext('webgl', {alpha: false, antialias: false, depth: false, stencil: false, powerPreference: 'low-power', failIfMajorPerformanceCaveat: !forcer});
     if (!gl) return null;
+    const carte = gl.getExtension('WEBGL_debug_renderer_info');
+    if (!forcer && carte && /swiftshader|llvmpipe|software|basic render/i.test(gl.getParameter(carte.UNMASKED_RENDERER_WEBGL))) return null;
     const p = gl.createProgram();
     gl.attachShader(p, shader(gl, gl.VERTEX_SHADER, SOMMET)); gl.attachShader(p, shader(gl, gl.FRAGMENT_SHADER, FRAG)); gl.linkProgram(p); gl.useProgram(p);
     gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
-    const l = gl.getAttribLocation(p, 'p'), u = n => gl.getUniformLocation(p, n), pas = toile.width > toile.height ? 1440 : 620;
+    const l = gl.getAttribLocation(p, 'p'), [im, ma, h, px, t, f] = ['im', 'ma', 'h', 'px', 't', 'f'].map(n => gl.getUniformLocation(p, n));
     gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, 2, gl.FLOAT, false, 0, 0);
-    texture(gl, 0, image); texture(gl, 1, masque);
-    gl.uniform1i(u('im'), 0); gl.uniform1i(u('ma'), 1); gl.uniform1f(u('h'), horizon); gl.uniform2f(u('px'), 1 / pas, toile.width / toile.height / pas);
-    gl.viewport(0, 0, toile.width, toile.height);
-    const t = u('t'), f = u('f');
-    return (secondes, force) => { gl.uniform1f(t, secondes); gl.uniform1f(f, force); gl.drawArrays(gl.TRIANGLES, 0, 3); };
+    for (const unite of [0, 1]) {
+      gl.activeTexture(gl.TEXTURE0 + unite); gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
+      for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v);
+    }
+    gl.uniform1i(im, 0); gl.uniform1i(ma, 1);
+    return {
+      poser(image, masque, horizon) {
+        const L = toile.width, H = toile.height, pas = L > H ? 1440 : 620;
+        [image, masque].forEach((x, unite) => { gl.activeTexture(gl.TEXTURE0 + unite); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, x); });
+        gl.uniform1f(h, horizon); gl.uniform2f(px, 1 / pas, L / H / pas); gl.viewport(0, 0, L, H);
+      },
+      peindre(secondes, force) { gl.uniform1f(t, secondes); gl.uniform1f(f, force); gl.drawArrays(gl.TRIANGLES, 0, 3); }
+    };
   };
 })();
 {
@@ -3902,56 +3941,80 @@ void main(){
   }
   addEventListener('load', () => setTimeout(avancerFonds, 600));
 
-  // l'image du menu vit (vivant.js) : l'eau avance, la lave respire, les plantes se balancent ; des braises montent de la fissure.
-  // En essai : seulement avec « ?vivant » dans l'adresse. Jamais avec « moins d'animations » ni pour qui économise ses données.
-  const vivant = !reduit && !reseau.saveData && typeof Vivant === 'function' && /[?&]vivant\b/.test(location.search);
-  const vie = {actif: null, trame: 0, avant: 0};
-  function dormir() { vie.actif = null; cancelAnimationFrame(vie.trame); }
+  // l'image du menu vit (vivant.js ; choix de Simon, 26/12) : l'eau avance, la lave respire, les plantes se balancent, des braises montent de la fissure.
+  // Une seule toile, posée sur l'image choisie. Rien ne bouge avec « moins d'animations », pour qui économise ses données,
+  // ni sans vraie carte graphique, ni sur un appareil trop lent (on le mesure, et on n'essaie plus de la journée) : l'image reste, fixe.
+  // « ?vivant » dans l'adresse enlève ces deux dernières protections : pour les contrôles et les captures.
+  const forcer = /[?&]vivant\b/.test(location.search), FIXE = 'cendres-hg-fixe', aujourdhui = new Date().toDateString();
+  const vie = {oui: !reduit && !reseau.saveData && typeof Vivant === 'function' && (forcer || memo.lire(FIXE) !== aujourdhui), appel: 0, trame: 0, avant: 0, repos: 0};
+  function dormir() { vie.appel++; cancelAnimationFrame(vie.trame); }
+  function renoncer(noter) {
+    dormir(); vie.oui = false;
+    if (noter) memo.ecrire(FIXE, aujourdhui);
+    racine.classList.remove('vit');
+    if (vie.toile) vie.toile.classList.remove('on');
+    setTimeout(() => { for (const e of [vie.toile, vie.braises]) if (e) e.remove(); }, 1500);
+  }
   async function eveiller(img) {
-    if (!vivant) return;
+    if (!vie.oui) return;
     dormir();
-    const fonds = $('.fonds');
-    for (const t of $$('.vivant', fonds)) if (t._img !== img) { t.classList.remove('on'); setTimeout(() => t.remove(), 700); }   // elle s'efface sur la nouvelle image
-    const dit = img && img.dataset[petit.matches ? 'vieTel' : 'vie'];
-    if (!dit || ouvert !== 'top') return;
-    const sienne = () => $$('.vivant', fonds).find(t => t._img === img);
-    let toile = sienne();
-    if (!toile) {
+    const appel = vie.appel, dit = img && img.dataset[petit.matches ? 'vieTel' : 'vie'], meme = vie.cle && vie.cle === (dit && img.currentSrc);
+    if (vie.toile && !meme) vie.toile.classList.remove('on');     // l'ancienne s'efface sur la nouvelle image
+    if (!img || ouvert !== 'top') return;
+    if (!vie.toile) {
+      vie.toile = document.createElement('canvas');
+      vie.toile.className = 'vivant'; vie.toile.setAttribute('aria-hidden', 'true');
+      vie.toile.addEventListener('webglcontextlost', () => renoncer());
+      try { vie.peintre = Vivant(vie.toile, forcer); } catch (e) {}
+      if (!vie.peintre) { renoncer(); return; }
+      $('.fonds').append(vie.toile);
+    }
+    if (dit && !meme) {
       const [adresse, horizon] = dit.split(' '), masque = new Image();
       masque.src = adresse;
-      try { await Promise.all([img.decode(), masque.decode()]); } catch (e) { return; }
-      if (!img.classList.contains('on') || ouvert !== 'top' || sienne()) return;
-      const L = img.naturalWidth, H = img.naturalHeight, k = Math.min(1, Math.max(img.clientWidth / L, img.clientHeight / H) * Math.min(devicePixelRatio || 1, 2));
-      toile = document.createElement('canvas');
-      toile.className = 'vivant'; toile.setAttribute('aria-hidden', 'true'); toile._img = img;
-      toile.width = Math.round(L * k); toile.height = Math.round(H * k);
-      toile.style.objectPosition = getComputedStyle(img).objectPosition;
-      try { toile._peindre = Vivant(toile, img, masque, +horizon); } catch (e) { toile._peindre = null; }
-      if (!toile._peindre) return;
-      toile.addEventListener('webglcontextlost', () => { dormir(); toile.remove(); });
-      fonds.append(toile);
+      try { await Promise.all([img.decode(), masque.decode(), new Promise(r => setTimeout(r, vie.cle ? 600 : 0))]); } catch (e) { return; }
+      if (appel !== vie.appel) return;
+      const L = img.naturalWidth, H = img.naturalHeight, k = Math.min(1, Math.max(img.clientWidth / L, img.clientHeight / H) * Math.min(1.25 * (devicePixelRatio || 1), 2)), large = Math.round(L * k), haut = Math.round(H * k);
+      // l'image est relue et mise à la taille à côté, sans bloquer la page ; si le navigateur ne sait pas, la carte graphique s'en charge
+      let nette = img;
+      try { nette = await createImageBitmap(await (await fetch(img.currentSrc, {cache: 'force-cache'})).blob(), {resizeWidth: large, resizeHeight: haut, resizeQuality: 'high'}); } catch (e) {}
+      if (appel !== vie.appel) return;
+      vie.toile.width = large; vie.toile.height = haut;
+      try { vie.peintre.poser(nette, masque, +horizon); } catch (e) { renoncer(); return; }
+      if (nette.close) nette.close();
+      vie.cle = img.currentSrc;
+      vie.toile.dataset.fond = img.dataset.fond;                 // même cadrage que l'image, règles du jeu comprises
+      vie.toile.style.objectPosition = getComputedStyle(img).objectPosition;
     }
+    racine.classList.add('vit');
+    if (!dit) return;                                            // une image sans masque reste fixe, les braises montent quand même
     // elle part de l'image exacte, posée au même endroit : on ne voit pas le passage de l'une à l'autre
-    toile._peindre(0, 0); toile.classList.add('on'); toile._debut = 0;
-    const a = img.getAnimations()[0], b = toile.getAnimations()[0];
+    vie.peintre.peindre(0, 0); vie.toile.classList.add('on');
+    const a = img.getAnimations()[0], b = vie.toile.getAnimations()[0];
     if (a && b) b.currentTime = a.currentTime;
-    vie.actif = toile;
+    vie.debut = vie.mesure = vie.lentes = vie.repos = 0;
     vie.trame = requestAnimationFrame(animer);
   }
   function animer(ms) {
-    const t = vie.actif;
-    if (!t) return;
     vie.trame = requestAnimationFrame(animer);
+    // la cadence, par tranches d'une seconde et demie : deux de suite sous 24 images par seconde, et on renonce pour la journée
+    if (!vie.mesure || ms - vie.vu > 500) { vie.mesure = ms; vie.images = 0; }
+    vie.vu = ms; vie.images++;
+    if (ms - vie.mesure > 1500) {
+      vie.lentes = vie.images * 1000 / (ms - vie.mesure) < 24 ? vie.lentes + 1 : 0; vie.mesure = 0;
+      if (vie.lentes > 1 && !forcer) { renoncer(true); return; }
+    }
     if (ms - vie.avant < 30) return;                             // 30 images par seconde suffisent, et le téléphone ne chauffe pas
     vie.avant = ms;
-    if (!t._debut) t._debut = ms;
-    const s = (ms - t._debut) / 1000;
-    t._peindre(s, Math.min(1, s / 1.4));
+    if (!vie.debut) vie.debut = ms;
+    const s = (ms - vie.debut) / 1000, fin = vie.repos ? Math.max(0, 1 - (ms - vie.repos) / 2000) : 1;
+    vie.peintre.peindre(s, Math.min(1, s / 1.4) * fin);
+    if (!fin) cancelAnimationFrame(vie.trame);                   // au repos : l'image exacte, et plus aucun calcul
   }
-  if (vivant) {
+  if (vie.oui) {
     let graine = 7;
     const hasard = (a, b) => { graine = graine * 16807 % 2147483647; return a + (b - a) * graine / 2147483647; };
-    const boite = document.createElement('div'), n = petit.matches ? 22 : 48, teintes = ['#FBE08A', '#F2B33D', '#FF7A3D', '#FF7A3D', '#E2522B'];
+    const boite = vie.braises = document.createElement('div'), n = petit.matches ? 22 : 48, teintes = ['#FBE08A', '#F2B33D', '#FF7A3D', '#FF7A3D', '#E2522B'];
     boite.className = 'braises'; boite.setAttribute('aria-hidden', 'true');
     for (let i = 0; i < n; i++) {
       const haute = i % 5 < 2, t = haute ? hasard(8, 15) : hasard(3.5, 7), e = document.createElement('i');   // deux sur cinq montent haut, les autres s'éteignent près de la fissure
@@ -3960,8 +4023,20 @@ void main(){
       boite.append(e);
     }
     $('.fonds').after(boite);
-    addEventListener('load', () => setTimeout(() => eveiller($('.fond.on')), 300));
+    // elle s'éveille une fois la page prête ; et chaque fois que son image change (téléphone tourné, fenêtre rétrécie)
+    let prete = false;
+    addEventListener('load', () => setTimeout(() => { prete = true; eveiller($('.fond.on')); }, 300));
+    $('.fonds').addEventListener('load', e => { if (prete && e.target.matches('.fond.on')) eveiller(e.target); }, true);
   }
+  // une minute et demie sans un geste : l'écran titre se repose (un onglet oublié ne fait pas tourner la machine) ; le moindre geste le réveille
+  let sieste = 0;
+  function geste() {
+    clearTimeout(sieste);
+    sieste = setTimeout(() => { vie.repos = performance.now(); racine.classList.add('repos'); }, 90000);
+    if (racine.classList.contains('repos')) { racine.classList.remove('repos'); if (ouvert === 'top') eveiller($('.fond.on')); }
+  }
+  for (const n of ['pointermove', 'pointerdown', 'touchstart', 'keydown', 'wheel', 'scroll']) addEventListener(n, geste, {passive: true});
+  geste();
   rangs.forEach((li, i) => {
     const a = liens[i], id = li.dataset.jeu;
     a.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse' && !petit.matches) choisirJeu(id); });
@@ -4083,7 +4158,7 @@ void main(){
       const h = $('h2', ecran);
       document.title = id === 'top' ? 'Cendres MC, serveur Minecraft gratuit, Java et Bedrock' : (jeu ? nomDe(id) : h.textContent) + ' · Cendres MC';
       scrollTo({top: 0, behavior: 'instant'});
-      if (cible && cible !== ecran) { if (cible.tagName === 'DETAILS') montrer(cible); cible.scrollIntoView({block: 'center', behavior: 'instant'}); }
+      if (cible && cible !== ecran) { if (cible.tagName === 'DETAILS') { viderRecherche(); montrer(cible); } cible.scrollIntoView({block: 'center', behavior: 'instant'}); }
       if (id === 'survie') chargerCarte();
       if (id === 'top') { setTimeout(avancerFonds, 600); eveiller($('.fond.on')); } else dormir();
       if (jeu) fendre(ecran, debut);
@@ -4156,6 +4231,7 @@ void main(){
     requestAnimationFrame(lireManette);
     const m = [...navigator.getGamepads()].find(Boolean);
     if (!m || !document.hasFocus()) return;
+    if (m.buttons.some(x => x.pressed) || m.axes.some(x => Math.abs(x) > .3)) geste();
     const b = i => !!(m.buttons[i] && m.buttons[i].pressed), y = m.axes[1] || 0;
     const neuf = (nom, v) => { const oui = v && !appuis[nom]; appuis[nom] = v; return oui; };
     const sens = b(13) || y > 0.6 ? 1 : b(12) || y < -0.6 ? -1 : 0;
@@ -4250,8 +4326,9 @@ void main(){
   }
   const ranger = () => listes.forEach(q => {
     q.classList.toggle('cote', large.matches);
-    const ouvertes = $$('.question[open]', q);
-    if (large.matches) montrer(ouvertes.find(d => d.id && '#' + d.id === location.hash) || ouvertes[0] || $('.question', q));
+    const ouvertes = $$('.question[open]', q), premiere = $('.question', q);
+    if (!premiere) return;                                       // la recherche, tant qu'elle est vide
+    if (large.matches) montrer(ouvertes.find(d => d.id && '#' + d.id === location.hash) || ouvertes[0] || premiere);
     else { q.style.minHeight = ''; if (q.closest('.savoir')) $$('.question', q).forEach(d => { d.open = false; }); }
   });
   ranger();
@@ -4262,6 +4339,62 @@ void main(){
       if (s && q.classList.contains('cote')) { e.preventDefault(); montrer(s.parentElement); }
     });
     new ResizeObserver(() => caler(q)).observe(q);               // la page s'affiche, ou la fenêtre change de largeur
+  });
+
+  // ---------------------------------------------------------------- chercher un mot dans toutes les réponses du site, tous jeux confondus
+  const recherche = $('#cherche'), trouvees = $('#trouvees'), generales = $('#generales'), trouve = $('#trouve');
+  const plat = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9/]/g, ' ');   // une lettre pour une lettre
+  const VIDES = new Set('le la les un une des du de et ou au aux en dans sur pour par avec que qui quoi quel quelle quels quelles comment combien est suis sont ce ca je tu on il elle mon ma mes ton ta tes son sa ses se me te ne pas y avoir faire fait peut peux dois faut'.split(' '));
+  const PAREILS = {argent: 'piece', monnaie: 'piece', sous: 'piece', copain: 'ami', copine: 'ami', pote: 'ami', mort: 'meur', mourir: 'meur', mourant: 'meur', tuer: 'elimin', mob: 'monstre', ordi: 'pc', mobile: 'telephone', portable: 'telephone', ipad: 'tablette', xbox: 'console', ps4: 'console', ps5: 'console', playstation: 'console', nintendo: 'console', hub: 'hall', lobby: 'hall', spawn: 'hall', triche: 'mod', cheat: 'mod', prix: 'coute', payer: 'gratuit', payant: 'gratuit', connecter: 'adresse', connexion: 'adresse', ip: 'adresse', robot: 'tribut'};
+  const racineDe = m => { const s = m.length > 3 ? m.replace(/[sx]$/, '') : m; return [...new Set([s, PAREILS[m] || PAREILS[s] || s])]; };
+  let fiches = null;
+  function indexer() {
+    return fiches || (fiches = $$('.question').filter(d => !trouvees.contains(d)).map(d => {
+      const e = d.closest('.ecran'), jeu = !!e.dataset.apres;
+      return {d, jeu: jeu && e.id, ou: jeu ? nomDe(e.id) : e.id === 'rejoindre' ? 'Rejoindre, ' + (d.classList.contains('pour-j') ? 'PC' : 'téléphone') : 'Le serveur',
+        titre: ' ' + plat($('summary', d).textContent + ' ' + (jeu ? nomDe(e.id) : '')), texte: ' ' + plat($('.reponse', d).textContent)};
+    }));
+  }
+  function surligner(el, debuts) {                               // les mots cherchés, en doré dans la réponse
+    const marche = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), noeuds = [];
+    while (marche.nextNode()) noeuds.push(marche.currentNode);
+    for (const n of noeuds) {
+      const t = n.data, p = ' ' + plat(t), coupes = [];
+      if (p.length !== t.length + 1) continue;
+      for (const m of debuts) for (let i = p.indexOf(' ' + m); i >= 0; i = p.indexOf(' ' + m, i + 1)) { let j = i + 1 + m.length; while (/[a-z0-9]/.test(p[j] || '')) j++; coupes.push([i, j - 1]); }
+      if (!coupes.length) continue;
+      const bout = document.createDocumentFragment(); let k = 0;
+      for (const [a, b] of coupes.sort((x, y) => x[0] - y[0])) { if (a < k) continue; const s = document.createElement('mark'); s.textContent = t.slice(a, b); bout.append(t.slice(k, a), s); k = b; }
+      bout.append(t.slice(k)); n.replaceWith(bout);
+    }
+  }
+  function chercher() {
+    const dit = recherche.value.trim(), mots = plat(dit).split(/\s+/).filter(m => m.length > 1), utiles = mots.filter(m => !VIDES.has(m)), cles = (utiles.length ? utiles : mots).map(racineDe);
+    generales.hidden = cles.length > 0; trouvees.hidden = !cles.length;
+    trouvees.replaceChildren(); trouve.textContent = '';
+    if (!cles.length) return;
+    const notes = indexer().map((f, rang) => {
+      let n = 0, note = 0;
+      for (const c of cles) { const t = c.some(m => f.titre.includes(' ' + m)), r = c.some(m => f.texte.includes(' ' + m)); if (t || r) n++; note += (t ? 3 : 0) + (r ? 1 : 0); }
+      return {f, n, note, rang};
+    });
+    const plein = Math.max(...notes.map(x => x.n)), l = plein ? notes.filter(x => x.n === plein).sort((a, b) => b.note - a.note || a.rang - b.rang).slice(0, 8) : [];
+    trouve.textContent = fr(l.length ? l.length + (l.length > 1 ? ' réponses' : ' réponse') : 'Rien sur « ' + dit + ' ». Essaie un autre mot.');
+    for (const {f} of l) {
+      const d = document.createElement('details'), s = document.createElement('summary'), q = document.createElement('span'), ou = document.createElement('i'), r = $('.reponse', f.d).cloneNode(true);
+      d.className = 'question'; ou.className = 'd-ou'; ou.textContent = f.ou;
+      q.textContent = $('summary', f.d).textContent; surligner(q, cles.flat()); q.prepend(ou); s.append(q); surligner(r, cles.flat());
+      if (f.jeu) { const p = document.createElement('p'), a = document.createElement('a'); a.className = 'lien'; a.href = '#' + f.jeu; a.textContent = 'Voir ' + f.ou; p.append(a); r.append(p); }
+      d.append(s, r); trouvees.append(d);
+    }
+    if (l.length && (large.matches || l.length === 1)) montrer(trouvees.firstElementChild);
+    else trouvees.style.minHeight = '';
+  }
+  function viderRecherche() { const c = $('#cherche'); if (c.value) { c.value = ''; chercher(); } }     // appelée aussi à l'arrivée par un lien (#regles)
+  recherche.addEventListener('input', chercher);
+  recherche.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && recherche.value) { e.preventDefault(); viderRecherche(); }
+    else if (e.key === 'Enter') { const s = $('summary', trouvees); if (large.matches && s) s.focus(); else recherche.blur(); }   // sur téléphone, le clavier se range
   });
 
   // ---------------------------------------------------------------- en grand : les images du jeu, la carte
