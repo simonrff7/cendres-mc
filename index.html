@@ -513,7 +513,8 @@ body.en-jeu .serveur .fissure{display:none}
 .pitch b{color:#fff;font-weight:700}
 .affiche-texte .faits{grid-column:1/-1;margin-top:6px;padding-top:16px}
 .affiche-texte .direct{display:flex;grid-column:2;grid-row:1;margin:0}
-.affiche-texte .direct[hidden]{display:none}
+.affiche-texte .direct:empty{display:none}
+html.js .affiche-texte .direct:empty{display:flex;visibility:hidden;min-height:24px;min-height:1lh} /* sa place est gardée : le nombre de joueurs arrive après la page, sans pousser le titre */
 .page h3{font:400 34px/1.05 var(--titre);text-transform:uppercase;letter-spacing:.01em}
 .page .etapes h3{font:700 22px/1.25 var(--texte);text-transform:none;letter-spacing:0}
 .vues-liste{margin-top:20px}
@@ -2989,7 +2990,7 @@ html.js body[data-ecran="top"] .pied{display:none}
           <p class="genre">Grand jeu · <span>façon Hunger Games</span></p>
           <h2 class="nom-jeu" id="t-h-games" role="heading" aria-level="1" tabindex="-1">H Games</h2>
           <p class="pitch">Un terrain, des coffres, une zone de cendres qui avance. <b>Le dernier en vie gagne.</b></p>
-          <p class="direct" data-mode-texte="ash" hidden></p>
+          <p class="direct" data-mode-texte="ash"></p>
           <ul class="faits">
             <li><img class="px" src="img/tetes/skeleton.webp" alt=""><span><b>Seul</b>contre des tributs, joués par le serveur</span></li>
             <li><img class="px" src="img/objets/lead.png" alt=""><span><b>À plusieurs</b>chacun pour soi ou en équipe, jusqu'à 4</span></li>
@@ -3037,7 +3038,7 @@ html.js body[data-ecran="top"] .pied{display:none}
           <p class="genre">Grand jeu · <span>en équipe</span></p>
           <h2 class="nom-jeu" id="t-brez-wars" role="heading" aria-level="1" tabindex="-1">Brez Wars</h2>
           <p class="pitch">Protège le feu de ton équipe, éteins celui des autres. <b>Tant que le tien brûle, tu reviens après chaque mort.</b></p>
-          <p class="direct" data-mode-texte="brez" hidden></p>
+          <p class="direct" data-mode-texte="brez"></p>
           <ul class="faits">
             <li><img class="px" src="img/tetes/skeleton.webp" alt=""><span><b>Seul</b>avec une équipe de tributs</span></li>
             <li><img class="px" src="img/objets/lead.png" alt=""><span><b>À plusieurs</b>du 1 contre 1 à quatre équipes de 4</span></li>
@@ -3179,7 +3180,7 @@ html.js body[data-ecran="top"] .pied{display:none}
           <p class="genre">En bonus · <span>quelques minutes</span></p>
           <h2 class="nom-jeu" id="t-mini-jeux" role="heading" aria-level="1" tabindex="-1">Mini-jeux</h2>
           <p class="pitch">Dans le hall, passe par le Village, derrière le grand arbre : <b>tout se lance en un clic.</b></p>
-          <p class="direct" data-mode-texte="mini" hidden></p>
+          <p class="direct" data-mode-texte="mini"></p>
           <ul class="faits">
             <li><img class="px" src="img/tetes/skeleton.webp" alt=""><span><b>Seul</b>contre un tribut ou la montre</span></li>
             <li><img class="px" src="img/objets/lead.png" alt=""><span><b>À plusieurs</b>défie un ami</span></li>
@@ -3221,7 +3222,7 @@ html.js body[data-ecran="top"] .pied{display:none}
           <p class="genre">Toujours ouverte · <span>un monde qui reste</span></p>
           <h2 class="nom-jeu" id="t-survie" role="heading" aria-level="1" tabindex="-1">Survie</h2>
           <p class="pitch">Une immense carte, ouverte jour et nuit, presque sans règle. <b>Ce que tu construis est encore là demain.</b></p>
-          <p class="direct" data-mode-texte="survie" hidden></p>
+          <p class="direct" data-mode-texte="survie"></p>
           <ul class="faits">
             <li><img class="px" src="img/objets/campfire.png" alt=""><span><b>Camp d'arrivée</b>personne ne peut t'y attaquer</span></li>
             <li><img class="px" src="img/objets/iron_sword.png" alt=""><span><b>Ailleurs</b>combats permis partout</span></li>
