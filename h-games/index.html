@@ -771,7 +771,8 @@ html.js body[data-ecran="top"] .pied{display:none}
   .menu-bas li:last-child{position:absolute;right:20px;top:20px}
   .menu li>a,.menu-bas a{text-shadow:0 1px 3px rgba(14,12,11,.7),0 0 16px rgba(14,12,11,.6)}
   .legal{display:none}
-  .quoi{font-size:18px;max-width:270px;text-shadow:0 1px 10px rgba(14,12,11,.75)}
+  .quoi{font-size:18px;max-width:270px}
+  .quoi,.menu-bas li:last-child a{text-shadow:0 0 2px rgba(14,12,11,.95),0 1px 3px rgba(14,12,11,.9),0 0 12px rgba(14,12,11,.85),0 0 28px rgba(14,12,11,.65)}
   .fissure{height:22px}
   .serveur{flex-wrap:wrap;align-content:center;gap:8px 12px}
   .serveur .fissure{top:-11px}
@@ -3349,7 +3350,7 @@ html.js .theme+.theme{margin-top:0}
         <div class="vues-liste" tabindex="0" role="group" aria-label="Les vues en jeu">
           <figure><picture><source type="image/avif" srcset="img/avif/jeu/ile-depart-640.avif 640w, img/avif/jeu/ile-depart-1020.avif 1020w, img/avif/jeu/ile-depart-1280.avif 1280w" sizes="(max-width:760px) 76vw, 30vw"><img src="img/jeu/ile-depart.webp" srcset="img/petit/jeu/ile-depart.webp 1020w, img/jeu/ile-depart.webp 1600w" sizes="(max-width:760px) 76vw, 30vw" width="1600" height="1000" loading="lazy" alt="Une île de départ flottant dans le ciel : de l'herbe, deux arbres, un coffre, et un cadre de verre bleu tout autour" style="background-image:linear-gradient(#d7a8af,#ae8660,#a8824b,#ba8c5a,#e2b075)"></picture><figcaption><b>Au départ</b><span>Un bout d'herbe, deux arbres, un coffre. Le verre bleu montre ta limite.</span></figcaption></figure>
           <figure><picture><source type="image/avif" srcset="img/avif/jeu/ile-grande-640.avif 640w, img/avif/jeu/ile-grande-1020.avif 1020w, img/avif/jeu/ile-grande-1280.avif 1280w" sizes="(max-width:760px) 76vw, 30vw"><img src="img/jeu/ile-grande.webp" srcset="img/petit/jeu/ile-grande.webp 1020w, img/jeu/ile-grande.webp 1600w" sizes="(max-width:760px) 76vw, 30vw" width="1600" height="1000" loading="lazy" alt="Une île agrandie : un champ de blé et de carottes, des cannes à sucre au bord de l'eau, une cabane en bois et un potager de citrouilles" style="background-image:linear-gradient(#daa7aa,#aa8152,#946c38,#d49965,#e7b476)"></picture><figcaption><b>Ce qu'elle devient</b><span>Un champ, des cannes, ta cabane : tu construis jusqu'au verre bleu, puis tu l'agrandis.</span></figcaption></figure>
-          <figure><picture><source type="image/avif" srcset="img/avif/jeu/ile-place-640.avif 640w, img/avif/jeu/ile-place-1020.avif 1020w, img/avif/jeu/ile-place-1600.avif 1600w" sizes="(max-width:760px) 76vw, 30vw"><img src="img/jeu/ile-place.webp" srcset="img/petit/jeu/ile-place.webp 1020w, img/jeu/ile-place.webp 1600w" sizes="(max-width:760px) 76vw, 30vw" width="1600" height="1000" loading="lazy" alt="La Place des îles à hauteur de joueur : des lanternes sous un cerisier, les étals des marchands et une maison à colombages" style="background-image:linear-gradient(#d68589,#b36055,#ae7352,#713c28,#8e3d26)"></picture><figcaption><b>La Place des îles</b><span>Les marchands t'attendent au milieu des îles. Tu cliques, tu vends, tu achètes.</span></figcaption></figure>
+          <figure><picture><source type="image/avif" srcset="img/avif/jeu/ile-place-640.avif 640w, img/avif/jeu/ile-place-1020.avif 1020w, img/avif/jeu/ile-place-1600.avif 1600w, img/avif/jeu/ile-place-2400.avif 2400w" sizes="(max-width:760px) 76vw, 30vw"><img src="img/jeu/ile-place.webp" srcset="img/petit/jeu/ile-place.webp 1020w, img/jeu/ile-place.webp 1600w" sizes="(max-width:760px) 76vw, 30vw" width="1600" height="1000" loading="lazy" alt="La Place des îles à hauteur de joueur : des lanternes sous un cerisier, les étals des marchands et une maison à colombages" style="background-image:linear-gradient(#d4858a,#b05f54,#ae7252,#703a27,#8d3b26)"></picture><figcaption><b>La Place des îles</b><span>Les marchands t'attendent au milieu des îles. Tu cliques, tu vends, tu achètes.</span></figcaption></figure>
         </div>
       </div>
       <p class="note-jeu">Plus tard, bâtis un portail : ton île a aussi son propre Nether. Les pièces se gagnent seulement en jouant : elles ne s'achètent pas.</p>
@@ -3391,7 +3392,7 @@ html.js .theme+.theme{margin-top:0}
       <h3 aria-level="2" class="mots">Toi ou ton pote.</h3>
         <ul class="tuiles">
           <li><picture><source type="image/avif" srcset="img/avif/mini/firefight-480.avif 480w, img/avif/mini/firefight-800.avif 800w" sizes="(max-width:820px) 46vw, 30vw"><img src="img/mini/firefight.webp" srcset="img/petit/mini/firefight.webp 600w, img/mini/firefight.webp 800w" sizes="(max-width:820px) 46vw, 30vw" width="800" height="480" loading="lazy" alt="La cour de Firefight vue d'en haut au soleil couchant : un château de pierre, son donjon au milieu, des sapins tout autour" style="background-image:linear-gradient(#d5be7f,#a0906d,#776856,#6d6a4b,#525e34)"></picture><h4 aria-level="3">Firefight</h4><p>Le match à mort dans la cour d'un château. 5 minutes, seul ou en équipes.</p></li>
-          <li><picture><source type="image/avif" srcset="img/avif/mini/duels-480.avif 480w, img/avif/mini/duels-800.avif 800w" sizes="(max-width:820px) 46vw, 30vw"><img src="img/mini/duels.webp" srcset="img/petit/mini/duels.webp 600w, img/mini/duels.webp 800w" sizes="(max-width:820px) 46vw, 30vw" width="800" height="480" loading="lazy" alt="L'arène de duel de la Forge : un brasero sur les dalles, et un volcan de basalte derrière le mur" style="background-image:linear-gradient(#b891a5,#a8807f,#604036,#4e3020,#7f5943)"></picture><h4 aria-level="3">Duels</h4><p>Une manche, le même équipement pour les deux, quatre arènes.</p></li>
+          <li><picture><source type="image/avif" srcset="img/avif/mini/duels-480.avif 480w, img/avif/mini/duels-800.avif 800w, img/avif/mini/duels-1600.avif 1600w" sizes="(max-width:820px) 46vw, 30vw"><img src="img/mini/duels.webp" srcset="img/petit/mini/duels.webp 600w, img/mini/duels.webp 800w" sizes="(max-width:820px) 46vw, 30vw" width="800" height="480" loading="lazy" alt="L'arène de duel de la Forge : un brasero sur les dalles, le soleil couchant dans une arche, et un volcan de basalte au-dessus des arcades" style="background-image:linear-gradient(#d1adcd,#b18894,#3a211b,#543121,#493031)"></picture><h4 aria-level="3">Duels</h4><p>Une manche, le même équipement pour les deux, quatre arènes.</p></li>
           <li><picture><source type="image/avif" srcset="img/avif/mini/course-480.avif 480w, img/avif/mini/course-800.avif 800w" sizes="(max-width:820px) 46vw, 30vw"><img src="img/mini/course.webp" srcset="img/petit/mini/course.webp 600w, img/mini/course.webp 800w" sizes="(max-width:820px) 46vw, 30vw" width="800" height="480" loading="lazy" alt="Le départ de la course de bateaux : une arche à damier, et une longue ligne droite de glace entre les arbres" style="background-image:linear-gradient(#a58674,#724f38,#7c5543,#8a725f,#a28c7c)"></picture><h4 aria-level="3">Course de bateaux</h4><p>Deux tours d'un circuit de glace. Vise la médaille d'or.</p></li>
           <li><picture><source type="image/avif" srcset="img/avif/mini/danse-480.avif 480w, img/avif/mini/danse-800.avif 800w" sizes="(max-width:820px) 46vw, 30vw"><img src="img/mini/danse.webp" srcset="img/petit/mini/danse.webp 600w, img/mini/danse.webp 800w" sizes="(max-width:820px) 46vw, 30vw" width="800" height="480" loading="lazy" alt="Le Bal des lanternes : une piste ronde de carreaux de toutes les couleurs, au-dessus du vide" style="background-image:linear-gradient(#ebc186,#a57350,#ae7b60,#bf8e56,#7c3b2e)"></picture><h4 aria-level="3">Danse des couleurs</h4><p>La musique s'arrête ? Cours sur la couleur annoncée : le reste tombe.</p></li>
           <li><picture><source type="image/avif" srcset="img/avif/mini/chute-480.avif 480w, img/avif/mini/chute-800.avif 800w" sizes="(max-width:820px) 46vw, 30vw"><img src="img/mini/chute.webp" srcset="img/petit/mini/chute.webp 600w, img/mini/chute.webp 800w" sizes="(max-width:820px) 46vw, 30vw" width="800" height="480" loading="lazy" alt="La falaise aux cascades vue d'en bas, entre les fleurs : deux chutes d'eau et de grands cerisiers" style="background-image:linear-gradient(#cd908f,#b47069,#885853,#68423f,#654c2e)"></picture><h4 aria-level="3">Dé à coudre</h4><p>Saute de la falaise dans un bassin qui change de forme. 3 vies.</p></li>
@@ -3581,7 +3582,7 @@ html.js .theme+.theme{margin-top:0}
       <div class="nouveaute"><b>26 décembre</b><p>Chaque carte a maintenant son ciel, sur Java : de la braise au-dessus de la Forge, une nuit étoilée au Bal des lanternes, un matin clair aux Cascades. Rien à télécharger. Sur Bedrock, c'est l'heure du jour qui change d'une carte à l'autre.</p></div>
       <div class="nouveaute"><b>25 décembre</b><p>Skyblock et survie sont reliés. Tes pièces et ton niveau de joueur servent aux deux, et deux marchands s'installent en survie. /ile et /survie mènent de l'un à l'autre.</p></div>
       <details class="histoire"><summary class="lien">Tout l'historique</summary>
-        <div class="nouveaute jour"><b>26 décembre</b><h4 aria-level="3">Tous les jeux</h4><ul><li>Quand tu tombes, l'écran dit qui t'a battu.</li><li>Un point marqué, un feu éteint, une finale : les grands moments s'affichent en grand.</li><li>Gagner se fête : des flammes autour du gagnant, des fusées devant lui, et la revanche déjà dans ta main.</li><li>Plus d'écran de chargement entre le hall, les salles et les mini-jeux : un court fondu au noir, et tu y es.</li><li>Un ciel de crépuscule au-dessus du hall et des salles d'attente, sur Java.</li><li>Le Guide s'ouvre à la page du jeu où tu es, et /site ouvre la même page ici.</li><li>Ta connexion coupe ? Ta place t'attend même si le serveur se remplit, et tu gagnes avec ton équipe si elle l'emporte sans toi.</li></ul><h4 aria-level="3">H Games</h4><ul><li>L'armure prise dans un coffre s'enfile toute seule, si la place est libre.</li><li>Le jeu te prévient avant de montrer à tous que tu campes.</li><li>Tombé avant la fin, tu gagnes quand même avec ton équipe.</li><li>Tu peux inviter plusieurs amis d'un coup.</li><li>Qui quitte en plein combat laisse tomber son sac : la victoire est pour toi.</li></ul><h4 aria-level="3">Capture the Flame et Brez Wars</h4><ul><li>Voler la Flamme te donne 4 cœurs dorés, et les tributs ne t'achèvent plus quand tu es à terre.</li><li>Porte cassée, les défenseurs de la Flamme reviennent 6 secondes plus tard.</li><li>Un adversaire battu se voit et s'entend tout de suite.</li><li>La porte se casse comme un bloc, sans relâcher.</li><li>En Brez Wars, un coffre cassé rend ce qu'il contenait, et un double clic au Marché n'achète qu'une fois.</li></ul><h4 aria-level="3">Skyblock</h4><ul><li>À plusieurs, chacun met ses pièces pour agrandir l'île.</li><li>Quand tu rejoins un ami, tu arrives à côté de lui.</li><li>Tu arrives face à ton coffre, sous un ciel dégagé.</li><li>Un double clic ne valide plus un choix sans retour, comme quitter ton île.</li></ul><h4 aria-level="3">Survie</h4><ul><li>Ta monture passe les portails du Nether avec toi, et t'attend là où tu as quitté le jeu.</li><li>Après une mort, l'écran te guide jusqu'à tes affaires. Mort deux fois de suite, /survie te donne les deux endroits.</li><li>L'œil de l'Ender part vers le portail de l'End, et les cartes des cartographes mènent à de vrais lieux.</li><li>Si tu es seul, ta première journée commence le matin. La nuit passe dès que la moitié des joueurs sont au lit.</li><li>Au premier coup d'un combat, le jeu te rappelle que le quitter ferait tomber tes affaires.</li><li>Couché dans ton lit, tu peux partir avec /ile ou /hall : la nuit qui passe n'annule plus ton départ.</li></ul></div>
+        <div class="nouveaute jour"><b>26 décembre</b><h4 aria-level="3">Tous les jeux</h4><ul><li>Quand tu tombes, l'écran dit qui t'a battu.</li><li>Un point marqué, un feu éteint, une finale : les grands moments s'affichent en grand.</li><li>Gagner se fête : des flammes autour du gagnant, des fusées devant lui, et la revanche déjà dans ta main.</li><li>Plus d'écran de chargement entre le hall, les salles et les mini-jeux : un court fondu au noir, et tu y es.</li><li>Un ciel de crépuscule au-dessus du hall et des salles d'attente, sur Java.</li><li>Le Guide s'ouvre à la page du jeu où tu es, et /site ouvre la même page ici.</li><li>Ta connexion coupe ? Ta place t'attend même si le serveur se remplit, et tu gagnes avec ton équipe si elle l'emporte sans toi.</li></ul><h4 aria-level="3">H Games</h4><ul><li>L'armure prise dans un coffre s'enfile toute seule, si la place est libre.</li><li>Le jeu te prévient avant de montrer à tous que tu campes.</li><li>Tombé avant la fin, tu gagnes quand même avec ton équipe.</li><li>Tu peux inviter plusieurs amis d'un coup.</li><li>Pendant qu'une partie se joue, tu formes déjà l'équipe de la suivante dans la salle.</li><li>Qui quitte en plein combat laisse tomber son sac : la victoire est pour toi.</li></ul><h4 aria-level="3">Capture the Flame et Brez Wars</h4><ul><li>Voler la Flamme te donne 4 cœurs dorés, et les tributs ne t'achèvent plus quand tu es à terre.</li><li>Porte cassée, les défenseurs de la Flamme reviennent 6 secondes plus tard.</li><li>Capture the Flame : si un camp se vide, des tributs prennent les places libres et la partie continue.</li><li>Un adversaire battu se voit et s'entend tout de suite.</li><li>La porte se casse comme un bloc, sans relâcher.</li><li>En Brez Wars, un coffre cassé rend ce qu'il contenait, et un double clic au Marché n'achète qu'une fois.</li></ul><h4 aria-level="3">Mini-jeux</h4><ul><li>Duels : de grandes arcades entourent les arènes, et laissent voir le volcan, les montagnes ou le grand arbre derrière.</li><li>Dé à coudre : sur la terrasse, des bancs, des arbres et un sol de verre pour regarder les autres plonger.</li></ul><h4 aria-level="3">Skyblock</h4><ul><li>À plusieurs, chacun met ses pièces pour agrandir l'île.</li><li>Quand tu rejoins un ami, tu arrives à côté de lui.</li><li>Tu arrives face à ton coffre, sous un ciel dégagé.</li><li>Un double clic ne valide plus un choix sans retour, comme quitter ton île.</li></ul><h4 aria-level="3">Survie</h4><ul><li>Ta monture passe les portails du Nether avec toi, et t'attend là où tu as quitté le jeu.</li><li>Après une mort, l'écran te guide jusqu'à tes affaires. Mort deux fois de suite, /survie te donne les deux endroits.</li><li>L'œil de l'Ender part vers le portail de l'End, et les cartes des cartographes mènent à de vrais lieux.</li><li>Si tu es seul, ta première journée commence le matin. La nuit passe dès que la moitié des joueurs sont au lit.</li><li>Au premier coup d'un combat, le jeu te rappelle que le quitter ferait tomber tes affaires.</li><li>Couché dans ton lit, tu peux partir avec /ile ou /hall : la nuit qui passe n'annule plus ton départ.</li></ul></div>
         <div class="nouveaute jour"><b>25 décembre</b><ul><li>De nouveaux noms : Ash Games devient H Games, Flame Raid devient Capture the Flame, Torch Run devient Push the Fire.</li><li>H Games : les huit grands lieux sont redessinés, de la forge à la tour du mage.</li><li>Les tributs jouent avec les mêmes moyens que toi : ils mangent pour se soigner, rament en mer et ouvrent les coffres.</li><li>Le hall et les salles d'attente sont refaits : une fissure de braise part de tes pieds et mène à chaque jeu.</li><li>Des menus plus simples, les mêmes sur Java et Bedrock, et un guide d'une page par jeu.</li><li>Mini-jeux : des records personnels, et la revanche en un clic.</li><li>Plus de cent petits bugs corrigés dans tous les jeux.</li></ul></div>
         <div class="nouveaute jour"><b>24 décembre</b><ul><li>Brez Wars refait : jusqu'à quatre équipes de 4, une mission pour chaque tribut, une mine et deux villageois dans ton camp.</li><li>Skyblock : le niveau de ton île, son classement, son propre Nether, et neuf premiers pas pour débuter.</li><li>Capture the Flame : une vallée entre de vraies montagnes, et des attaquants qui partent ensemble.</li><li>Toutes les cartes des mini-jeux sont refaites.</li><li>Ce site : il se parcourt comme le menu d'un jeu.</li></ul></div>
         <div class="nouveaute jour"><b>23 décembre</b><ul><li>Skyblock : les pièces, les marchands de la Place des îles, et ton île qui s'agrandit jusqu'à 64 × 64.</li></ul></div>
@@ -3808,37 +3809,53 @@ globalThis.Veine = function ({ large, haut, coupe = .62, pente = -.055, ampleur 
     },
   };
 };
-const CIELS = {};
+const CIELS = {"capture-the-flame":{"o":[1259.5,102.9,-329.0],"d":[0.8743,0.0,-0.2984],"h":[0.0163,0.552,0.0479],"a":[-0.3216,0.0913,-0.9425],"n":[0.6588,0.498,0.6078],"r":[0.0,192.33,0.8],"z":[1.104,0.8995,0.3005],"c":[-1.028,-1.0587,2.9628],"s":[1.5937,2.4026,-5.2994],"p":[-1.0666,-1.9461,3.1547]},
+"h-games":{"o":[335.5,105.3,77.0],"d":[0.04,0.0,-1.0006],"h":[0.1025,0.592,0.0041],"a":[-0.9845,0.1707,-0.0394],"n":[0.6588,0.498,0.6078],"r":[0.0,192.33,0.8],"z":[0.9501,0.8064,0.391],"c":[-0.0073,-0.8113,1.3245],"s":[-1.0646,1.513,-0.7294],"p":[0.8226,-1.0834,-0.6182]},
+"skyblock":{"o":[427.0,103.5,87.0],"d":[0.3971,0.0,-0.8765],"h":[0.012,0.5772,0.0054],"a":[-0.9106,0.0228,-0.4126],"n":[0.6588,0.498,0.6078],"r":[0.0,192.33,0.8],"z":[0.9392,0.7688,0.4921],"c":[-0.0804,-0.2851,0.5117],"s":[-0.3631,-0.2898,0.7903],"p":[-0.3117,0.7227,-0.9541]},
+"mini-jeux":{"o":[595.46,103.7,-271.36],"d":[1.0816,-0.0,0.041],"h":[-0.0026,0.6458,0.0682],"a":[0.0377,0.1051,-0.9937],"n":[0.6588,0.498,0.6078],"r":[0.0,192.33,0.8],"z":[0.9774,0.8226,0.3992],"c":[-0.4091,-0.8438,1.6066],"s":[0.4052,1.8677,-2.3119],"p":[-0.4398,-1.457,1.1204]},
+"survie":{"o":[1318.0,113.0,1345.0],"d":[0.683,0.0,-0.6778],"h":[-0.0189,0.5767,-0.019],"a":[-0.7036,-0.0464,-0.7091],"n":[0.6588,0.498,0.6078],"r":[0.0,192.33,0.8],"z":[0.9411,0.7955,0.4901],"c":[0.1207,-0.4592,0.1556],"s":[-1.1383,0.0521,3.7613],"p":[0.4099,0.7561,-5.8397]},
+"h-games-tel":{"o":[2686.6,70.7,-3223.7],"d":[0.1718,0.0,-0.3708],"h":[0.2379,0.6776,0.1102],"a":[-0.8462,0.3609,-0.392],"n":[0.6588,0.498,0.6078],"r":[0.0,192.33,0.8],"z":[0.967,0.7721,0.381],"c":[-0.5041,-0.3837,1.8517],"s":[0.7346,0.4902,-2.8427],"p":[-0.9456,-0.3316,1.5079]},
+"capture-the-flame-tel":{"o":[1411.4,101.5,-178.9],"d":[0.3329,0.0,-0.1129],"h":[0.0239,0.6204,0.0705],"a":[-0.3189,0.1192,-0.9403],"n":[0.6588,0.498,0.6078],"r":[0.0,192.33,0.8],"z":[1.2326,0.8193,0.1961],"c":[-2.2978,-0.7897,3.1698],"s":[4.9725,1.7016,-5.9976],"p":[-3.9622,-1.3114,3.8589]},
+"skyblock-tel":{"o":[27.9,100.66,13.7],"d":[0.2183,0.0,-0.3103],"h":[0.1329,0.6547,0.0934],"a":[-0.7939,0.2408,-0.5584],"n":[0.6588,0.498,0.6078],"r":[0.0,192.33,0.8],"z":[0.9055,0.615,0.5319],"c":[-0.5222,0.4796,0.9496],"s":[1.7277,-0.9457,-1.4379],"p":[-2.0189,0.4599,0.8221]},
+"mini-jeux-tel":{"o":[-4.54,103.7,128.64],"d":[0.5055,-0.0,0.0316],"h":[-0.0079,0.8914,0.1267],"a":[0.0618,0.141,-0.9881],"n":[0.6588,0.498,0.6078],"r":[0.0,192.33,0.8],"z":[0.3198,0.4803,0.9745],"c":[2.6246,1.221,-1.2277],"s":[-3.7686,-2.1978,2.1083],"p":[1.1282,1.1599,-1.073]},
+"survie-tel":{"o":[690.0,64.2,1500.0],"d":[0.3903,-0.0,0.0526],"h":[-0.0088,0.6971,0.0652],"a":[0.133,0.0939,-0.9867],"n":[0.6588,0.498,0.6078],"r":[0.0,192.33,0.8],"z":[1.2325,0.827,0.1307],"c":[-2.1931,-0.9176,3.5806],"s":[4.3613,1.8912,-6.4871],"p":[-3.3984,-1.4601,3.9693]},
+"brez-wars":{"o":[43.0,71.2,152.6],"d":[-0.2139,0.0,-0.9783],"h":[0.0793,0.5954,-0.0173],"a":[-0.968,0.1351,0.2116],"n":[0.6588,0.498,0.6078],"r":[0.0,192.33,0.8],"z":[1.1797,0.7666,0.1872],"c":[-1.8679,-0.4824,3.0018],"s":[3.5903,0.6725,-4.928],"p":[-2.8299,-0.4019,2.6595]},
+"brez-wars-tel":{"o":[118.0,71.7,158.6],"d":[0.063,-0.0,0.3598],"h":[-0.1583,0.6292,0.0277],"a":[0.9544,0.2475,-0.167],"n":[0.6588,0.498,0.6078],"r":[0.0,192.33,0.8],"z":[0.8696,0.655,0.7432],"c":[-0.4451,0.0376,-0.2322],"s":[1.5134,0.0312,0.5192],"p":[-1.8454,-0.2083,-0.2661]}};
 /* L'image de l'écran titre vit : l'eau avance, la lave respire, les fleurs et les arbres se balancent, les nuages passent.
    Un masque dit où : rouge = lave, vert = ce qui se balance (0 au pied, 1 en haut des plantes proches), bleu = eau.
    Les nuages : « ciel » = {part, nuages, fiche} : la part de ciel de chaque point, le dessin des nuages du jeu, et la vue en nombres
-   (tools/chunky/ciel_jeu.py, fiche) ; au départ, le ciel recalculé ici est exactement celui de l'image. Sans « ciel », le ciel ne bouge pas.
-   Vivant(toile, forcer) rend { poser(image, masque, horizon, ciel), peindre(secondes, force) } ; force 0 = l'image exacte.
+   (tools/chunky/ciel_jeu.py, fiche). Une image qui a déjà ses nuages : son ciel est recalculé ici, au départ exactement le même.
+   Une image au ciel vide (fiche.r[0] = 0) : ils arrivent doucement, par-dessus. Sans « ciel », le ciel ne bouge pas.
+   Vivant(toile, forcer) rend { poser(image, masque, horizon, ciel), peindre(secondes, force), nuages } ; force 0 = l'image exacte ;
+   nuages = false : ils s'en vont en une seconde.
    Sans vraie carte graphique, il ne rend rien (sauf « forcer ») : l'ordinateur calculerait chaque point à la main. */
 const Vivant = (() => {
   const SOMMET = 'attribute vec2 p;varying vec2 v;void main(){v=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,0.,1.);}';
   const FRAG = `precision highp float;varying vec2 v;uniform sampler2D im,ma,pa,nu;uniform float t,h,f,av;uniform vec2 px,pt;
-uniform vec3 co,cd,ch,ca,cz,cc,cn,cs,cr;
+uniform vec3 co,cd,ch,ca,cz,cc,cn,cs,cr,cp;
 float al(vec2 c){return fract(sin(dot(c,vec2(12.9898,78.233)))*43758.5453);}
+vec3 vers(vec2 q){return normalize(ca+(q.x*2.-1.)*cd+(1.-q.y*2.)*ch);}
+vec4 nuage(vec3 r,float s){
+  float y=abs(r.y)<1e-4?1e-4:r.y,a=(cr.y-co.y)/y,b=(cr.y+4.-co.y)/y,n=max(min(a,b),0.)+.001,m=min(max(a,b),2400.),k=r.y>0.?.7:1.;
+  vec2 o=vec2(co.x+s*1.6,co.z);
+  for(int i=0;i<14;i++){
+    if(n>m)break;
+    vec2 z=floor((o+r.xz*n)/12.);
+    if(texture2D(nu,(z+.5)/256.).r>.5){a=cr.z*clamp(1.-n/2048.,0.,1.);return vec4(cn*k*a,a);}
+    z=((z+step(0.,r.xz))*12.-o)/r.xz;k=z.x<z.y?.9:.8;n=min(z.x,z.y)+.001;
+  }
+  return vec4(0.);
+}
 vec3 ciel(vec2 q,float s){
-  vec3 r=normalize(ca+(q.x*2.-1.)*cd+(1.-q.y*2.)*ch);float e=clamp(r.y,1e-4,1.);
+  vec3 r=vers(q);float e=clamp(r.y,1e-4,1.);
   vec3 c=mix(cz,cc,r.y<=0.?1.:clamp((16.+15.5*sqrt(1.-e*e)/e)/cr.x,0.,1.));
   if(dot(cs,cs)>.5){
     float g=dot(r,cs),d=degrees(acos(clamp(g,-1.,1.)));vec3 o=vec3(1.,.84,.55),u=normalize(cross(cs,vec3(0.,1.,0.))),w=cross(u,cs);
     c=mix(c,cc,.85*exp(-d*d/1156.));c=1.-(1.-c)*(1.-o*(.55*exp(-d*d/30.25)+.16*exp(-d*d/289.)));
     if(g>0.&&max(abs(dot(r,u)),abs(dot(r,w)))<.029)c=1.-(1.-o)*.45;
   }
-  float y=abs(r.y)<1e-4?1e-4:r.y,a=(cr.y-co.y)/y,b=(cr.y+4.-co.y)/y,n=max(min(a,b),0.)+.001,m=min(max(a,b),2400.),k=r.y>0.?.7:1.;
-  vec2 o=vec2(co.x+s*1.6,co.z);
-  for(int i=0;i<14;i++){
-    if(n>m)break;
-    vec2 z=floor((o+r.xz*n)/12.);
-    if(texture2D(nu,(z+.5)/256.).r>.5){c=mix(c,cn*k,cr.z*clamp(1.-n/2048.,0.,1.));break;}
-    z=((z+step(0.,r.xz))*12.-o)/r.xz;k=z.x<z.y?.9:.8;n=min(z.x,z.y)+.001;
-  }
-  return c;
+  vec4 n=nuage(r,s);return c*(1.-n.a)+n.rgb;
 }
-vec3 net(vec2 q,float s){return .5*(ciel(q+pt*.25,s)+ciel(q-pt*.25,s));}
 void main(){
   vec3 m=texture2D(ma,v).rgb;vec2 d=vec2(0.);
   float bas=max(v.y-h,.0008),plan=step(h,v.y),loin=.055/bas,pres=smoothstep(.012,.42,bas);
@@ -3856,9 +3873,21 @@ void main(){
   c*=1.+smoothstep(.28,.62,c.r-c.b)*plan*m.b*f*(.10*sin(t*1.7+v.y*60.)+.05*sin(t*2.9));
   c+=smoothstep(.72,.95,dot(c,vec3(.3,.5,.2)))*plan*m.b*f*.10*sin(t*3.1+al(k+3.)*30.);
   c*=1.+(1.-plan)*m.b*f*.13*sin(v.y*95.-t*6.+al(vec2(floor(v.x/px.x/5.),1.))*6.3);
-  if(av>.5){
-    vec2 w=v+d*(1.-berge);float g=texture2D(pa,w).r;
-    if(g>.004){vec3 n=net(v,t);if(g<.985)n=c+g*(n-net(w,0.));c=mix(c,n+(al(v*913.)-.5)/255.,f);}
+  if(av>0.){
+    vec2 w=v+d*(1.-berge),z=pt*.25;float g=texture2D(pa,w).r;
+    if(g>.004){
+      vec3 n;
+      if(cr.x>0.){
+        n=.5*(ciel(v+z,t)+ciel(v-z,t));
+        if(g<.985)n=c+g*(n-.5*(ciel(w+z,0.)+ciel(w-z,0.)));
+        n+=(al(v*913.)-.5)/255.;
+      }else{
+        vec4 q=.5*(nuage(vers(v+z),t)+nuage(vers(v-z),t));float y=vers(w).y;
+        q*=1.-.65*smoothstep(.9,1.,min(c.r,min(c.g,c.b)));
+        n=c+g*(q.rgb-q.a*(g<.985?cz+y*(cc+y*(cs+y*cp)):c));
+      }
+      c=mix(c,n,f*av);
+    }
   }
   gl_FragColor=vec4(c,1.);
 }`;
@@ -3876,7 +3905,7 @@ void main(){
     const p = gl.createProgram();
     gl.attachShader(p, shader(gl, gl.VERTEX_SHADER, SOMMET)); gl.attachShader(p, shader(gl, gl.FRAGMENT_SHADER, FRAG)); gl.linkProgram(p); gl.useProgram(p);
     gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
-    const l = gl.getAttribLocation(p, 'p'), lieu = n => gl.getUniformLocation(p, n), [h, px, pt, t, f, av] = ['h', 'px', 'pt', 't', 'f', 'av'].map(lieu), vue = [...'odhazcnsr'].map(n => [n, lieu('c' + n)]);
+    const l = gl.getAttribLocation(p, 'p'), lieu = n => gl.getUniformLocation(p, n), [h, px, pt, t, f, av] = ['h', 'px', 'pt', 't', 'f', 'av'].map(lieu), vue = [...'odhazcnsrp'].map(n => [n, lieu('c' + n)]);
     gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, 2, gl.FLOAT, false, 0, 0);
     ['im', 'ma', 'pa', 'nu'].forEach((n, unite) => {
       gl.uniform1i(lieu(n), unite); gl.activeTexture(gl.TEXTURE0 + unite); gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
@@ -3884,14 +3913,21 @@ void main(){
       for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, filtre], [gl.TEXTURE_MAG_FILTER, filtre], [gl.TEXTURE_WRAP_S, bord], [gl.TEXTURE_WRAP_T, bord]]) gl.texParameteri(gl.TEXTURE_2D, k, v);
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, 1, 1, 0, gl.RGB, gl.UNSIGNED_BYTE, new Uint8Array(3));
     });
+    let montre = 0, partis = -1;                                   // la seconde où les nuages sont tous là ; celle où on les a renvoyés
     return {
+      nuages: false,
       poser(image, masque, horizon, ciel) {
         const L = toile.width, H = toile.height, pas = L > H ? 1440 : 620;
         [image, masque, ...(ciel ? [ciel.part, ciel.nuages] : [])].forEach((x, unite) => { gl.activeTexture(gl.TEXTURE0 + unite); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, x); });
-        if (ciel) for (const [n, u] of vue) gl.uniform3fv(u, ciel.fiche[n]);
-        gl.uniform1f(av, ciel ? 1 : 0); gl.uniform1f(h, horizon); gl.uniform2f(px, 1 / pas, L / H / pas); gl.uniform2f(pt, 1 / L, 1 / H); gl.viewport(0, 0, L, H);
+        if (ciel) for (const [n, u] of vue) gl.uniform3fv(u, ciel.fiche[n] || [0, 0, 0]);
+        this.nuages = !!ciel; montre = ciel && !ciel.fiche.r[0] ? 4 : 0; partis = ciel ? -1 : -9;
+        gl.uniform1f(h, horizon); gl.uniform2f(px, 1 / pas, L / H / pas); gl.uniform2f(pt, 1 / L, 1 / H); gl.viewport(0, 0, L, H);
       },
-      peindre(secondes, force) { gl.uniform1f(t, secondes); gl.uniform1f(f, force); gl.drawArrays(gl.TRIANGLES, 0, 3); }
+      peindre(secondes, force) {
+        if (!this.nuages && partis === -1) partis = secondes;
+        gl.uniform1f(av, (montre ? Math.min(1, secondes / montre) : 1) * (this.nuages ? 1 : partis < 0 || secondes < partis ? 0 : Math.max(0, 1 - secondes + partis)));
+        gl.uniform1f(t, secondes); gl.uniform1f(f, force); gl.drawArrays(gl.TRIANGLES, 0, 3);
+      }
     };
   };
 })();
@@ -4079,8 +4115,8 @@ void main(){
   // Une seule toile, posée sur l'image choisie. Rien ne bouge avec « moins d'animations », pour qui économise ses données,
   // ni sans vraie carte graphique, ni sur un appareil trop lent (on le mesure, et on n'essaie plus de la journée) : l'image reste, fixe.
   // « ?vivant » dans l'adresse enlève ces deux dernières protections : pour les contrôles et les captures.
-  const forcer = /[?&]vivant\b/.test(location.search), FIXE = 'cendres-hg-fixe', aujourdhui = new Date().toDateString();
-  const vie = {oui: !reduit && !reseau.saveData && typeof Vivant === 'function' && (forcer || memo.lire(FIXE) !== aujourdhui), appel: 0, trame: 0, avant: 0, repos: 0};
+  const forcer = /[?&]vivant\b/.test(location.search), FIXE = 'cendres-hg-fixe', CLAIR = 'cendres-hg-sans-nuages', aujourdhui = new Date().toDateString();
+  const vie = {oui: !reduit && !reseau.saveData && typeof Vivant === 'function' && (forcer || memo.lire(FIXE) !== aujourdhui), nuages: forcer || memo.lire(CLAIR) !== aujourdhui, appel: 0, trame: 0, avant: 0, repos: 0};
   function dormir() { vie.appel++; cancelAnimationFrame(vie.trame); }
   function renoncer(noter) {
     dormir(); vie.oui = false;
@@ -4105,7 +4141,7 @@ void main(){
     }
     if (dit && !meme) {
       const [adresse, horizon] = dit.split(' '), voir = async a => { const i = new Image(); i.src = a; await i.decode(); return i; };
-      const dossier = adresse.replace(/[^/]+$/, ''), nomVie = adresse.slice(dossier.length, -5), fiche = CIELS[nomVie];
+      const dossier = adresse.replace(/[^/]+$/, ''), nomVie = adresse.slice(dossier.length, -5), fiche = vie.nuages && CIELS[nomVie];
       const leCiel = fiche ? Promise.all([voir(dossier + nomVie + '-ciel.webp'), voir(dossier + 'nuages.png')]).then(([part, nuages]) => ({part, nuages, fiche}), () => null) : null;
       let masque, ciel;
       try { [, masque, ciel] = await Promise.all([img.decode(), voir(adresse), leCiel, new Promise(r => setTimeout(r, vie.cle ? 600 : 0))]); } catch (e) { return; }
@@ -4135,12 +4171,15 @@ void main(){
   }
   function animer(ms) {
     vie.trame = requestAnimationFrame(animer);
-    // la cadence, par tranches d'une seconde et demie : deux de suite sous 24 images par seconde, et on renonce pour la journée
+    // la cadence, par tranches d'une seconde et demie : deux de suite sous 24 images par seconde, et on renonce pour la journée, aux nuages puis à tout
     if (!vie.mesure || ms - vie.vu > 500) { vie.mesure = ms; vie.images = 0; }
     vie.vu = ms; vie.images++;
     if (ms - vie.mesure > 1500) {
       vie.lentes = vie.images * 1000 / (ms - vie.mesure) < 24 ? vie.lentes + 1 : 0; vie.mesure = 0;
-      if (vie.lentes > 1 && !forcer) { renoncer(true); return; }
+      if (vie.lentes > 1 && !forcer) {
+        if (!vie.peintre.nuages) { renoncer(true); return; }
+        vie.peintre.nuages = vie.nuages = false; vie.lentes = 0; memo.ecrire(CLAIR, aujourdhui);      // les nuages d'abord : c'est eux qui coûtent
+      }
     }
     if (ms - vie.avant < 30) return;                             // 30 images par seconde suffisent, et le téléphone ne chauffe pas
     vie.avant = ms;
