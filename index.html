@@ -2,6 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
+<base href="./">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cendres MC, serveur Minecraft gratuit, Java et Bedrock</title>
 <meta name="description" content="Cendres MC, serveur Minecraft gratuit entre amis, Java et Bedrock (PC, téléphone, tablette, sans mod) : H Games façon Hunger Games, Brez Wars, survie permanente et mini-jeux.">
@@ -24,11 +25,10 @@
 <link rel="preload" as="font" type="font/woff2" href="fonts/Outfit.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="fonts/Jersey15.woff2" crossorigin>
 <script>
-(function(h){var g={'':'ash',top:'ash','h-games':'ash','brez-wars':'brez','capture-the-flame':'flame','skyblock':'iles','mini-jeux':'mini',survie:'survie'}[h];if(!g)return;
-var l=document.createElement('link');l.rel='preload';l.as='image';l.fetchPriority='high';
-if(matchMedia('(max-width:820px)').matches)l.href='img/tel/'+g+'.webp';
-else{if(g==='ash'){l.imageSrcset='img/titre/ash-1600.webp 1600w, img/titre/ash.webp 2200w';l.imageSizes='100vw'}l.href='img/'+{ash:'titre/ash',brez:'titre/brez',flame:'flame',iles:'iles',mini:'titre/mini',survie:'jeu/survie'}[g]+'.webp'}
-document.head.appendChild(l)})(location.hash.slice(1));
+(function(h,p){var m={'':'ash',top:'ash','h-games':'ash','brez-wars':'brez','capture-the-flame':'flame','skyblock':'iles','mini-jeux':'mini',survie:'survie'},g=m[h||p]||(p&&m[p]);if(!g)return;
+var t=matchMedia('(max-width:820px)').matches,n=t?'tel/'+g:{"ash":"titre/ash","brez":"titre/brez","flame":"flame","iles":"iles","mini":"titre/mini","survie":"jeu/survie"}[g],a={"titre/ash":[1600,2200],"tel/ash":[780,1170],"titre/brez":[1600,2200],"tel/brez":[780,900],"flame":[1600,2400,3200],"tel/flame":[780,1170],"iles":[1600,2400,3200],"tel/iles":[780,1170],"titre/mini":[1600,2400,3200],"tel/mini":[780,900],"jeu/survie":[1600,2400,3200],"tel/survie":[780,900]}[n],l=document.createElement('link');l.rel='preload';l.as='image';l.fetchPriority='high';
+if(a.length){l.type='image/avif';l.imageSizes=t?'max(100vw, 57vh)':'max(100vw, 167vh)';l.imageSrcset=a.map(function(w){return 'img/avif/'+n+'-'+w+'.avif '+w+'w'}).join(', ')}else l.href='img/'+n+'.webp';
+document.head.appendChild(l)})(location.hash.slice(1),document.documentElement.dataset.page||'');
 </script>
 <link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAEEklEQVR42sWXsU8cRxTGf+BNWOM9xeRuLR8iVQSxgkwKKoSQbLlJcWmiKBXNNfkLLLlESG4s8RekyEkRVaCwZAoXkSjIiYrCF6FcgigSIV9xHNxl186eOeQUyxve7M45ccU0Nzc7+77vvfnem7cjfz9bessVjtFu7eTKwH9b+xMPoFs7YX77CN8fAyBJ+mYOUAgCojg269nnSdIHICwVieI4B1QIAtrHHbOnfdxha+6jNAKySQwWgsD8JkmfJOm/E/xF9Ta+P2aBiw0hp0m1jzvW+6NZLzQZ3x+z5gB796eoL4SWhy+qt4ni2JDWRMJSkSTpE5aKlr0cAfFOh0x7IiTnt48AqC+EFhENLHaiODZrcgRZZ0c1gIQximN8f8wymA19cOeaU1jayyTpGyeynssY+evr2bcAi7ttp3gktFoHEoFbj+9Z+z9ZXB8KlBX35owPkGaBa0N9IeTLX/8x3oeloiECcOvxPT6Y/Mq8W53+lsMfvwBg9rvfLdGK8m2hD/JHkGX//O519u5P5c4TYPrBBmcvn5n/tYOfzHz/+88sW8/vXrc0pvXgucKdPec9pljcbRtxamOahHgvI5stLkdHdX6KpwDz20fEzXNDpL4QGnGKkTeHDQDeHDaYfrCRAw/uXDNOaOUPTcNhY3x5yZDQYf7w07ncXklPAY6b50bgOjuchWhzxmdzxqc2OfhfJFzg4vX48lIu711R8LIL5WIBgK05aHUiys0CrO8wvryUGl3foU44FFwDy5C6L+ObP3AXoupLj1YnMkSETNw85/X6znvddK/Xd4yGxJbYGxqBKI6pNPpszV1G4mb1Y+TG5IKEnK+IUK8J0bh5br9LGtFKo2fpzdMilBSsNHpsib5qlwR1VgBGhEJEngtxDZyGPlEp7Ls1IBWs0ujxpHwDiHJhm+amM+ytTmQi162dWMCui8h5BL4/xuqEB3jMht57dzkCatK1PeBd1daJ8Kj1iiflG7mXjVg3Yn4BIA39YLfH06fHaSV0kF6d8Fg5HWSq7WA4gbBU5FGrk+sThP3qRAIEuffWznwethNrbeV0YI5VynhabYfchq4GRc9XJ9KjOah3mb7Ye1DvMht6PGwnFmDaIXXUXBekDAG5NrN3gyYm4OVigVYnslSfii9iFVg5tZ3RTWm2sbHSUN/ZOi1d4MMz4JJEVty6R8hFQMA0w2wXJED77UFObKlgo1xH5eqynLehbjZ0ax6WihdpmYLstwesnfk5wyunA/NcIiYOaFv/eRm5rswVpZH0LF9RpUgNu9CsnflWI6sbVK0pZ0OSFVy2YOguWeaVRo9Ko2cJV9Sula8FPvS7oBAEFILAGQGdPq7PN01aH6WIT9azX1+mLf+5eXolH6ezocfID59PXunn+b8FZINjEi5hZAAAAABJRU5ErkJggg==">
 <meta name="claude:search" content="Site d'un serveur Minecraft gratuit pour PC, téléphone et tablette. On y copie l'adresse du serveur, on choisit un jeu dans un menu comme celui d'un jeu vidéo (H Games façon Hunger Games, Brez Wars, la survie avec sa carte zoomable, les mini-jeux), on donne ses disponibilités, signale un bug ou propose une idée, et on voit qui joue dans la semaine. La page est sombre, noir profond, orange braise et or, avec une grande vue du jeu choisi en plein écran et le serveur posé en bas comme dans la liste de Minecraft.">
@@ -193,9 +193,9 @@ h2 em{font-style:normal;color:var(--braise)}
 .formes img{width:26px;height:26px;flex:none}
 .formes button[aria-selected="true"]{background:var(--os);color:var(--noir)}
 .forme{display:grid;gap:18px;margin-top:22px}
-.forme[hidden]{display:none}
+.volet[hidden]{display:none}
 @media (prefers-reduced-motion:no-preference){
-  .forme.entre{animation:monte .45s cubic-bezier(.2,.8,.2,1) both}
+  .volet.entre{animation:monte .45s cubic-bezier(.2,.8,.2,1) both}
 }
 .ligne{display:grid;gap:8px;border:0;min-width:0}
 .ligne>span,.ligne legend{font-size:15.5px;font-weight:700;color:var(--os);padding:0}
@@ -941,17 +941,17 @@ html.js .theme+.theme{margin-top:0}
 </style>
 </head>
 <body>
-<script>(function(b){var i=location.hash.slice(1),a={'hunger-games': 'h-games', 'modes': 'top', 'jeux': 'top', 'classement': 'questions', 'bientot': 'capture-the-flame', 'ash-games': 'h-games', 'flame-raid': 'capture-the-flame', 'iles-de-cendre': 'skyblock'};i=a[i]||i;if(!/^(h-games|brez-wars|capture-the-flame|skyblock|mini-jeux|survie|rejoindre|participer|nouveautes|questions)$/.test(i))i='top';b.dataset.ecran=i;if(i!=='top'){var s=document.createElement('style');s.id='debut';s.textContent='html.js #top{display:none}html.js #'+i+'{display:block!important}html.js .affiche .fond-jeu{visibility:hidden}';document.head.appendChild(s);b.classList.toggle('en-jeu',/^(h-games|brez-wars|capture-the-flame|skyblock|mini-jeux|survie)$/.test(i))}})(document.body)</script>
+<script>(function(b){var i=location.hash.slice(1),a={'hunger-games': 'h-games', 'modes': 'top', 'jeux': 'top', 'classement': 'questions', 'bientot': 'capture-the-flame', 'ash-games': 'h-games', 'flame-raid': 'capture-the-flame', 'iles-de-cendre': 'skyblock'};i=a[i]||i;if(!/^(h-games|brez-wars|capture-the-flame|skyblock|mini-jeux|survie|rejoindre|participer|nouveautes|questions)$/.test(i))i=document.documentElement.dataset.page||'top';b.dataset.ecran=i;if(i!=='top'){var s=document.createElement('style');s.id='debut';s.textContent='html.js #top{display:none}html.js #'+i+'{display:block!important}html.js .affiche .fond-jeu{visibility:hidden}';document.head.appendChild(s);b.classList.toggle('en-jeu',/^(h-games|brez-wars|capture-the-flame|skyblock|mini-jeux|survie)$/.test(i))}})(document.body)</script>
 <main>
   <!-- ====================================================================== L'ÉCRAN TITRE : le menu des jeux -->
   <section class="ecran titre on" id="top" data-ici="h-games" aria-label="Le menu">
     <div class="fonds" aria-hidden="true">
-      <picture><source media="(max-width:820px)" srcset="img/tel/ash.webp"><img class="fond on" data-fond="h-games" data-vie="img/vie/h-games.webp 1" data-vie-tel="img/vie/h-games-tel.webp 1" loading="lazy" src="img/titre/ash.webp" srcset="img/titre/ash-1600.webp 1600w, img/titre/ash.webp 2200w" sizes="100vw" alt=""></picture>
-      <picture><source media="(max-width:820px)" data-srcset="img/tel/brez.webp"><img class="fond" data-fond="brez-wars" data-vie="img/vie/brez-wars.webp .613" data-vie-tel="img/vie/brez-wars-tel.webp 1" data-src="img/titre/brez.webp" alt=""></picture>
-      <picture><source media="(max-width:820px)" data-srcset="img/tel/flame.webp"><img class="fond" data-fond="capture-the-flame" data-vie="img/vie/capture-the-flame.webp 1" data-vie-tel="img/vie/capture-the-flame-tel.webp 1" data-src="img/flame.webp" alt=""></picture>
-      <picture><source media="(max-width:820px)" data-srcset="img/tel/iles.webp"><img class="fond" data-fond="skyblock" data-vie="img/vie/skyblock.webp 1" data-vie-tel="img/vie/skyblock-tel.webp 1" data-src="img/iles.webp" alt=""></picture>
-      <picture><source media="(max-width:820px)" data-srcset="img/tel/mini.webp"><img class="fond" data-fond="mini-jeux" data-vie="img/vie/mini-jeux.webp 1" data-vie-tel="img/vie/mini-jeux-tel.webp 1" data-src="img/titre/mini.webp" alt=""></picture>
-      <picture><source media="(max-width:820px)" data-srcset="img/tel/survie.webp"><img class="fond" data-fond="survie" data-vie="img/vie/survie.webp .46" data-vie-tel="img/vie/survie-tel.webp .567" data-src="img/jeu/survie.webp" alt=""></picture>
+      <picture><source media="(max-width:820px)" type="image/avif" srcset="img/avif/tel/ash-780.avif 780w, img/avif/tel/ash-1170.avif 1170w" sizes="max(100vw, 57vh)"><source media="(max-width:820px)" srcset="img/tel/ash.webp"><source type="image/avif" srcset="img/avif/titre/ash-1600.avif 1600w, img/avif/titre/ash-2200.avif 2200w" sizes="max(100vw, 167vh)"><img class="fond on" data-fond="h-games" data-vie="img/vie/h-games.webp 1" data-vie-tel="img/vie/h-games-tel.webp 1" loading="lazy" src="img/titre/ash.webp" alt="" style="background-image:linear-gradient(#c7a3c7,#d5a7b3,#cb9778,#866339,#876629)"></picture>
+      <picture><source media="(max-width:820px)" type="image/avif" data-srcset="img/avif/tel/brez-780.avif 780w, img/avif/tel/brez-900.avif 900w" sizes="max(100vw, 57vh)"><source media="(max-width:820px)" data-srcset="img/tel/brez.webp"><source type="image/avif" data-srcset="img/avif/titre/brez-1600.avif 1600w, img/avif/titre/brez-2200.avif 2200w" sizes="max(100vw, 167vh)"><img class="fond" data-fond="brez-wars" data-vie="img/vie/brez-wars.webp .613" data-vie-tel="img/vie/brez-wars-tel.webp 1" data-src="img/titre/brez.webp" alt="" style="background-image:linear-gradient(#cda5c0,#d79ea5,#90553d,#70391e,#955758)"></picture>
+      <picture><source media="(max-width:820px)" type="image/avif" data-srcset="img/avif/tel/flame-780.avif 780w, img/avif/tel/flame-1170.avif 1170w" sizes="max(100vw, 57vh)"><source media="(max-width:820px)" data-srcset="img/tel/flame.webp"><source type="image/avif" data-srcset="img/avif/flame-1600.avif 1600w, img/avif/flame-2400.avif 2400w, img/avif/flame-3200.avif 3200w" sizes="max(100vw, 167vh)"><img class="fond" data-fond="capture-the-flame" data-vie="img/vie/capture-the-flame.webp 1" data-vie-tel="img/vie/capture-the-flame-tel.webp 1" data-src="img/flame.webp" alt="" style="background-image:linear-gradient(#a78294,#724944,#3a1716,#685221,#908224)"></picture>
+      <picture><source media="(max-width:820px)" type="image/avif" data-srcset="img/avif/tel/iles-780.avif 780w, img/avif/tel/iles-1170.avif 1170w" sizes="max(100vw, 57vh)"><source media="(max-width:820px)" data-srcset="img/tel/iles.webp"><source type="image/avif" data-srcset="img/avif/iles-1600.avif 1600w, img/avif/iles-2400.avif 2400w, img/avif/iles-3200.avif 3200w" sizes="max(100vw, 167vh)"><img class="fond" data-fond="skyblock" data-vie="img/vie/skyblock.webp 1" data-vie-tel="img/vie/skyblock-tel.webp 1" data-src="img/iles.webp" alt="" style="background-image:linear-gradient(#d2a8c2,#d59588,#b17a4f,#a87e47,#aa7b34)"></picture>
+      <picture><source media="(max-width:820px)" type="image/avif" data-srcset="img/avif/tel/mini-780.avif 780w, img/avif/tel/mini-900.avif 900w" sizes="max(100vw, 57vh)"><source media="(max-width:820px)" data-srcset="img/tel/mini.webp"><source type="image/avif" data-srcset="img/avif/titre/mini-1600.avif 1600w, img/avif/titre/mini-2400.avif 2400w, img/avif/titre/mini-3200.avif 3200w" sizes="max(100vw, 167vh)"><img class="fond" data-fond="mini-jeux" data-vie="img/vie/mini-jeux.webp 1" data-vie-tel="img/vie/mini-jeux-tel.webp 1" data-src="img/titre/mini.webp" alt="" style="background-image:linear-gradient(#c78582,#ac6a62,#875855,#684243,#664731)"></picture>
+      <picture><source media="(max-width:820px)" type="image/avif" data-srcset="img/avif/tel/survie-780.avif 780w, img/avif/tel/survie-900.avif 900w" sizes="max(100vw, 57vh)"><source media="(max-width:820px)" data-srcset="img/tel/survie.webp"><source type="image/avif" data-srcset="img/avif/jeu/survie-1600.avif 1600w, img/avif/jeu/survie-2400.avif 2400w, img/avif/jeu/survie-3200.avif 3200w" sizes="max(100vw, 167vh)"><img class="fond" data-fond="survie" data-vie="img/vie/survie.webp .46" data-vie-tel="img/vie/survie-tel.webp .567" data-src="img/jeu/survie.webp" alt="" style="background-image:linear-gradient(#dcadbd,#dcaa8c,#7c5d41,#693c4e,#552931)"></picture>
     </div>
     <div class="gauche">
       <h1 class="titre-blocs" aria-label="Cendres MC"><span class="grand"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 912 237">
@@ -3126,30 +3126,30 @@ html.js .theme+.theme{margin-top:0}
 </svg></span></h1>
       <p class="quoi">Serveur Minecraft <b>gratuit</b>, sur PC, téléphone et tablette.</p>
       <nav aria-label="Les jeux"><ul class="menu">
-        <li class="on" data-jeu="h-games"><a href="#h-games"><img class="px" src="img/icones/ash.svg" width="64" height="64" alt=""><b>H Games</b><i class="compte" data-mode="ash" hidden></i></a>
-          <div class="fiche"><p>Un terrain, des coffres, une zone de cendres qui avance.</p><p class="qui">Seul contre des tributs, chacun pour soi ou en équipe</p><a class="voir" href="#h-games" tabindex="-1" aria-label="Voir le jeu : H Games">Voir le jeu</a></div></li>
-        <li data-jeu="brez-wars"><a href="#brez-wars"><img class="px" src="img/icones/brez.svg" width="64" height="64" alt=""><b>Brez Wars</b><i class="compte" data-mode="brez" hidden></i></a>
-          <div class="fiche"><p>Protège le feu de ton équipe, éteins celui des autres.</p><p class="qui">Seul avec des tributs, ou à plusieurs en équipe</p><a class="voir" href="#brez-wars" tabindex="-1" aria-label="Voir le jeu : Brez Wars">Voir le jeu</a></div></li>
-        <li data-jeu="capture-the-flame"><a href="#capture-the-flame"><img class="px" src="img/icones/flamme.svg" width="64" height="64" alt=""><b>Capture the Flame</b></a>
-          <div class="fiche"><p>Vole la Flamme de l'autre camp et ramène-la chez toi.</p><p class="qui">Seul avec des tributs, ou deux camps dès 2 joueurs</p><a class="voir" href="#capture-the-flame" tabindex="-1" aria-label="Voir le jeu : Capture the Flame">Voir le jeu</a></div></li>
-        <li data-jeu="skyblock"><a href="#skyblock"><img class="px" src="img/objets/oak_sapling.png" width="64" height="64" alt=""><b>Skyblock</b><i class="compte" data-mode="iles" hidden></i></a>
-          <div class="fiche"><p>Une île rien qu'à toi, au-dessus du vide. <span class="insec">Fais-la</span> grandir.</p><p class="qui">Seul, ou jusqu'à 4 sur la même île</p><a class="voir" href="#skyblock" tabindex="-1" aria-label="Voir le jeu : Skyblock">Voir le jeu</a></div></li>
-        <li data-jeu="mini-jeux"><a href="#mini-jeux"><img class="px" src="img/icones/mini.svg" width="64" height="64" alt=""><b>Mini-jeux</b><i class="compte" data-mode="mini" hidden></i></a>
-          <div class="fiche"><p>Des parties de quelques minutes, lancées en un clic.</p><p class="qui">Seul contre un tribut ou la montre, ou contre un ami</p><a class="voir" href="#mini-jeux" tabindex="-1" aria-label="Voir le jeu : Mini-jeux">Voir le jeu</a></div></li>
-        <li data-jeu="survie"><a href="#survie"><img class="px" src="img/icones/survie.svg" width="64" height="64" alt=""><b>Survie</b><i class="compte" data-mode="survie" hidden></i></a>
-          <div class="fiche"><p>Une immense carte, ouverte jour et nuit. Ce que tu construis y reste.</p><p class="qui">Seul ou à plusieurs, à toute heure</p><a class="voir" href="#survie" tabindex="-1" aria-label="Voir le jeu : Survie">Voir le jeu</a></div></li>
+        <li class="on" data-jeu="h-games"><a href="h-games/"><img class="px" src="img/icones/ash.svg" width="64" height="64" alt=""><b>H Games</b><i class="compte" data-mode="ash" hidden></i></a>
+          <div class="fiche"><p>Un terrain, des coffres, une zone de cendres qui avance.</p><p class="qui">Seul contre des tributs, chacun pour soi ou en équipe</p><a class="voir" href="h-games/" tabindex="-1" aria-label="Voir le jeu : H Games">Voir le jeu</a></div></li>
+        <li data-jeu="brez-wars"><a href="brez-wars/"><img class="px" src="img/icones/brez.svg" width="64" height="64" alt=""><b>Brez Wars</b><i class="compte" data-mode="brez" hidden></i></a>
+          <div class="fiche"><p>Protège le feu de ton équipe, éteins celui des autres.</p><p class="qui">Seul avec des tributs, ou à plusieurs en équipe</p><a class="voir" href="brez-wars/" tabindex="-1" aria-label="Voir le jeu : Brez Wars">Voir le jeu</a></div></li>
+        <li data-jeu="capture-the-flame"><a href="capture-the-flame/"><img class="px" src="img/icones/flamme.svg" width="64" height="64" alt=""><b>Capture the Flame</b></a>
+          <div class="fiche"><p>Vole la Flamme de l'autre camp et ramène-la chez toi.</p><p class="qui">Seul avec des tributs, ou deux camps dès 2 joueurs</p><a class="voir" href="capture-the-flame/" tabindex="-1" aria-label="Voir le jeu : Capture the Flame">Voir le jeu</a></div></li>
+        <li data-jeu="skyblock"><a href="skyblock/"><img class="px" src="img/objets/oak_sapling.png" width="64" height="64" alt=""><b>Skyblock</b><i class="compte" data-mode="iles" hidden></i></a>
+          <div class="fiche"><p>Une île rien qu'à toi, au-dessus du vide. <span class="insec">Fais-la</span> grandir.</p><p class="qui">Seul, ou jusqu'à 4 sur la même île</p><a class="voir" href="skyblock/" tabindex="-1" aria-label="Voir le jeu : Skyblock">Voir le jeu</a></div></li>
+        <li data-jeu="mini-jeux"><a href="mini-jeux/"><img class="px" src="img/icones/mini.svg" width="64" height="64" alt=""><b>Mini-jeux</b><i class="compte" data-mode="mini" hidden></i></a>
+          <div class="fiche"><p>Des parties de quelques minutes, lancées en un clic.</p><p class="qui">Seul contre un tribut ou la montre, ou contre un ami</p><a class="voir" href="mini-jeux/" tabindex="-1" aria-label="Voir le jeu : Mini-jeux">Voir le jeu</a></div></li>
+        <li data-jeu="survie"><a href="survie/"><img class="px" src="img/icones/survie.svg" width="64" height="64" alt=""><b>Survie</b><i class="compte" data-mode="survie" hidden></i></a>
+          <div class="fiche"><p>Une immense carte, ouverte jour et nuit. Ce que tu construis y reste.</p><p class="qui">Seul ou à plusieurs, à toute heure</p><a class="voir" href="survie/" tabindex="-1" aria-label="Voir le jeu : Survie">Voir le jeu</a></div></li>
       </ul></nav>
       <nav aria-label="Le site"><ul class="menu-bas">
-        <li><a href="#rejoindre">Rejoindre</a></li><li><a href="#participer">Participer</a></li><li><a href="#nouveautes">Nouveautés</a></li><li><a href="#questions">Questions</a></li><li><a href="https://discord.gg/XNAFCwQxMy">Discord</a></li>
+        <li><a href="rejoindre/">Rejoindre</a></li><li><a href="participer/">Participer</a></li><li><a href="nouveautes/">Nouveautés</a></li><li><a href="questions/">Questions</a></li><li><a href="https://discord.gg/XNAFCwQxMy">Discord</a></li>
       </ul>
       <p class="legal">Serveur en bêta. Pas un produit officiel Minecraft, ni associé à Mojang ou Microsoft.</p></nav>
     </div>
   </section>
 
   <!-- ====================================================================== LA PAGE DE CHAQUE JEU -->
-  <section class="ecran jeu" id="h-games" data-graine="36" data-part=".8,.75" aria-labelledby="t-h-games" data-avant="survie" data-apres="brez-wars">
+  <section class="ecran jeu" id="h-games" data-titre="H Games, façon Hunger Games · Cendres MC" data-graine="36" data-part=".8,.75" aria-labelledby="t-h-games" data-avant="survie" data-apres="brez-wars">
       <div class="affiche">
-        <div class="scene"><div class="lieu"><picture><source media="(max-width:820px)" srcset="img/tel/ash.webp" width="900" height="1600"><img width="2200" height="1320" loading="lazy" class="fond-jeu" src="img/titre/ash.webp" srcset="img/titre/ash-1600.webp 1600w, img/titre/ash.webp 2200w" sizes="100vw" alt="Le centre d'une arène des H Games au soleil couchant : des rangées de coquelicots, une allée de pierre, et une corne d'abondance en fer autour des coffres"></picture></div></div>
+        <div class="scene"><div class="lieu"><picture><source media="(max-width:820px)" type="image/avif" srcset="img/avif/tel/ash-780.avif 780w, img/avif/tel/ash-1170.avif 1170w" sizes="max(100vw, 57vh)" width="900" height="1600"><source media="(max-width:820px)" srcset="img/tel/ash.webp" width="900" height="1600"><source type="image/avif" srcset="img/avif/titre/ash-1600.avif 1600w, img/avif/titre/ash-2200.avif 2200w" sizes="max(100vw, 167vh)"><img width="2200" height="1320" loading="lazy" class="fond-jeu" src="img/titre/ash.webp" alt="Le centre d'une arène des H Games au soleil couchant : des rangées de coquelicots, une allée de pierre, et une corne d'abondance en fer autour des coffres" style="background-image:linear-gradient(#c7a3c7,#d5a7b3,#cb9778,#866339,#876629)"></picture></div></div>
         <div class="affiche-texte">
           <p class="genre">Grand jeu · <span>façon Hunger Games</span></p>
           <h2 class="nom-jeu" id="t-h-games" role="heading" aria-level="1" tabindex="-1">H Games</h2>
@@ -3175,9 +3175,9 @@ html.js .theme+.theme{margin-top:0}
       <div class="vues">
         <h3 aria-level="2">En jeu</h3>
         <div class="vues-liste" tabindex="0" role="group" aria-label="Les vues en jeu">
-          <figure><img src="img/jeu/ash-pyramide.webp" srcset="img/petit/jeu/ash-pyramide.webp 1020w, img/jeu/ash-pyramide.webp 1600w" sizes="(max-width:760px) 76vw, 30vw" width="1600" height="1000" loading="lazy" alt="La Pyramide au centre de l'arène, au soleil couchant : des marches de basalte et des coffres à chaque étage"><figcaption><b>La Pyramide</b><span>Neuf coffres au centre. Les plus proches, et les plus disputés.</span></figcaption></figure>
-          <figure><img src="img/jeu/ash-mage.webp" srcset="img/petit/jeu/ash-mage.webp 1020w, img/jeu/ash-mage.webp 1600w" sizes="(max-width:760px) 76vw, 30vw" width="1600" height="1000" loading="lazy" alt="La tour du mage sur sa colline : un toit de cuivre vert, des vitraux violets et des lanternes qui flottent autour"><figcaption><b>La tour du mage</b><span>Une table d'enchantement et un coffre. Tu la repères à ses lanternes violettes.</span></figcaption></figure>
-          <figure><img src="img/jeu/ash-moulin.webp" srcset="img/petit/jeu/ash-moulin.webp 1020w, img/jeu/ash-moulin.webp 1600w" sizes="(max-width:760px) 76vw, 30vw" width="1600" height="1000" loading="lazy" alt="Le Moulin des Plaines en haut d'une butte, ses ailes blanches devant le ciel du soir"><figcaption><b>Le Moulin</b><span>Chaque terrain a son grand lieu, gardé et bien rempli. Dans les Plaines, c'est lui.</span></figcaption></figure>
+          <figure><picture><source type="image/avif" srcset="img/avif/jeu/ash-pyramide-640.avif 640w, img/avif/jeu/ash-pyramide-1020.avif 1020w, img/avif/jeu/ash-pyramide-1600.avif 1600w" sizes="(max-width:760px) 76vw, 30vw"><img src="img/jeu/ash-pyramide.webp" srcset="img/petit/jeu/ash-pyramide.webp 1020w, img/jeu/ash-pyramide.webp 1600w" sizes="(max-width:760px) 76vw, 30vw" width="1600" height="1000" loading="lazy" alt="La Pyramide au centre de l'arène, au soleil couchant : des marches de basalte et des coffres à chaque étage" style="background-image:linear-gradient(#c8a9c7,#d8afb7,#9f7659,#614842,#8b7590)"></picture><figcaption><b>La Pyramide</b><span>Neuf coffres au centre. Les plus proches, et les plus disputés.</span></figcaption></figure>
+          <figure><picture><source type="image/avif" srcset="img/avif/jeu/ash-mage-640.avif 640w, img/avif/jeu/ash-mage-1020.avif 1020w, img/avif/jeu/ash-mage-1600.avif 1600w" sizes="(max-width:760px) 76vw, 30vw"><img src="img/jeu/ash-mage.webp" srcset="img/petit/jeu/ash-mage.webp 1020w, img/jeu/ash-mage.webp 1600w" sizes="(max-width:760px) 76vw, 30vw" width="1600" height="1000" loading="lazy" alt="La tour du mage sur sa colline : un toit de cuivre vert, des vitraux violets et des lanternes qui flottent autour" style="background-image:linear-gradient(#ac9ebf,#a38d9d,#a58279,#927750,#4e4c14)"></picture><figcaption><b>La tour du mage</b><span>Une table d'enchantement et un coffre. Tu la repères à ses lanternes violettes.</span></figcaption></figure>
+          <figure><picture><source type="image/avif" srcset="img/avif/jeu/ash-moulin-640.avif 640w, img/avif/jeu/ash-moulin-1020.avif 1020w, img/avif/jeu/ash-moulin-1600.avif 1600w" sizes="(max-width:760px) 76vw, 30vw"><img src="img/jeu/ash-moulin.webp" srcset="img/petit/jeu/ash-moulin.webp 1020w, img/jeu/ash-moulin.webp 1600w" sizes="(max-width:760px) 76vw, 30vw" width="1600" height="1000" loading="lazy" alt="Le Moulin des Plaines en haut d'une butte, ses ailes blanches devant le ciel du soir" style="background-image:linear-gradient(#bfa6c9,#cdaabe,#d6a68b,#6c622e,#5d4b11)"></picture><figcaption><b>Le Moulin</b><span>Chaque terrain a son grand lieu, gardé et bien rempli. Dans les Plaines, c'est lui.</span></figcaption></figure>
         </div>
       </div>
       <div class="savoir" id="savoir-h-games">
@@ -3193,12 +3193,12 @@ html.js .theme+.theme{margin-top:0}
         </div>
       </div>
       </div>
-      <a class="suivant" href="#brez-wars"><picture><source media="(max-width:820px)" srcset="img/tel/brez.webp"><img src="img/titre/brez.webp" loading="lazy" alt=""></picture><span>Jeu suivant</span><b>Brez Wars</b></a>
+      <a class="suivant" href="brez-wars/"><picture><source media="(max-width:820px)" type="image/avif" srcset="img/avif/tel/brez-780.avif 780w, img/avif/tel/brez-900.avif 900w" sizes="max(100vw, 57vh)"><source media="(max-width:820px)" srcset="img/tel/brez.webp"><source type="image/avif" srcset="img/avif/titre/brez-1600.avif 1600w, img/avif/titre/brez-2200.avif 2200w" sizes="max(100vw, 167vh)"><img src="img/titre/brez.webp" loading="lazy" alt="" style="background-image:linear-gradient(#cda5c0,#d79ea5,#90553d,#70391e,#955758)"></picture><span>Jeu suivant</span><b>Brez Wars</b></a>
   </section>
 
-  <section class="ecran jeu" id="brez-wars" data-graine="14" data-part=".7,.76" aria-labelledby="t-brez-wars" data-avant="h-games" data-apres="capture-the-flame">
+  <section class="ecran jeu" id="brez-wars" data-titre="Brez Wars, protège ton feu · Cendres MC" data-graine="14" data-part=".7,.76" aria-labelledby="t-brez-wars" data-avant="h-games" data-apres="capture-the-flame">
       <div class="affiche">
-        <div class="scene"><div class="lieu"><picture><source media="(max-width:820px)" srcset="img/tel/brez.webp" width="900" height="1600"><img width="2200" height="1320" loading="lazy" class="fond-jeu" src="img/titre/brez.webp" alt="Le Marché de Brez Wars vu depuis la rivière, au soleil couchant : un étal à rayures, le drapeau aux quatre couleurs, et des cerisiers qui se reflètent dans l'eau"></picture></div></div>
+        <div class="scene"><div class="lieu"><picture><source media="(max-width:820px)" type="image/avif" srcset="img/avif/tel/brez-780.avif 780w, img/avif/tel/brez-900.avif 900w" sizes="max(100vw, 57vh)" width="900" height="1600"><source media="(max-width:820px)" srcset="img/tel/brez.webp" width="900" height="1600"><source type="image/avif" srcset="img/avif/titre/brez-1600.avif 1600w, img/avif/titre/brez-2200.avif 2200w" sizes="max(100vw, 167vh)"><img width="2200" height="1320" loading="lazy" class="fond-jeu" src="img/titre/brez.webp" alt="Le Marché de Brez Wars vu depuis la rivière, au soleil couchant : un étal à rayures, le drapeau aux quatre couleurs, et des cerisiers qui se reflètent dans l'eau" style="background-image:linear-gradient(#cda5c0,#d79ea5,#90553d,#70391e,#955758)"></picture></div></div>
         <div class="affiche-texte">
           <p class="genre">Grand jeu · <span>en équipe</span></p>
           <h2 class="nom-jeu" id="t-brez-wars" role="heading" aria-level="1" tabindex="-1">Brez Wars</h2>
@@ -3224,9 +3224,9 @@ html.js .theme+.theme{margin-top:0}
       <div class="vues">
         <h3 aria-level="2">En jeu</h3>
         <div class="vues-liste" tabindex="0" role="group" aria-label="Les vues en jeu">
-          <figure><img src="img/jeu/brez-camp.webp" srcset="img/petit/jeu/brez-camp.webp 1020w, img/jeu/brez-camp.webp 1600w" sizes="(max-width:760px) 76vw, 30vw" width="1600" height="1000" loading="lazy" alt="Le camp des rouges au soleil couchant : le feu sur sa place de pierre, des lanternes et trois maisons à colombages"><figcaption><b>Ton camp</b><span>Ton feu au milieu, les ateliers autour. C'est lui que tu défends.</span></figcaption></figure>
-          <figure><img src="img/jeu/brez-marche.webp" srcset="img/petit/jeu/brez-marche.webp 1020w, img/jeu/brez-marche.webp 1600w" sizes="(max-width:760px) 76vw, 30vw" width="1600" height="1000" loading="lazy" alt="Le puits du Marché sous son toit de cuivre, entre les étals rayés et les cerisiers"><figcaption><b>Le Marché</b><span>Le puits au centre, les marchands autour. Il ouvre après la préparation.</span></figcaption></figure>
-          <figure><img src="img/jeu/brez-lac.webp" srcset="img/petit/jeu/brez-lac.webp 1020w, img/jeu/brez-lac.webp 1600w" sizes="(max-width:760px) 76vw, 30vw" width="1600" height="1000" loading="lazy" alt="Le lac de Brez Wars : un îlot vert, des cerisiers sur la rive et le soleil qui se couche derrière"><figcaption><b>Le lac</b><span>Entre deux camps, un îlot avec du fer et du charbon.</span></figcaption></figure>
+          <figure><picture><source type="image/avif" srcset="img/avif/jeu/brez-camp-640.avif 640w, img/avif/jeu/brez-camp-1020.avif 1020w, img/avif/jeu/brez-camp-1600.avif 1600w" sizes="(max-width:760px) 76vw, 30vw"><img src="img/jeu/brez-camp.webp" srcset="img/petit/jeu/brez-camp.webp 1020w, img/jeu/brez-camp.webp 1600w" sizes="(max-width:760px) 76vw, 30vw" width="1600" height="1000" loading="lazy" alt="Le camp des rouges au soleil couchant : le feu sur sa place de pierre, des lanternes et trois maisons à colombages" style="background-image:linear-gradient(#dbb2c6,#c4937a,#955026,#5f2320,#6e3d2a)"></picture><figcaption><b>Ton camp</b><span>Ton feu au milieu, les ateliers autour. C'est lui que tu défends.</span></figcaption></figure>
+          <figure><picture><source type="image/avif" srcset="img/avif/jeu/brez-marche-640.avif 640w, img/avif/jeu/brez-marche-1020.avif 1020w, img/avif/jeu/brez-marche-1600.avif 1600w" sizes="(max-width:760px) 76vw, 30vw"><img src="img/jeu/brez-marche.webp" srcset="img/petit/jeu/brez-marche.webp 1020w, img/jeu/brez-marche.webp 1600w" sizes="(max-width:760px) 76vw, 30vw" width="1600" height="1000" loading="lazy" alt="Le puits du Marché sous son toit de cuivre, entre les étals rayés et les cerisiers" style="background-image:linear-gradient(#bc8696,#9e6263,#472726,#382533,#362a6b)"></picture><figcaption><b>Le Marché</b><span>Le puits au centre, les marchands autour. Il ouvre après la préparation.</span></figcaption></figure>
+          <figure><picture><source type="image/avif" srcset="img/avif/jeu/brez-lac-640.avif 640w, img/avif/jeu/brez-lac-1020.avif 1020w, img/avif/jeu/brez-lac-1600.avif 1600w" sizes="(max-width:760px) 76vw, 30vw"><img src="img/jeu/brez-lac.webp" srcset="img/petit/jeu/brez-lac.webp 1020w, img/jeu/brez-lac.webp 1600w" sizes="(max-width:760px) 76vw, 30vw" width="1600" height="1000" loading="lazy" alt="Le lac de Brez Wars : un îlot vert, des cerisiers sur la rive et le soleil qui se couche derrière" style="background-image:linear-gradient(#dab0b8,#e7b8a3,#92654a,#8a7246,#a27c82)"></picture><figcaption><b>Le lac</b><span>Entre deux camps, un îlot avec du fer et du charbon.</span></figcaption></figure>
         </div>
       </div>
       <div class="savoir" id="savoir-brez-wars">
@@ -3241,12 +3241,12 @@ html.js .theme+.theme{margin-top:0}
         </div>
       </div>
       </div>
-      <a class="suivant" href="#capture-the-flame"><picture><source media="(max-width:820px)" srcset="img/tel/flame.webp"><img src="img/flame.webp" loading="lazy" alt=""></picture><span>Jeu suivant</span><b>Capture the Flame</b></a>
+      <a class="suivant" href="capture-the-flame/"><picture><source media="(max-width:820px)" type="image/avif" srcset="img/avif/tel/flame-780.avif 780w, img/avif/tel/flame-1170.avif 1170w" sizes="max(100vw, 57vh)"><source media="(max-width:820px)" srcset="img/tel/flame.webp"><source type="image/avif" srcset="img/avif/flame-1600.avif 1600w, img/avif/flame-2400.avif 2400w, img/avif/flame-3200.avif 3200w" sizes="max(100vw, 167vh)"><img src="img/flame.webp" loading="lazy" alt="" style="background-image:linear-gradient(#a78294,#724944,#3a1716,#685221,#908224)"></picture><span>Jeu suivant</span><b>Capture the Flame</b></a>
   </section>
 
-  <section class="ecran jeu" id="capture-the-flame" data-graine="47" data-part=".72,.68" aria-labelledby="t-capture-the-flame" data-avant="brez-wars" data-apres="skyblock">
+  <section class="ecran jeu" id="capture-the-flame" data-titre="Capture the Flame, vole la Flamme · Cendres MC" data-graine="47" data-part=".72,.68" aria-labelledby="t-capture-the-flame" data-avant="brez-wars" data-apres="skyblock">
       <div class="affiche">
-        <div class="scene"><div class="lieu"><picture><source media="(max-width:820px)" srcset="img/tel/flame.webp" width="900" height="1600"><img width="2200" height="1320" loading="lazy" class="fond-jeu" src="img/flame.webp" alt="La vallée de Capture the Flame au soleil couchant : des fleurs et de la terre brûlée au premier plan, la forteresse au fond, et la braise qui perce les montagnes"></picture></div></div>
+        <div class="scene"><div class="lieu"><picture><source media="(max-width:820px)" type="image/avif" srcset="img/avif/tel/flame-780.avif 780w, img/avif/tel/flame-1170.avif 1170w" sizes="max(100vw, 57vh)" width="900" height="1600"><source media="(max-width:820px)" srcset="img/tel/flame.webp" width="900" height="1600"><source type="image/avif" srcset="img/avif/flame-1600.avif 1600w, img/avif/flame-2400.avif 2400w, img/avif/flame-3200.avif 3200w" sizes="max(100vw, 167vh)"><img width="2200" height="1320" loading="lazy" class="fond-jeu" src="img/flame.webp" alt="La vallée de Capture the Flame au soleil couchant : des fleurs et de la terre brûlée au premier plan, la forteresse au fond, et la braise qui perce les montagnes" style="background-image:linear-gradient(#a78294,#724944,#3a1716,#685221,#908224)"></picture></div></div>
         <div class="affiche-texte">
           <p class="genre">Grand jeu · <span>vole la Flamme</span></p>
           <h2 class="nom-jeu" id="t-capture-the-flame" role="heading" aria-level="1" tabindex="-1">Capture the Flame</h2>
@@ -3271,9 +3271,9 @@ html.js .theme+.theme{margin-top:0}
       <div class="vues">
         <h3 aria-level="2">En jeu</h3>
         <div class="vues-liste" tabindex="0" role="group" aria-label="Les vues en jeu">
-          <figure><img src="img/jeu/flame-porte.webp" srcset="img/petit/jeu/flame-porte.webp 1020w, img/jeu/flame-porte.webp 1600w" sizes="(max-width:760px) 76vw, 30vw" width="1600" height="1000" loading="lazy" alt="La forteresse rouge vue du chemin : une grande porte entre deux tours, et la braise dans la montagne"><figcaption><b>La porte</b><span>Le chemin le plus court passe par elle. Il faut la casser.</span></figcaption></figure>
-          <figure><img src="img/jeu/flame-forge.webp" srcset="img/petit/jeu/flame-forge.webp 1020w, img/jeu/flame-forge.webp 1600w" sizes="(max-width:760px) 76vw, 30vw" width="1600" height="1000" loading="lazy" alt="La Forge au milieu de la vallée : un toit de pierre sur quatre piliers, dans l'herbe et les fleurs"><figcaption><b>La Forge</b><span>Au milieu de la vallée. Le camp qui la tient relève sa porte tombée.</span></figcaption></figure>
-          <figure><img src="img/jeu/flame-galerie.webp" srcset="img/petit/jeu/flame-galerie.webp 1020w, img/jeu/flame-galerie.webp 1600w" sizes="(max-width:760px) 76vw, 30vw" width="1600" height="1000" loading="lazy" alt="L'entrée de la galerie de mine : un cadre de bois, deux lanternes et une bannière rouge au pied de la falaise, la forteresse au fond"><figcaption><b>La galerie</b><span>L'entrée du long détour : plus lent, mais sans porte à casser.</span></figcaption></figure>
+          <figure><picture><source type="image/avif" srcset="img/avif/jeu/flame-porte-640.avif 640w, img/avif/jeu/flame-porte-1020.avif 1020w, img/avif/jeu/flame-porte-1600.avif 1600w" sizes="(max-width:760px) 76vw, 30vw"><img src="img/jeu/flame-porte.webp" srcset="img/petit/jeu/flame-porte.webp 1020w, img/jeu/flame-porte.webp 1600w" sizes="(max-width:760px) 76vw, 30vw" width="1600" height="1000" loading="lazy" alt="La forteresse rouge vue du chemin : une grande porte entre deux tours, et la braise dans la montagne" style="background-image:linear-gradient(#9f737c,#945b4e,#8f4739,#92634a,#984d27)"></picture><figcaption><b>La porte</b><span>Le chemin le plus court passe par elle. Il faut la casser.</span></figcaption></figure>
+          <figure><picture><source type="image/avif" srcset="img/avif/jeu/flame-forge-640.avif 640w, img/avif/jeu/flame-forge-1020.avif 1020w, img/avif/jeu/flame-forge-1600.avif 1600w" sizes="(max-width:760px) 76vw, 30vw"><img src="img/jeu/flame-forge.webp" srcset="img/petit/jeu/flame-forge.webp 1020w, img/jeu/flame-forge.webp 1600w" sizes="(max-width:760px) 76vw, 30vw" width="1600" height="1000" loading="lazy" alt="La Forge au milieu de la vallée : un toit de pierre sur quatre piliers, dans l'herbe et les fleurs" style="background-image:linear-gradient(#8e717a,#583f39,#413127,#55532a,#5a6729)"></picture><figcaption><b>La Forge</b><span>Au milieu de la vallée. Le camp qui la tient relève sa porte tombée.</span></figcaption></figure>
+          <figure><picture><source type="image/avif" srcset="img/avif/jeu/flame-galerie-640.avif 640w, img/avif/jeu/flame-galerie-1020.avif 1020w, img/avif/jeu/flame-galerie-1600.avif 1600w" sizes="(max-width:760px) 76vw, 30vw"><img src="img/jeu/flame-galerie.webp" srcset="img/petit/jeu/flame-galerie.webp 1020w, img/jeu/flame-galerie.webp 1600w" sizes="(max-width:760px) 76vw, 30vw" width="1600" height="1000" loading="lazy" alt="L'entrée de la galerie de mine : un cadre de bois, deux lanternes et une bannière rouge au pied de la falaise, la forteresse au fond" style="background-image:linear-gradient(#cbb5a0,#ac8f6f,#70482f,#563b26,#725e2b)"></picture><figcaption><b>La galerie</b><span>L'entrée du long détour : plus lent, mais sans porte à casser.</span></figcaption></figure>
         </div>
       </div>
       <div class="savoir" id="savoir-capture-the-flame">
@@ -3288,12 +3288,12 @@ html.js .theme+.theme{margin-top:0}
         </div>
       </div>
       </div>
-      <a class="suivant" href="#skyblock"><picture><source media="(max-width:820px)" srcset="img/tel/iles.webp"><img src="img/iles.webp" loading="lazy" alt=""></picture><span>Jeu suivant</span><b>Skyblock</b></a>
+      <a class="suivant" href="skyblock/"><picture><source media="(max-width:820px)" type="image/avif" srcset="img/avif/tel/iles-780.avif 780w, img/avif/tel/iles-1170.avif 1170w" sizes="max(100vw, 57vh)"><source media="(max-width:820px)" srcset="img/tel/iles.webp"><source type="image/avif" srcset="img/avif/iles-1600.avif 1600w, img/avif/iles-2400.avif 2400w, img/avif/iles-3200.avif 3200w" sizes="max(100vw, 167vh)"><img src="img/iles.webp" loading="lazy" alt="" style="background-image:linear-gradient(#d2a8c2,#d59588,#b17a4f,#a87e47,#aa7b34)"></picture><span>Jeu suivant</span><b>Skyblock</b></a>
   </section>
 
-  <section class="ecran jeu" id="skyblock" data-graine="55" data-part=".74,.76" data-second="img/jeu/ile-grande.webp" aria-labelledby="t-skyblock" data-avant="capture-the-flame" data-apres="mini-jeux">
+  <section class="ecran jeu" id="skyblock" data-titre="Skyblock, ton île dans le ciel · Cendres MC" data-graine="55" data-part=".74,.76" data-second="img/jeu/ile-grande.webp" aria-labelledby="t-skyblock" data-avant="capture-the-flame" data-apres="mini-jeux">
       <div class="affiche">
-        <div class="scene"><div class="lieu"><picture><source media="(max-width:820px)" srcset="img/tel/iles.webp" width="900" height="1600"><img width="2200" height="1320" loading="lazy" class="fond-jeu" src="img/iles.webp" alt="La Place des îles vue d'une petite île voisine, au soleil couchant : un grand cerisier à lanternes, les étals des marchands, et des îles qui flottent autour"></picture></div></div>
+        <div class="scene"><div class="lieu"><picture><source media="(max-width:820px)" type="image/avif" srcset="img/avif/tel/iles-780.avif 780w, img/avif/tel/iles-1170.avif 1170w" sizes="max(100vw, 57vh)" width="900" height="1600"><source media="(max-width:820px)" srcset="img/tel/iles.webp" width="900" height="1600"><source type="image/avif" srcset="img/avif/iles-1600.avif 1600w, img/avif/iles-2400.avif 2400w, img/avif/iles-3200.avif 3200w" sizes="max(100vw, 167vh)"><img width="2200" height="1320" loading="lazy" class="fond-jeu" src="img/iles.webp" alt="La Place des îles vue d'une petite île voisine, au soleil couchant : un grand cerisier à lanternes, les étals des marchands, et des îles qui flottent autour" style="background-image:linear-gradient(#d2a8c2,#d59588,#b17a4f,#a87e47,#aa7b34)"></picture></div></div>
         <div class="affiche-texte">
           <p class="genre">Toujours ouvert · <span>ton île dans le ciel</span></p>
           <h2 class="nom-jeu" id="t-skyblock" role="heading" aria-level="1" tabindex="-1">Skyblock</h2>
@@ -3318,9 +3318,9 @@ html.js .theme+.theme{margin-top:0}
       <div class="vues">
         <h3 aria-level="2">En jeu</h3>
         <div class="vues-liste" tabindex="0" role="group" aria-label="Les vues en jeu">
-          <figure><img src="img/jeu/ile-depart.webp" srcset="img/petit/jeu/ile-depart.webp 1020w, img/jeu/ile-depart.webp 1600w" sizes="(max-width:760px) 76vw, 30vw" width="1600" height="1000" loading="lazy" alt="Une île de départ flottant dans le ciel : de l'herbe, deux arbres, un coffre, et un cadre de verre bleu tout autour"><figcaption><b>Au départ</b><span>Un bout d'herbe, deux arbres, un coffre. Le verre bleu montre ta limite.</span></figcaption></figure>
-          <figure><img src="img/jeu/ile-grande.webp" srcset="img/petit/jeu/ile-grande.webp 1020w, img/jeu/ile-grande.webp 1600w" sizes="(max-width:760px) 76vw, 30vw" width="1600" height="1000" loading="lazy" alt="Une île agrandie : un champ de blé et de carottes, des cannes à sucre au bord de l'eau, une cabane en bois et un potager de citrouilles"><figcaption><b>Ce qu'elle devient</b><span>Un champ, des cannes, ta cabane : tu construis jusqu'au verre bleu, puis tu l'agrandis.</span></figcaption></figure>
-          <figure><img src="img/jeu/ile-place.webp" srcset="img/petit/jeu/ile-place.webp 1020w, img/jeu/ile-place.webp 1600w" sizes="(max-width:760px) 76vw, 30vw" width="1600" height="1000" loading="lazy" alt="La Place des îles à hauteur de joueur : des lanternes sous un cerisier, les étals des marchands et une maison à colombages"><figcaption><b>La Place des îles</b><span>Les marchands t'attendent au milieu des îles. Tu cliques, tu vends, tu achètes.</span></figcaption></figure>
+          <figure><picture><source type="image/avif" srcset="img/avif/jeu/ile-depart-640.avif 640w, img/avif/jeu/ile-depart-1020.avif 1020w, img/avif/jeu/ile-depart-1280.avif 1280w" sizes="(max-width:760px) 76vw, 30vw"><img src="img/jeu/ile-depart.webp" srcset="img/petit/jeu/ile-depart.webp 1020w, img/jeu/ile-depart.webp 1600w" sizes="(max-width:760px) 76vw, 30vw" width="1600" height="1000" loading="lazy" alt="Une île de départ flottant dans le ciel : de l'herbe, deux arbres, un coffre, et un cadre de verre bleu tout autour" style="background-image:linear-gradient(#d7a8af,#ae8660,#a8824b,#ba8c5a,#e2b075)"></picture><figcaption><b>Au départ</b><span>Un bout d'herbe, deux arbres, un coffre. Le verre bleu montre ta limite.</span></figcaption></figure>
+          <figure><picture><source type="image/avif" srcset="img/avif/jeu/ile-grande-640.avif 640w, img/avif/jeu/ile-grande-1020.avif 1020w, img/avif/jeu/ile-grande-1280.avif 1280w" sizes="(max-width:760px) 76vw, 30vw"><img src="img/jeu/ile-grande.webp" srcset="img/petit/jeu/ile-grande.webp 1020w, img/jeu/ile-grande.webp 1600w" sizes="(max-width:760px) 76vw, 30vw" width="1600" height="1000" loading="lazy" alt="Une île agrandie : un champ de blé et de carottes, des cannes à sucre au bord de l'eau, une cabane en bois et un potager de citrouilles" style="background-image:linear-gradient(#daa7aa,#aa8152,#946c38,#d49965,#e7b476)"></picture><figcaption><b>Ce qu'elle devient</b><span>Un champ, des cannes, ta cabane : tu construis jusqu'au verre bleu, puis tu l'agrandis.</span></figcaption></figure>
+          <figure><picture><source type="image/avif" srcset="img/avif/jeu/ile-place-640.avif 640w, img/avif/jeu/ile-place-1020.avif 1020w, img/avif/jeu/ile-place-1600.avif 1600w" sizes="(max-width:760px) 76vw, 30vw"><img src="img/jeu/ile-place.webp" srcset="img/petit/jeu/ile-place.webp 1020w, img/jeu/ile-place.webp 1600w" sizes="(max-width:760px) 76vw, 30vw" width="1600" height="1000" loading="lazy" alt="La Place des îles à hauteur de joueur : des lanternes sous un cerisier, les étals des marchands et une maison à colombages" style="background-image:linear-gradient(#d68589,#b36055,#ae7352,#713c28,#8e3d26)"></picture><figcaption><b>La Place des îles</b><span>Les marchands t'attendent au milieu des îles. Tu cliques, tu vends, tu achètes.</span></figcaption></figure>
         </div>
       </div>
       <p class="note-jeu">Plus tard, bâtis un portail : ton île a aussi son propre Nether. Les pièces se gagnent seulement en jouant : elles ne s'achètent pas.</p>
@@ -3340,12 +3340,12 @@ html.js .theme+.theme{margin-top:0}
         </div>
       </div>
       </div>
-      <a class="suivant" href="#mini-jeux"><picture><source media="(max-width:820px)" srcset="img/tel/mini.webp"><img src="img/titre/mini.webp" loading="lazy" alt=""></picture><span>Jeu suivant</span><b>Mini-jeux</b></a>
+      <a class="suivant" href="mini-jeux/"><picture><source media="(max-width:820px)" type="image/avif" srcset="img/avif/tel/mini-780.avif 780w, img/avif/tel/mini-900.avif 900w" sizes="max(100vw, 57vh)"><source media="(max-width:820px)" srcset="img/tel/mini.webp"><source type="image/avif" srcset="img/avif/titre/mini-1600.avif 1600w, img/avif/titre/mini-2400.avif 2400w, img/avif/titre/mini-3200.avif 3200w" sizes="max(100vw, 167vh)"><img src="img/titre/mini.webp" loading="lazy" alt="" style="background-image:linear-gradient(#c78582,#ac6a62,#875855,#684243,#664731)"></picture><span>Jeu suivant</span><b>Mini-jeux</b></a>
   </section>
 
-  <section class="ecran jeu" id="mini-jeux" data-graine="32" data-part=".6,.72" aria-labelledby="t-mini-jeux" data-avant="skyblock" data-apres="survie">
+  <section class="ecran jeu" id="mini-jeux" data-titre="Mini-jeux de quelques minutes · Cendres MC" data-graine="32" data-part=".6,.72" aria-labelledby="t-mini-jeux" data-avant="skyblock" data-apres="survie">
       <div class="affiche">
-        <div class="scene"><div class="lieu"><picture><source media="(max-width:820px)" srcset="img/tel/mini.webp" width="900" height="1600"><img width="2200" height="1320" loading="lazy" class="fond-jeu" src="img/titre/mini.webp" alt="L'arène de duel de la Forge au soleil couchant : un brasero sur les dalles, et un volcan de basalte derrière le mur"></picture></div></div>
+        <div class="scene"><div class="lieu"><picture><source media="(max-width:820px)" type="image/avif" srcset="img/avif/tel/mini-780.avif 780w, img/avif/tel/mini-900.avif 900w" sizes="max(100vw, 57vh)" width="900" height="1600"><source media="(max-width:820px)" srcset="img/tel/mini.webp" width="900" height="1600"><source type="image/avif" srcset="img/avif/titre/mini-1600.avif 1600w, img/avif/titre/mini-2400.avif 2400w, img/avif/titre/mini-3200.avif 3200w" sizes="max(100vw, 167vh)"><img width="2200" height="1320" loading="lazy" class="fond-jeu" src="img/titre/mini.webp" alt="L'arène de duel de la Forge au soleil couchant : un brasero sur les dalles, et un volcan de basalte derrière le mur" style="background-image:linear-gradient(#c78582,#ac6a62,#875855,#684243,#664731)"></picture></div></div>
         <div class="affiche-texte">
           <p class="genre">En bonus · <span>quelques minutes</span></p>
           <h2 class="nom-jeu" id="t-mini-jeux" role="heading" aria-level="1" tabindex="-1">Mini-jeux</h2>
@@ -3361,12 +3361,12 @@ html.js .theme+.theme{margin-top:0}
       <div class="page">
       <h3 aria-level="2" class="mots">Toi ou ton pote.</h3>
         <ul class="tuiles">
-          <li><img src="img/mini/firefight.webp" srcset="img/petit/mini/firefight.webp 600w, img/mini/firefight.webp 800w" sizes="(max-width:820px) 46vw, 30vw" width="800" height="480" loading="lazy" alt="La cour de Firefight vue d'en haut au soleil couchant : un château de pierre, son donjon au milieu, des sapins tout autour"><h4 aria-level="3">Firefight</h4><p>Le match à mort dans la cour d'un château. 5 minutes, seul ou en équipes.</p></li>
-          <li><img src="img/mini/duels.webp" srcset="img/petit/mini/duels.webp 600w, img/mini/duels.webp 800w" sizes="(max-width:820px) 46vw, 30vw" width="800" height="480" loading="lazy" alt="L'arène de duel de la Forge : un brasero sur les dalles, et un volcan de basalte derrière le mur"><h4 aria-level="3">Duels</h4><p>Une manche, le même équipement pour les deux, quatre arènes.</p></li>
-          <li><img src="img/mini/course.webp" srcset="img/petit/mini/course.webp 600w, img/mini/course.webp 800w" sizes="(max-width:820px) 46vw, 30vw" width="800" height="480" loading="lazy" alt="Le départ de la course de bateaux : une arche à damier, et une longue ligne droite de glace entre les arbres"><h4 aria-level="3">Course de bateaux</h4><p>Deux tours d'un circuit de glace. Vise la médaille d'or.</p></li>
-          <li><img src="img/mini/danse.webp" srcset="img/petit/mini/danse.webp 600w, img/mini/danse.webp 800w" sizes="(max-width:820px) 46vw, 30vw" width="800" height="480" loading="lazy" alt="Le Bal des lanternes : une piste ronde de carreaux de toutes les couleurs, au-dessus du vide"><h4 aria-level="3">Danse des couleurs</h4><p>La musique s'arrête ? Cours sur la couleur annoncée : le reste tombe.</p></li>
-          <li><img src="img/mini/chute.webp" srcset="img/petit/mini/chute.webp 600w, img/mini/chute.webp 800w" sizes="(max-width:820px) 46vw, 30vw" width="800" height="480" loading="lazy" alt="La falaise aux cascades vue d'en bas, entre les fleurs : deux chutes d'eau et de grands cerisiers"><h4 aria-level="3">Dé à coudre</h4><p>Saute de la falaise dans un bassin qui change de forme. 3 vies.</p></li>
-          <li><img src="img/mini/parcours.webp" srcset="img/petit/mini/parcours.webp 600w, img/mini/parcours.webp 800w" sizes="(max-width:820px) 46vw, 30vw" width="800" height="480" loading="lazy" alt="Le parcours d'une salle d'attente : un joueur saute de marche en marche autour d'un cerisier fendu par la braise, au-dessus d'un bassin"><h4 aria-level="3">Parcours</h4><p>Dans chaque salle d'attente, pour patienter. Un seul classement.</p></li>
+          <li><picture><source type="image/avif" srcset="img/avif/mini/firefight-480.avif 480w, img/avif/mini/firefight-800.avif 800w" sizes="(max-width:820px) 46vw, 30vw"><img src="img/mini/firefight.webp" srcset="img/petit/mini/firefight.webp 600w, img/mini/firefight.webp 800w" sizes="(max-width:820px) 46vw, 30vw" width="800" height="480" loading="lazy" alt="La cour de Firefight vue d'en haut au soleil couchant : un château de pierre, son donjon au milieu, des sapins tout autour" style="background-image:linear-gradient(#d5be7f,#a0906d,#776856,#6d6a4b,#525e34)"></picture><h4 aria-level="3">Firefight</h4><p>Le match à mort dans la cour d'un château. 5 minutes, seul ou en équipes.</p></li>
+          <li><picture><source type="image/avif" srcset="img/avif/mini/duels-480.avif 480w, img/avif/mini/duels-800.avif 800w" sizes="(max-width:820px) 46vw, 30vw"><img src="img/mini/duels.webp" srcset="img/petit/mini/duels.webp 600w, img/mini/duels.webp 800w" sizes="(max-width:820px) 46vw, 30vw" width="800" height="480" loading="lazy" alt="L'arène de duel de la Forge : un brasero sur les dalles, et un volcan de basalte derrière le mur" style="background-image:linear-gradient(#b891a5,#a8807f,#604036,#4e3020,#7f5943)"></picture><h4 aria-level="3">Duels</h4><p>Une manche, le même équipement pour les deux, quatre arènes.</p></li>
+          <li><picture><source type="image/avif" srcset="img/avif/mini/course-480.avif 480w, img/avif/mini/course-800.avif 800w" sizes="(max-width:820px) 46vw, 30vw"><img src="img/mini/course.webp" srcset="img/petit/mini/course.webp 600w, img/mini/course.webp 800w" sizes="(max-width:820px) 46vw, 30vw" width="800" height="480" loading="lazy" alt="Le départ de la course de bateaux : une arche à damier, et une longue ligne droite de glace entre les arbres" style="background-image:linear-gradient(#a58674,#724f38,#7c5543,#8a725f,#a28c7c)"></picture><h4 aria-level="3">Course de bateaux</h4><p>Deux tours d'un circuit de glace. Vise la médaille d'or.</p></li>
+          <li><picture><source type="image/avif" srcset="img/avif/mini/danse-480.avif 480w, img/avif/mini/danse-800.avif 800w" sizes="(max-width:820px) 46vw, 30vw"><img src="img/mini/danse.webp" srcset="img/petit/mini/danse.webp 600w, img/mini/danse.webp 800w" sizes="(max-width:820px) 46vw, 30vw" width="800" height="480" loading="lazy" alt="Le Bal des lanternes : une piste ronde de carreaux de toutes les couleurs, au-dessus du vide" style="background-image:linear-gradient(#ebc186,#a57350,#ae7b60,#bf8e56,#7c3b2e)"></picture><h4 aria-level="3">Danse des couleurs</h4><p>La musique s'arrête ? Cours sur la couleur annoncée : le reste tombe.</p></li>
+          <li><picture><source type="image/avif" srcset="img/avif/mini/chute-480.avif 480w, img/avif/mini/chute-800.avif 800w" sizes="(max-width:820px) 46vw, 30vw"><img src="img/mini/chute.webp" srcset="img/petit/mini/chute.webp 600w, img/mini/chute.webp 800w" sizes="(max-width:820px) 46vw, 30vw" width="800" height="480" loading="lazy" alt="La falaise aux cascades vue d'en bas, entre les fleurs : deux chutes d'eau et de grands cerisiers" style="background-image:linear-gradient(#cd908f,#b47069,#885853,#68423f,#654c2e)"></picture><h4 aria-level="3">Dé à coudre</h4><p>Saute de la falaise dans un bassin qui change de forme. 3 vies.</p></li>
+          <li><picture><source type="image/avif" srcset="img/avif/mini/parcours-480.avif 480w, img/avif/mini/parcours-800.avif 800w, img/avif/mini/parcours-1600.avif 1600w" sizes="(max-width:820px) 46vw, 30vw"><img src="img/mini/parcours.webp" srcset="img/petit/mini/parcours.webp 600w, img/mini/parcours.webp 800w" sizes="(max-width:820px) 46vw, 30vw" width="800" height="480" loading="lazy" alt="Le parcours d'une salle d'attente : un joueur saute de marche en marche autour d'un cerisier fendu par la braise, au-dessus d'un bassin" style="background-image:linear-gradient(#48324b,#563a51,#50363d,#3b2827,#3b2f2c)"></picture><h4 aria-level="3">Parcours</h4><p>Dans chaque salle d'attente, pour patienter. Un seul classement.</p></li>
         </ul>
       <p class="note-jeu">Dans le Village, le portail violet <b>En test</b> ouvre les jeux pas encore finis, comme Push the Fire. <span class="insec">Essaie-les</span> et donne ton avis.</p>
       <div class="savoir" id="savoir-mini-jeux">
@@ -3382,12 +3382,12 @@ html.js .theme+.theme{margin-top:0}
         </div>
       </div>
       </div>
-      <a class="suivant" href="#survie"><picture><source media="(max-width:820px)" srcset="img/tel/survie.webp"><img src="img/jeu/survie.webp" loading="lazy" alt=""></picture><span>Jeu suivant</span><b>Survie</b></a>
+      <a class="suivant" href="survie/"><picture><source media="(max-width:820px)" type="image/avif" srcset="img/avif/tel/survie-780.avif 780w, img/avif/tel/survie-900.avif 900w" sizes="max(100vw, 57vh)"><source media="(max-width:820px)" srcset="img/tel/survie.webp"><source type="image/avif" srcset="img/avif/jeu/survie-1600.avif 1600w, img/avif/jeu/survie-2400.avif 2400w, img/avif/jeu/survie-3200.avif 3200w" sizes="max(100vw, 167vh)"><img src="img/jeu/survie.webp" loading="lazy" alt="" style="background-image:linear-gradient(#dcadbd,#dcaa8c,#7c5d41,#693c4e,#552931)"></picture><span>Jeu suivant</span><b>Survie</b></a>
   </section>
 
-  <section class="ecran jeu" id="survie" data-graine="44" data-part=".68,.72" data-jusque=".62" aria-labelledby="t-survie" data-avant="mini-jeux" data-apres="h-games">
+  <section class="ecran jeu" id="survie" data-titre="Survie, un monde qui reste · Cendres MC" data-graine="44" data-part=".68,.72" data-jusque=".62" aria-labelledby="t-survie" data-avant="mini-jeux" data-apres="h-games">
       <div class="affiche">
-        <div class="scene"><div class="lieu"><picture><source media="(max-width:820px)" srcset="img/tel/survie.webp" width="900" height="1600"><img width="2400" height="1440" loading="lazy" class="fond-jeu" src="img/jeu/survie.webp" alt="Le volcan de la survie au soleil couchant : des coulées de lave sur ses flancs, des cerisiers en fleurs à ses pieds"></picture></div></div>
+        <div class="scene"><div class="lieu"><picture><source media="(max-width:820px)" type="image/avif" srcset="img/avif/tel/survie-780.avif 780w, img/avif/tel/survie-900.avif 900w" sizes="max(100vw, 57vh)" width="900" height="1600"><source media="(max-width:820px)" srcset="img/tel/survie.webp" width="900" height="1600"><source type="image/avif" srcset="img/avif/jeu/survie-1600.avif 1600w, img/avif/jeu/survie-2400.avif 2400w, img/avif/jeu/survie-3200.avif 3200w" sizes="max(100vw, 167vh)"><img width="2400" height="1440" loading="lazy" class="fond-jeu" src="img/jeu/survie.webp" alt="Le volcan de la survie au soleil couchant : des coulées de lave sur ses flancs, des cerisiers en fleurs à ses pieds" style="background-image:linear-gradient(#dcadbd,#dcaa8c,#7c5d41,#693c4e,#552931)"></picture></div></div>
         <div class="affiche-texte">
           <p class="genre">Toujours ouverte · <span>un monde qui reste</span></p>
           <h2 class="nom-jeu" id="t-survie" role="heading" aria-level="1" tabindex="-1">Survie</h2>
@@ -3405,9 +3405,9 @@ html.js .theme+.theme{margin-top:0}
       <div class="vues">
         <h3 aria-level="2" class="vh">En jeu</h3>
         <div class="vues-liste" tabindex="0" role="group" aria-label="Les vues en jeu">
-          <figure><img src="img/jeu/survie-village.webp" srcset="img/petit/jeu/survie-village.webp 1020w, img/jeu/survie-village.webp 1600w" sizes="(max-width:760px) 76vw, 30vw" width="1600" height="1000" loading="lazy" alt="Une rue du village d'arrivée au soleil couchant : des maisons de bois, une lanterne allumée et des cerisiers en fleurs"><figcaption><b>Le village d'arrivée</b><span>Ton point de départ, sous les cerisiers. Sur sa place, personne ne peut t'attaquer.</span></figcaption></figure>
-          <figure><img src="img/jeu/survie-fissure.webp" srcset="img/petit/jeu/survie-fissure.webp 1020w, img/jeu/survie-fissure.webp 1600w" sizes="(max-width:760px) 76vw, 30vw" width="1600" height="1000" loading="lazy" alt="Au fond de la grande fissure : une rivière de lave passe entre deux falaises, sous les arches d'un grand pont de pierre"><figcaption><b>La grande fissure</b><span>Une rivière de lave de 3,5 km au milieu de la carte. Cinq ponts la traversent.</span></figcaption></figure>
-          <figure><img src="img/jeu/survie-arche.webp" srcset="img/petit/jeu/survie-arche.webp 1020w, img/jeu/survie-arche.webp 1600w" sizes="(max-width:760px) 76vw, 30vw" width="1600" height="1000" loading="lazy" alt="Une arche de pierre géante entre deux montagnes, au soleil couchant, vue depuis un pré de coquelicots"><figcaption><b>L'arche des montagnes</b><span>À l'est, à mille blocs du village. De quoi grimper et creuser.</span></figcaption></figure>
+          <figure><picture><source type="image/avif" srcset="img/avif/jeu/survie-village-640.avif 640w, img/avif/jeu/survie-village-1020.avif 1020w, img/avif/jeu/survie-village-1600.avif 1600w" sizes="(max-width:760px) 76vw, 30vw"><img src="img/jeu/survie-village.webp" srcset="img/petit/jeu/survie-village.webp 1020w, img/jeu/survie-village.webp 1600w" sizes="(max-width:760px) 76vw, 30vw" width="1600" height="1000" loading="lazy" alt="Une rue du village d'arrivée au soleil couchant : des maisons de bois, une lanterne allumée et des cerisiers en fleurs" style="background-image:linear-gradient(#946570,#9e5e4e,#6b3126,#452b27,#543745)"></picture><figcaption><b>Le village d'arrivée</b><span>Ton point de départ, sous les cerisiers. Sur sa place, personne ne peut t'attaquer.</span></figcaption></figure>
+          <figure><picture><source type="image/avif" srcset="img/avif/jeu/survie-fissure-640.avif 640w, img/avif/jeu/survie-fissure-1020.avif 1020w, img/avif/jeu/survie-fissure-1600.avif 1600w" sizes="(max-width:760px) 76vw, 30vw"><img src="img/jeu/survie-fissure.webp" srcset="img/petit/jeu/survie-fissure.webp 1020w, img/jeu/survie-fissure.webp 1600w" sizes="(max-width:760px) 76vw, 30vw" width="1600" height="1000" loading="lazy" alt="Au fond de la grande fissure : une rivière de lave passe entre deux falaises, sous les arches d'un grand pont de pierre" style="background-image:linear-gradient(#9a6475,#754049,#45171d,#3f0f12,#401410)"></picture><figcaption><b>La grande fissure</b><span>Une rivière de lave de 3,5 km au milieu de la carte. Cinq ponts la traversent.</span></figcaption></figure>
+          <figure><picture><source type="image/avif" srcset="img/avif/jeu/survie-arche-640.avif 640w, img/avif/jeu/survie-arche-1020.avif 1020w, img/avif/jeu/survie-arche-1600.avif 1600w" sizes="(max-width:760px) 76vw, 30vw"><img src="img/jeu/survie-arche.webp" srcset="img/petit/jeu/survie-arche.webp 1020w, img/jeu/survie-arche.webp 1600w" sizes="(max-width:760px) 76vw, 30vw" width="1600" height="1000" loading="lazy" alt="Une arche de pierre géante entre deux montagnes, au soleil couchant, vue depuis un pré de coquelicots" style="background-image:linear-gradient(#b695ae,#67413f,#774d3a,#302e0d,#2a3d12)"></picture><figcaption><b>L'arche des montagnes</b><span>À l'est, à mille blocs du village. De quoi grimper et creuser.</span></figcaption></figure>
         </div>
       </div>
       <div class="carte-survie">
@@ -3427,16 +3427,16 @@ html.js .theme+.theme{margin-top:0}
           <details class="question"><summary>À quoi servent mes minerais ?</summary><div class="reponse"><p>Sur la place du village, le <b>mineur</b> les achète bruts, à l'unité ou en blocs. Ne les fonds pas.</p><dl class="liste courte"><div><dt>Cuivre</dt><dd>1 pièce</dd></div><div><dt>Fer</dt><dd>8 pièces</dd></div><div><dt>Or</dt><dd>12 pièces</dd></div><div><dt>Diamant</dt><dd>20 pièces</dd></div><div><dt>Débris antiques</dt><dd>100 pièces</dd></div></dl><p>À côté, la <b>teinturière</b> vend des blocs de toutes les couleurs.</p><dl class="liste courte"><div><dt>64 terres cuites</dt><dd>200 pièces</dd></div><div><dt>64 bétons</dt><dd>300 pièces</dd></div><div><dt>64 terres cuites émaillées</dt><dd>400 pièces</dd></div><div><dt>16 grelampes</dt><dd>600 pièces</dd></div></dl><p>Tes pièces servent aussi sur ton île du Skyblock, et miner un minerai le débloque là-bas.</p></div></details>
           <details class="question"><summary>Où trouver les minerais ?</summary><div class="reponse"><p>Comme dans Minecraft. La hauteur, c'est le deuxième nombre de tes coordonnées : F3 sur PC, en haut à gauche sur téléphone.</p><dl class="liste courte"><div><dt>Charbon</dt><dd>dès la surface</dd></div><div><dt>Cuivre</dt><dd>hauteur 48</dd></div><div><dt>Fer</dt><dd>hauteur 16</dd></div><div><dt>Lapis</dt><dd>hauteur 0</dd></div><div><dt>Or</dt><dd>hauteur -16, ou Nether</dd></div><div><dt>Redstone, diamant</dt><dd>hauteur -58</dd></div></dl></div></details>
           <details class="question"><summary>Que découvrir sur la carte ?</summary><div class="reponse"><ul><li>Le volcan et son lac, la grande fissure et ses cinq ponts, quatre villages.</li><li>Un manoir, deux temples, deux monuments sous la mer, des salles d'épreuves sous terre et des trésors enterrés.</li><li>Les cartographes des villages vendent des cartes qui mènent à certains de ces lieux.</li></ul></div></details>
-          <details class="question"><summary>Comment aller dans le Nether et dans l'End ?</summary><div class="reponse"><ul><li>Le Nether : un portail en obsidienne, comme dans Minecraft. Ta monture passe avec toi.</li><li>L'End : lance un œil de l'Ender (une perle de l'Ender et de la poudre de blaze). Il part vers le portail le plus proche, et s'enfonce dans le sol quand tu es au-dessus.</li><li>Garde jusqu'à 12 yeux pour ouvrir ce portail.</li></ul></div></details>
+          <details class="question"><summary>Comment aller dans le Nether et dans l'End ?</summary><div class="reponse"><ul><li>Le Nether : un portail en obsidienne, comme dans Minecraft. Ta monture passe avec toi.</li><li>L'End : lance un œil de l'Ender (une perle de l'Ender et de la poudre de blaze). Il part vers le portail le plus proche, et s'enfonce dans le sol quand tu es au-dessus.</li><li>Garde jusqu'à 12 yeux pour ouvrir ce portail.</li><li>Les deux sont vastes : des forteresses, des bastions et des ailes pour tout le monde.</li></ul></div></details>
           <details class="question"><summary>Comment partir et revenir ?</summary><div class="reponse"><ul><li>Tape /hall, ou /ile pour aller droit sur ton île, et reste immobile 5 secondes, hors combat.</li><li>Pour revenir : le Menu, ou /survie. Tu retrouves ta place et tes affaires.</li><li>Ne te déconnecte pas en plein combat : dans les 15 secondes après un coup, tout tombe sur place.</li></ul></div></details>
         </div>
       </div>
       </div>
-      <a class="suivant" href="#h-games"><picture><source media="(max-width:820px)" srcset="img/tel/ash.webp"><img src="img/titre/ash.webp" loading="lazy" alt=""></picture><span>Jeu suivant</span><b>H Games</b></a>
+      <a class="suivant" href="h-games/"><picture><source media="(max-width:820px)" type="image/avif" srcset="img/avif/tel/ash-780.avif 780w, img/avif/tel/ash-1170.avif 1170w" sizes="max(100vw, 57vh)"><source media="(max-width:820px)" srcset="img/tel/ash.webp"><source type="image/avif" srcset="img/avif/titre/ash-1600.avif 1600w, img/avif/titre/ash-2200.avif 2200w" sizes="max(100vw, 167vh)"><img src="img/titre/ash.webp" loading="lazy" alt="" style="background-image:linear-gradient(#c7a3c7,#d5a7b3,#cb9778,#866339,#876629)"></picture><span>Jeu suivant</span><b>H Games</b></a>
   </section>
 
   <!-- ====================================================================== REJOINDRE -->
-  <section class="ecran" id="rejoindre" aria-labelledby="t-rejoindre">
+  <section class="ecran" id="rejoindre" data-titre="Rejoindre le serveur en 3 étapes · Cendres MC" aria-labelledby="t-rejoindre">
     <div class="page">
     <div class="tete"><h2 id="t-rejoindre" role="heading" aria-level="1" tabindex="-1">Rejoindre en <em>3</em> étapes</h2><p>Il te faut juste Minecraft et un compte officiel. Pas d'inscription : tu ajoutes l'adresse et tu joues.</p></div>
     <div class="venir">
@@ -3459,9 +3459,9 @@ html.js .theme+.theme{margin-top:0}
       </div>
       <aside class="arrivee pas diapo" data-pas="auto" aria-label="Ce que tu vois en arrivant">
         <div class="pas-corps">
-          <div><figure><img src="img/hall-iles.webp" width="1200" height="675" loading="lazy" alt="L'arrivée dans le hall au soleil couchant : une fissure de braise part du sol et entre dans le tronc d'un cerisier géant, entre les enseignes Brez Wars et H Games"><figcaption><h3 aria-level="2">Tu arrives dans le hall</h3><p>Une fissure de braise part de tes pieds. <span class="insec">Suis-la :</span> elle mène à chaque jeu.</p></figcaption></figure></div>
-          <div><figure><img src="img/salle-ile.webp" width="1200" height="720" loading="lazy" alt="La salle d'attente des mini-jeux : la fissure de braise traverse les dalles jusqu'à un jeune cerisier, au bord d'un bassin"><figcaption><h3 aria-level="2">Avant chaque partie</h3><p>Tu attends sur une petite île, avec un parcours dans le cerisier pour patienter.</p></figcaption></figure></div>
-          <div><figure><img src="img/salle-arrivee.webp" width="1200" height="720" loading="lazy" alt="Le grand mur des mini-jeux, ouvert par la braise : un tableau à cliquer pour chaque jeu"><figcaption><h3 aria-level="2">Tout se clique</h3><p>Sur les murs, les tableaux des jeux : tu choisis, tu cliques, tu es prêt.</p></figcaption></figure></div>
+          <div><figure><picture><source type="image/avif" srcset="img/avif/hall-iles-640.avif 640w, img/avif/hall-iles-1200.avif 1200w, img/avif/hall-iles-1920.avif 1920w" sizes="(max-width:820px) 92vw, 1000px"><img src="img/hall-iles.webp" width="1200" height="675" loading="lazy" alt="L'arrivée dans le hall au soleil couchant : une fissure de braise part du sol et entre dans le tronc d'un cerisier géant, entre les enseignes Brez Wars et H Games" style="background-image:linear-gradient(#533645,#643d47,#855140,#734937,#604135)"></picture><figcaption><h3 aria-level="2">Tu arrives dans le hall</h3><p>Une fissure de braise part de tes pieds. <span class="insec">Suis-la :</span> elle mène à chaque jeu.</p></figcaption></figure></div>
+          <div><figure><picture><source type="image/avif" srcset="img/avif/salle-ile-640.avif 640w, img/avif/salle-ile-1200.avif 1200w, img/avif/salle-ile-1920.avif 1920w" sizes="(max-width:820px) 92vw, 1000px"><img src="img/salle-ile.webp" width="1200" height="720" loading="lazy" alt="La salle d'attente des mini-jeux : la fissure de braise traverse les dalles jusqu'à un jeune cerisier, au bord d'un bassin" style="background-image:linear-gradient(#4a3550,#483346,#49362e,#5c4d31,#83643b)"></picture><figcaption><h3 aria-level="2">Avant chaque partie</h3><p>Tu attends sur une petite île, avec un parcours dans le cerisier pour patienter.</p></figcaption></figure></div>
+          <div><figure><picture><source type="image/avif" srcset="img/avif/salle-arrivee-640.avif 640w, img/avif/salle-arrivee-1200.avif 1200w, img/avif/salle-arrivee-1920.avif 1920w" sizes="(max-width:820px) 92vw, 1000px"><img src="img/salle-arrivee.webp" width="1200" height="720" loading="lazy" alt="Le grand mur des mini-jeux, ouvert par la braise : un tableau à cliquer pour chaque jeu" style="background-image:linear-gradient(#3f3053,#4b3945,#553b3e,#624437,#4b3d2a)"></picture><figcaption><h3 aria-level="2">Tout se clique</h3><p>Sur les murs, les tableaux des jeux : tu choisis, tu cliques, tu es prêt.</p></figcaption></figure></div>
         </div>
         <div class="pas-tetes" aria-label="Ce que tu vois en arrivant">
           <button type="button"><b>Le hall</b></button>
@@ -3489,18 +3489,18 @@ html.js .theme+.theme{margin-top:0}
   </section>
 
   <!-- ====================================================================== PARTICIPER : 3 FORMULAIRES ET LE PLANNING -->
-  <section class="ecran" id="participer" aria-labelledby="t-participer">
+  <section class="ecran" id="participer" data-titre="Le serveur se construit avec toi · Cendres MC" aria-labelledby="t-participer">
     <div class="page">
     <div class="tete"><h2 id="t-participer" role="heading" aria-level="1" tabindex="-1">Le serveur se construit <em>avec toi</em></h2><p>Dis quand tu peux jouer, signale un bug, propose une idée. Ça prend une minute, sans compte.</p></div>
     <div class="atelier">
     <div class="atelier-gauche">
       <div class="formes" role="tablist" aria-label="Que veux-tu faire ?">
-        <button type="button" role="tab" id="f-dispo" aria-controls="form-dispo" aria-selected="true" data-form="dispo"><img class="px" src="img/objets/clock.png" alt="">Mes dispos</button>
-        <button type="button" role="tab" id="f-bug" aria-controls="form-bug" aria-selected="false" tabindex="-1" data-form="bug"><img class="px" src="img/objets/bell.png" alt="">Un bug</button>
-        <button type="button" role="tab" id="f-idee" aria-controls="form-idee" aria-selected="false" tabindex="-1" data-form="idee"><img class="px" src="img/objets/oak_sign.png" alt="">Une idée</button>
+        <button type="button" role="tab" id="f-dispo" aria-controls="volet-dispo" aria-selected="true" data-form="dispo"><img class="px" src="img/objets/clock.png" alt="">Mes dispos</button>
+        <button type="button" role="tab" id="f-bug" aria-controls="volet-bug" aria-selected="false" tabindex="-1" data-form="bug"><img class="px" src="img/objets/bell.png" alt="">Un bug</button>
+        <button type="button" role="tab" id="f-idee" aria-controls="volet-idee" aria-selected="false" tabindex="-1" data-form="idee"><img class="px" src="img/objets/oak_sign.png" alt="">Une idée</button>
       </div>
 
-      <form class="forme on" id="form-dispo" role="tabpanel" aria-labelledby="f-dispo" data-type="Dire quand je suis dispo pour jouer" novalidate>
+      <div class="volet" id="volet-dispo" role="tabpanel" aria-labelledby="f-dispo"><form class="forme" id="form-dispo" data-type="Dire quand je suis dispo pour jouer" novalidate>
         <label class="ligne"><span>Ton pseudo</span><input id="dispo-pseudo" name="pseudo" autocomplete="nickname" maxlength="40" placeholder="Ton pseudo Minecraft" required></label>
         <fieldset class="ligne"><legend>Tu joues sur</legend>
           <div class="puces"><label><input type="radio" name="plateforme" id="dispo-java" value="Java (PC ou Mac)"><span>PC · Java</span></label><label><input type="radio" name="plateforme" id="dispo-bedrock" value="Bedrock (console, mobile, Windows)"><span>Téléphone · Bedrock</span></label></div>
@@ -3508,27 +3508,27 @@ html.js .theme+.theme{margin-top:0}
         <fieldset class="ligne"><legend>Coche quand tu peux jouer dans les 7 jours</legend>
           <div class="semaine-choix" id="dispo-cases"></div>
         </fieldset>
-        <div class="envoi"><a class="btn braise" id="dispo-envoyer" href="#participer" target="_blank" rel="noopener">Envoyer</a><p class="retour" aria-live="polite"></p></div>
-      </form>
+        <div class="envoi"><a class="btn braise" id="dispo-envoyer" href="participer/" target="_blank" rel="noopener">Envoyer</a><p class="retour" aria-live="polite"></p></div>
+      </form></div>
 
-      <form class="forme" id="form-bug" role="tabpanel" aria-labelledby="f-bug" data-type="Signaler un bug" hidden novalidate>
+      <div class="volet" id="volet-bug" role="tabpanel" aria-labelledby="f-bug" hidden><form class="forme" id="form-bug" data-type="Signaler un bug" novalidate>
         <label class="ligne"><span>Ton pseudo</span><input id="bug-pseudo" name="pseudo" autocomplete="nickname" maxlength="40" placeholder="Ton pseudo Minecraft" required></label>
         <fieldset class="ligne"><legend>Où ?</legend>
           <div class="puces" data-lieu><label><input type="radio" name="lieu-bug" id="bug-ash" value="H Games"><span>H Games</span></label><label><input type="radio" name="lieu-bug" id="bug-brez" value="Brez Wars"><span>Brez Wars</span></label><label><input type="radio" name="lieu-bug" id="bug-flame" value="Capture the Flame"><span>Capture the Flame</span></label><label><input type="radio" name="lieu-bug" id="bug-survie" value="Survie"><span>Survie</span></label><label><input type="radio" name="lieu-bug" id="bug-iles" value="Skyblock"><span>Skyblock</span></label><label><input type="radio" name="lieu-bug" id="bug-mini" value="Mini-jeux"><span>Mini-jeux</span></label><label><input type="radio" name="lieu-bug" id="bug-hall" value="Hall"><span>Hall</span></label><label><input type="radio" name="lieu-bug" id="bug-autre" value="Autre"><span>Autre</span></label></div>
         </fieldset>
         <label class="ligne"><span>Que s'est-il passé ?</span><textarea id="bug-texte" name="texte" rows="3" maxlength="1500" placeholder="Ce que tu faisais, ce qui s'est passé" required></textarea></label>
-        <div class="envoi"><a class="btn braise" id="bug-envoyer" href="#participer" target="_blank" rel="noopener">Envoyer</a><p class="retour" aria-live="polite"></p></div>
+        <div class="envoi"><a class="btn braise" id="bug-envoyer" href="participer/" target="_blank" rel="noopener">Envoyer</a><p class="retour" aria-live="polite"></p></div>
         <p class="astuce">En jeu, tu peux aussi taper <code>/bug</code> suivi de ce qui s'est passé.</p>
-      </form>
+      </form></div>
 
-      <form class="forme" id="form-idee" role="tabpanel" aria-labelledby="f-idee" data-type="Proposer une idée" hidden novalidate>
+      <div class="volet" id="volet-idee" role="tabpanel" aria-labelledby="f-idee" hidden><form class="forme" id="form-idee" data-type="Proposer une idée" novalidate>
         <label class="ligne"><span>Ton pseudo</span><input id="idee-pseudo" name="pseudo" autocomplete="nickname" maxlength="40" placeholder="Ton pseudo Minecraft" required></label>
         <fieldset class="ligne"><legend>Pour quoi ?</legend>
           <div class="puces" data-lieu><label><input type="radio" name="lieu-idee" id="idee-ash" value="H Games"><span>H Games</span></label><label><input type="radio" name="lieu-idee" id="idee-brez" value="Brez Wars"><span>Brez Wars</span></label><label><input type="radio" name="lieu-idee" id="idee-flame" value="Capture the Flame"><span>Capture the Flame</span></label><label><input type="radio" name="lieu-idee" id="idee-survie" value="Survie"><span>Survie</span></label><label><input type="radio" name="lieu-idee" id="idee-iles" value="Skyblock"><span>Skyblock</span></label><label><input type="radio" name="lieu-idee" id="idee-mini" value="Mini-jeux"><span>Mini-jeux</span></label><label><input type="radio" name="lieu-idee" id="idee-autre" value="Autre"><span>Autre</span></label></div>
         </fieldset>
         <label class="ligne"><span>Ton idée</span><textarea id="idee-texte" name="texte" rows="3" maxlength="1500" placeholder="Dis-la simplement" required></textarea></label>
-        <div class="envoi"><a class="btn braise" id="idee-envoyer" href="#participer" target="_blank" rel="noopener">Envoyer</a><p class="retour" aria-live="polite"></p></div>
-      </form>
+        <div class="envoi"><a class="btn braise" id="idee-envoyer" href="participer/" target="_blank" rel="noopener">Envoyer</a><p class="retour" aria-live="polite"></p></div>
+      </form></div>
       <p class="discret">L'envoi ouvre une page Google qui confirme « réponse enregistrée ». Ton pseudo n'est jamais affiché sur le site.</p>
     </div>
 
@@ -3543,7 +3543,7 @@ html.js .theme+.theme{margin-top:0}
   </section>
 
   <!-- ====================================================================== NOUVEAUTÉS, FEUILLE DE ROUTE, LÉGENDE -->
-  <section class="ecran" id="nouveautes" aria-labelledby="t-nouveautes">
+  <section class="ecran" id="nouveautes" data-titre="Nouveautés du serveur · Cendres MC" aria-labelledby="t-nouveautes">
     <div class="page">
     <div class="tete"><h2 id="t-nouveautes" role="heading" aria-level="1" tabindex="-1">Nouveautés</h2><p>Ce qui vient d'arriver sur le serveur, et ce qui se prépare.</p></div>
     <div class="deux">
@@ -3552,7 +3552,7 @@ html.js .theme+.theme{margin-top:0}
       <div class="nouveaute"><b>26 décembre</b><p>Capture the Flame : voler la Flamme te donne 4 cœurs dorés, et les tributs ne t'achèvent plus quand tu es à terre. Porte cassée, les défenseurs reviennent 6 secondes plus tard.</p></div>
       <div class="nouveaute"><b>25 décembre</b><p>Skyblock et survie sont reliés. Tes pièces et ton niveau de joueur servent aux deux, et deux marchands s'installent en survie. /ile et /survie mènent de l'un à l'autre.</p></div>
       <details class="histoire"><summary class="lien">Tout l'historique</summary>
-        <div class="nouveaute jour"><b>26 décembre</b><ul><li>H Games : l'armure prise dans un coffre s'enfile toute seule, si la place est libre.</li><li>Un point marqué, un feu éteint, une finale : les grands moments s'affichent en grand.</li><li>H Games : le jeu te prévient avant de montrer à tous que tu campes.</li><li>Quand tu tombes, l'écran dit qui t'a battu.</li><li>Skyblock : à plusieurs, chacun met ses pièces pour agrandir l'île.</li><li>Survie : ta monture passe les portails du Nether avec toi, et t'attend là où tu as quitté le jeu.</li><li>Survie : après une mort, l'écran te guide jusqu'à tes affaires.</li><li>Survie : l'œil de l'Ender part vers le portail de l'End, et les cartes des cartographes mènent à de vrais lieux.</li><li>Survie : si tu es seul, ta première journée commence le matin. La nuit passe dès que la moitié des joueurs sont au lit.</li><li>Brez Wars et Capture the Flame : un adversaire battu se voit et s'entend tout de suite.</li><li>Skyblock : quand tu rejoins un ami, tu arrives à côté de lui.</li><li>Skyblock : tu arrives face à ton coffre, sous un ciel dégagé.</li><li>Les voyages se font dans un fondu au noir : tu n'arrives plus dans le vide, et la carte s'affiche plus vite.</li><li>Un ciel de crépuscule au-dessus du hall et des salles d'attente, sur Java.</li><li>Le Guide s'ouvre à la page du jeu où tu es.</li></ul></div>
+        <div class="nouveaute jour"><b>26 décembre</b><ul><li>H Games : l'armure prise dans un coffre s'enfile toute seule, si la place est libre.</li><li>Un point marqué, un feu éteint, une finale : les grands moments s'affichent en grand.</li><li>H Games : le jeu te prévient avant de montrer à tous que tu campes.</li><li>Quand tu tombes, l'écran dit qui t'a battu.</li><li>Skyblock : à plusieurs, chacun met ses pièces pour agrandir l'île.</li><li>Survie : ta monture passe les portails du Nether avec toi, et t'attend là où tu as quitté le jeu.</li><li>Survie : après une mort, l'écran te guide jusqu'à tes affaires.</li><li>Survie : l'œil de l'Ender part vers le portail de l'End, et les cartes des cartographes mènent à de vrais lieux.</li><li>Survie : si tu es seul, ta première journée commence le matin. La nuit passe dès que la moitié des joueurs sont au lit.</li><li>Brez Wars et Capture the Flame : un adversaire battu se voit et s'entend tout de suite.</li><li>Skyblock : quand tu rejoins un ami, tu arrives à côté de lui.</li><li>Skyblock : tu arrives face à ton coffre, sous un ciel dégagé.</li><li>Plus d'écran de chargement entre le hall, les salles et les mini-jeux : un court fondu au noir, et tu y es.</li><li>Gagner se fête : des flammes autour du gagnant, des fusées devant lui, et la revanche déjà dans ta main.</li><li>Un ciel de crépuscule au-dessus du hall et des salles d'attente, sur Java.</li><li>Le Guide s'ouvre à la page du jeu où tu es.</li></ul></div>
         <div class="nouveaute jour"><b>25 décembre</b><ul><li>De nouveaux noms : Ash Games devient H Games, Flame Raid devient Capture the Flame, Torch Run devient Push the Fire.</li><li>H Games : les huit grands lieux sont redessinés, de la forge à la tour du mage.</li><li>Les tributs jouent avec les mêmes moyens que toi : ils mangent pour se soigner, rament en mer et ouvrent les coffres.</li><li>Le hall et les salles d'attente sont refaits : une fissure de braise part de tes pieds et mène à chaque jeu.</li><li>Des menus plus simples, les mêmes sur Java et Bedrock, et un guide d'une page par jeu.</li><li>Mini-jeux : des records personnels, et la revanche en un clic.</li><li>Plus de cent petits bugs corrigés dans tous les jeux.</li></ul></div>
         <div class="nouveaute jour"><b>24 décembre</b><ul><li>Brez Wars refait : jusqu'à quatre équipes de 4, une mission pour chaque tribut, une mine et deux villageois dans ton camp.</li><li>Skyblock : le niveau de ton île, son classement, son propre Nether, et neuf premiers pas pour débuter.</li><li>Capture the Flame : une vallée entre de vraies montagnes, et des attaquants qui partent ensemble.</li><li>Toutes les cartes des mini-jeux sont refaites.</li><li>Ce site : il se parcourt comme le menu d'un jeu.</li></ul></div>
         <div class="nouveaute jour"><b>23 décembre</b><ul><li>Skyblock : les pièces, les marchands de la Place des îles, et ton île qui s'agrandit jusqu'à 64 × 64.</li></ul></div>
@@ -3589,7 +3589,7 @@ html.js .theme+.theme{margin-top:0}
   </section>
 
   <!-- ====================================================================== QUESTIONS -->
-  <section class="ecran" id="questions" aria-labelledby="t-questions">
+  <section class="ecran" id="questions" data-titre="Questions de débutant, réponses courtes · Cendres MC" aria-labelledby="t-questions">
     <div class="page">
     <div class="tete"><h2 id="t-questions" role="heading" aria-level="1" tabindex="-1">Questions</h2>
       <div class="chercher"><label class="vh" for="cherche">Chercher dans toutes les réponses du site</label><div class="loupe"><img class="px" src="img/objets/spyglass.png" width="32" height="32" alt=""><input type="search" id="cherche" placeholder="Cherche : kit, pièces, Nether…" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"></div>
@@ -3602,7 +3602,7 @@ html.js .theme+.theme{margin-top:0}
         <h3 aria-level="2">Débuter</h3>
         <div class="questions">
           <details class="question" open><summary>C'est ma première fois, par quel jeu commencer ?</summary><div class="reponse"><ul><li>Par un mini-jeu, ou par les H Games en Facile avec le kit Guerrier.</li><li>Tu arrives dans le hall. Une petite visite te le montre : bouge pour la couper.</li><li>Devant toi, les trois grands jeux : H Games, Brez Wars et Capture the Flame. Derrière le grand arbre, le Village mène au Skyblock, à la survie et aux mini-jeux.</li><li>Entre dans un portail, ou choisis dans le Menu (la boussole, dernière case).</li><li>Dans la salle d'attente, clique sur Prêt. Même seul, la partie démarre.</li><li>Dans le Menu, « Guide et réglages » explique chaque jeu en une page.</li></ul></div></details>
-          <details class="question" id="adresse"><summary>Quelle est l'adresse du serveur ?</summary><div class="reponse"><dl class="liste"><div><dt>PC, avec Java</dt><dd>cendres-hg.one-mc.com</dd></div><div><dt>Téléphone, tablette ou Windows, avec Bedrock</dt><dd>109.238.10.59, port 2716</dd></div></dl><p><a class="lien" href="#rejoindre">Rejoindre en 3 étapes</a></p></div></details>
+          <details class="question" id="adresse"><summary>Quelle est l'adresse du serveur ?</summary><div class="reponse"><dl class="liste"><div><dt>PC, avec Java</dt><dd>cendres-hg.one-mc.com</dd></div><div><dt>Téléphone, tablette ou Windows, avec Bedrock</dt><dd>109.238.10.59, port 2716</dd></div></dl><p><a class="lien" href="rejoindre/">Rejoindre en 3 étapes</a></p></div></details>
           <details class="question"><summary>C'est gratuit ? Faut-il s'inscrire ?</summary><div class="reponse"><p>Oui, c'est gratuit : rien à acheter, aucun avantage payant. Et non, pas d'inscription. Il te faut seulement Minecraft et un compte officiel. Le Discord aide à trouver des joueurs, mais il n'est pas obligatoire.</p></div></details>
           <details class="question"><summary>Quelle version de Minecraft faut-il ?</summary><div class="reponse"><p>La dernière version officielle, sur Java comme sur Bedrock. Sur Java, les versions récentes marchent aussi. Il te faut aussi un compte officiel.</p></div></details>
           <details class="question"><summary>Faut-il installer un mod ou un pack ?</summary><div class="reponse"><p>Non. Minecraft suffit, sur Java comme sur Bedrock : ni mod, ni pack de textures. Sur PC, les shaders et les mods contre le lag sont permis.</p></div></details>
@@ -3630,7 +3630,7 @@ html.js .theme+.theme{margin-top:0}
           <details class="question"><summary>Comment jouer avec un ami ?</summary><div class="reponse"><ul><li>PC, téléphone ou tablette, vous jouez ensemble, sur Java comme sur Bedrock.</li><li>Entrez dans la même salle, puis mettez-vous ensemble avant de cliquer sur Prêt.</li><li>H Games : prends l'objet Équipe, ou tape /duo et son pseudo.</li><li>Brez Wars et Capture the Flame : choisissez la même couleur.</li><li>Skyblock : dans le menu de ton île, « Amis et visites ».</li><li>Pour vous affronter : /duel.</li></ul></div></details>
           <details class="question"><summary>Je suis seul, ça vaut le coup ?</summary><div class="reponse"><p>Oui. Le serveur est ouvert jour et nuit (il redémarre à 5 h du matin, le tchat te prévient avant), et tous les jeux se jouent seul. Des tributs prennent les places libres : ce sont des personnages joués par le serveur, qui fouillent, se battent et font équipe. Dès 2 joueurs, vous pouvez vous affronter ou jouer ensemble.</p></div></details>
           <details class="question"><summary>Comment parler aux autres joueurs ?</summary><div class="reponse"><ul><li>Dans le tchat : la touche T sur PC, la bulle en haut de l'écran sur téléphone. Tout le serveur le lit.</li><li>Un message privé : /msg, un pseudo, puis ton message.</li><li>De vive voix : le salon vocal du <a class="lien" href="https://discord.gg/XNAFCwQxMy">Discord</a>.</li></ul></div></details>
-          <details class="question"><summary>Quand y a-t-il du monde ?</summary><div class="reponse"><ul><li>La page <a class="lien" href="#participer">Participer</a> montre combien de joueurs sont dispo, jour par jour.</li><li>Coche les moments où tu peux jouer : les autres sauront quand venir.</li><li>Personne en ligne ? Les tributs, joués par le serveur, prennent les places libres à toute heure.</li></ul></div></details>
+          <details class="question"><summary>Quand y a-t-il du monde ?</summary><div class="reponse"><ul><li>La page <a class="lien" href="participer/">Participer</a> montre combien de joueurs sont dispo, jour par jour.</li><li>Coche les moments où tu peux jouer : les autres sauront quand venir.</li><li>Personne en ligne ? Les tributs, joués par le serveur, prennent les places libres à toute heure.</li></ul></div></details>
           <details class="question"><summary>Le nombre de joueurs est-il en direct ?</summary><div class="reponse"><p>Presque. Il est relevé toutes les heures, et l'heure est écrite à côté. La carte de la survie suit le même rythme.</p></div></details>
         </div>
       </div>
@@ -3638,25 +3638,25 @@ html.js .theme+.theme{margin-top:0}
         <h3 aria-level="2">Le serveur</h3>
         <div class="questions">
           <details class="question" id="regles"><summary>Quelles sont les règles ?</summary><div class="reponse"><ul><li>Respect : pas d'insulte, de moquerie méchante ni de harcèlement.</li><li>Pas de triche : aucun mod ni logiciel qui donne un avantage. Les shaders et les mods contre le lag sont permis.</li><li>Pas de pub pour un autre serveur, pas de spam.</li><li>Ne donne jamais tes infos perso ni ton mot de passe : on ne te les demandera jamais.</li><li>Un bug ? Signale-le avec /bug, sans en profiter.</li><li>En survie, hors de la place du village, les combats et le pillage font partie du jeu.</li></ul><p style="margin-top:12px">Sinon : avertissement, puis exclusion. En jeu : /regles.</p></div></details>
-          <details class="question"><summary>Comment signaler un bug ou un joueur ?</summary><div class="reponse"><ul><li>En jeu : /bug, puis ton message. L'endroit où tu es est noté tout seul.</li><li>Un joueur triche ou t'embête ? Pareil, avec son pseudo.</li><li>Sur le site : la page <a class="lien" href="#participer">Participer</a>, sans compte. Tu peux y proposer une idée aussi.</li></ul></div></details>
+          <details class="question"><summary>Comment signaler un bug ou un joueur ?</summary><div class="reponse"><ul><li>En jeu : /bug, puis ton message. L'endroit où tu es est noté tout seul.</li><li>Un joueur triche ou t'embête ? Pareil, avec son pseudo.</li><li>Sur le site : la page <a class="lien" href="participer/">Participer</a>, sans compte. Tu peux y proposer une idée aussi.</li></ul></div></details>
           <details class="question"><summary>Ça rame, que faire ?</summary><div class="reponse"><ul><li>Dans les options vidéo de Minecraft, baisse la distance d'affichage.</li><li>Ferme les autres applis. En Wi-Fi, rapproche-toi de la box.</li><li>Sur PC, un mod contre le lag, comme Sodium, est permis.</li><li>Ça continue ? Dis-le avec /bug, pendant que ça rame.</li></ul></div></details>
           <details class="question"><summary>Y a-t-il un classement ?</summary><div class="reponse"><p>Oui, pour presque tout : tes victoires dans les grands jeux et en duel, tes temps en course et en parcours, le niveau de ton île. Il s'affiche dans le hall, depuis le début et pour la semaine en cours.</p></div></details>
         </div>
       </div>
-      <p class="ailleurs">Une question sur un jeu ? <span><a class="lien" href="#savoir-h-games">H Games</a> <a class="lien" href="#savoir-brez-wars">Brez Wars</a> <a class="lien" href="#savoir-capture-the-flame">Capture the Flame</a> <a class="lien" href="#savoir-skyblock">Skyblock</a> <a class="lien" href="#savoir-survie">Survie</a> <a class="lien" href="#savoir-mini-jeux">Mini-jeux</a></span></p>
+      <p class="ailleurs">Une question sur un jeu ? <span><a class="lien" href="h-games/#savoir-h-games">H Games</a> <a class="lien" href="brez-wars/#savoir-brez-wars">Brez Wars</a> <a class="lien" href="capture-the-flame/#savoir-capture-the-flame">Capture the Flame</a> <a class="lien" href="skyblock/#savoir-skyblock">Skyblock</a> <a class="lien" href="survie/#savoir-survie">Survie</a> <a class="lien" href="mini-jeux/#savoir-mini-jeux">Mini-jeux</a></span></p>
     </div>
     </div>
   </section>
 </main>
 
   <footer class="pied">
-    <div class="pied-nom"><a class="marque" href="#top"><img class="px" src="img/logo-icone.svg" alt=""><b>CENDRES<i>MC</i></b></a><p>Seul ou entre potes ! Serveur en bêta.</p></div>
+    <div class="pied-nom"><a class="marque" href="./"><img class="px" src="img/logo-icone.svg" alt=""><b>CENDRES<i>MC</i></b></a><p>Seul ou entre potes ! Serveur en bêta.</p></div>
     <div class="pied-liens"><h3 aria-level="2" class="vh">Nous retrouver</h3><div class="reseaux"><a class="btn clair petit" href="https://discord.gg/XNAFCwQxMy">Discord</a><a class="btn clair petit" href="https://www.tiktok.com/@cendresmc">TikTok</a><a class="btn clair petit" href="https://www.instagram.com/cendresmc/">Instagram</a><a class="btn clair petit" href="https://www.youtube.com/@cendresmc">YouTube</a></div><p>Sur le Discord, trois salons seulement : discuter, parler en vocal, lire les annonces.</p></div>
     <p class="pied-legal">Ce n'est pas un produit officiel Minecraft, ni approuvé par Mojang ou Microsoft, ni associé à eux.</p>
   </footer>
 
 <!-- le haut des autres écrans : revenir au menu, passer au jeu suivant -->
-<nav class="haut" aria-label="Revenir ou changer de jeu"><a class="retour-menu" href="#top"><i aria-hidden="true"></i>Menu</a><a class="saut" data-saut href="#brez-wars" hidden><b></b><i aria-hidden="true"></i></a></nav>
+<nav class="haut" aria-label="Revenir ou changer de jeu"><a class="retour-menu" href="./"><i aria-hidden="true"></i>Menu</a><a class="saut" data-saut href="brez-wars/" hidden><b></b><i aria-hidden="true"></i></a></nav>
 
 <!-- le serveur, posé en bas de chaque écran comme dans la liste des serveurs de Minecraft -->
 <aside class="serveur" id="serveur" aria-label="L'adresse du serveur">
@@ -3680,7 +3680,7 @@ html.js .theme+.theme{margin-top:0}
   <button type="button" class="fermer" data-fermer>Fermer<i aria-hidden="true"></i></button>
 </dialog>
 
-<div class="toast" id="toast" role="status" aria-live="polite" hidden><img class="px" src="img/objets/nether_star.png" alt=""><div><b>Progrès réalisé !</b><span id="toast-texte">Adresse copiée</span></div><a href="#rejoindre" id="toast-suite" hidden>Voir les 3 étapes</a></div>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden><img class="px" src="img/objets/nether_star.png" alt=""><div><b>Progrès réalisé !</b><span id="toast-texte">Adresse copiée</span></div><a href="rejoindre/" id="toast-suite" hidden>Voir les 3 étapes</a></div>
 
 <script>
 /* La veine de braise pour le web : la même que tools/fissure, dessin et déchirure, sans bibliothèque.
@@ -3968,9 +3968,20 @@ void main(){
   const petit = matchMedia('(max-width:820px)');
   const nomDe = id => { const li = rangs.find(x => x.dataset.jeu === id); return li ? $('b', li).textContent : ''; };
   let choisi = rangs[0].dataset.jeu, ouvert = 'top';
+  // la même image, pour tout l'écran : le navigateur reprend la taille qu'il lui faut
+  function enGrand(petite) {
+    const image = petite.closest('picture').cloneNode(true);
+    for (const e of $$('source,img', image)) e.sizes = '100vw';
+    return image;
+  }
+  // un navigateur qui dit lire l'AVIF mais n'y arrive pas (quelques iPhone de 2022) : on lui donne le WebP
+  document.addEventListener('error', e => {
+    const img = e.target;
+    if (img.tagName === 'IMG' && /\.avif$/.test(img.currentSrc)) for (const source of $$('source[type="image/avif"]', img.parentNode)) source.remove();
+  }, true);
   function charger(img) {
-    const debout = img && img.previousElementSibling;           // <source> : l'image debout des téléphones, à charger avant l'autre
-    if (debout && debout.dataset.srcset) { debout.srcset = debout.dataset.srcset; delete debout.dataset.srcset; }
+    // les <source> d'abord : l'image debout des téléphones, et l'AVIF ; le navigateur choisit ensuite, une seule fois
+    if (img) for (const source of $$('source', img.parentNode)) if (source.dataset.srcset) { source.srcset = source.dataset.srcset; delete source.dataset.srcset; }
     if (img && img.dataset.src) { img.src = img.dataset.src; delete img.dataset.src; }
     return img;
   }
@@ -4033,7 +4044,9 @@ void main(){
       masque.src = adresse;
       try { await Promise.all([img.decode(), masque.decode(), new Promise(r => setTimeout(r, vie.cle ? 600 : 0))]); } catch (e) { return; }
       if (appel !== vie.appel) return;
-      const L = img.naturalWidth, H = img.naturalHeight, k = Math.min(1, Math.max(img.clientWidth / L, img.clientHeight / H) * Math.min(1.25 * (devicePixelRatio || 1), 2)), large = Math.round(L * k), haut = Math.round(H * k);
+      // la vraie largeur du fichier est dans son nom (« naturalWidth » donne la largeur à l'écran quand le navigateur a choisi parmi plusieurs tailles)
+      const nom = /-(\d+)\.(?:avif|webp)$/.exec(img.currentSrc), L = nom ? +nom[1] : img.naturalWidth, H = L * img.naturalHeight / img.naturalWidth;
+      const k = Math.min(1, 2560 / L, Math.max(img.clientWidth / L, img.clientHeight / H) * Math.min(1.25 * (devicePixelRatio || 1), 2)), large = Math.round(L * k), haut = Math.round(H * k);
       // l'image est relue et mise à la taille à côté, sans bloquer la page ; si le navigateur ne sait pas, la carte graphique s'en charge
       let nette = img;
       try { nette = await createImageBitmap(await (await fetch(img.currentSrc, {cache: 'force-cache'})).blob(), {resizeWidth: large, resizeHeight: haut, resizeQuality: 'high'}); } catch (e) {}
@@ -4152,9 +4165,10 @@ void main(){
       const c = af._c = {af, lieu, toile, reste, graine: +ecran.dataset.graine || 4, part: (ecran.dataset.part || '.8,.7').split(',').map(Number), cendre: null, finie: false};
       if (!reste) {
         c.cendre = document.createElement('div'); c.cendre.className = 'cendre'; c.cendre.setAttribute('aria-hidden', 'true');
-        const autre = ecran.dataset.second, image = autre ? new Image() : $('picture', lieu).cloneNode(true), img = autre ? image : $('img', image);
+        // Skyblock : sous la Place, une autre vue de la page, en plein écran
+        const autre = ecran.dataset.second, image = autre ? enGrand($('img[src="' + autre + '"]', ecran)) : $('picture', lieu).cloneNode(true), img = $('img', image);
         img.alt = ''; img.removeAttribute('class'); img.loading = 'eager';
-        if (autre) { img.src = autre; c.cendre.classList.add('autre'); }
+        if (autre) c.cendre.classList.add('autre');
         c.cendre.append(image); lieu.after(c.cendre); af.classList.add('fendue');
       }
       if (reste) af.classList.add('calee');
@@ -4192,17 +4206,30 @@ void main(){
     Promise.race([img.decode ? img.decode().catch(() => {}) : attente, attente]).then(() => setTimeout(lancer, debut ? 420 : 640));
   }
 
-  // ---------------------------------------------------------------- un écran à la fois ; l'adresse suit (#survie, #rejoindre), « retour » marche
-  // Les liens de l'ancien site marchent encore.
+  // ---------------------------------------------------------------- un écran à la fois ; l'adresse suit (/survie/, /rejoindre/), « retour » marche
+  // Chaque page a sa vraie adresse, avec son titre et son image quand on la partage (construire.py). « #survie » et les liens de l'ancien site marchent encore.
   const ANCIENS = {'hunger-games': 'h-games', 'modes': 'top', 'jeux': 'top', 'classement': 'questions', 'bientot': 'capture-the-flame', 'ash-games': 'h-games', 'flame-raid': 'capture-the-flame', 'iles-de-cendre': 'skyblock'};
   const saut = $('[data-saut]');
+  const RACINE = document.baseURI.replace(/[^/]*$/, ''), noms = ecrans.map(e => e.id), hauteurs = {};
+  const adresse = (id, dans) => RACINE + (id === 'top' ? '' : id + '/') + (forcer ? '?vivant' : '') + (dans ? '#' + dans : '');
+  // l'écran ou la réponse que montre une adresse du site ; vide si elle mène ailleurs
+  function vers(lien) {
+    if (lien.slice(0, RACINE.length) !== RACINE) return '';
+    const m = /^(?:index\.html|([\w-]*)\/?(?:index\.html)?)(?:\?[^#]*)?(?:#(.*))?$/.exec(lien.slice(RACINE.length));
+    if (!m || m[1] && !noms.includes(m[1])) return '';
+    let id = m[2] || '';
+    try { id = decodeURIComponent(id); } catch (e) {}
+    id = ANCIENS[id] || id;
+    return document.getElementById(id) ? id : m[1] || 'top';
+  }
   try { history.scrollRestoration = 'manual'; } catch (e) {}
   let bandeauTouche = null;                                    // le « Jeu suivant » qu'on vient de toucher
   for (const a of $$('.suivant')) a.addEventListener('click', () => { bandeauTouche = a; });
-  function ouvrir(ecran, cible, debut) {
+  function ouvrir(ecran, cible, debut, y) {
     const avant = ouvert, id = ecran.id, jeu = ecran.classList.contains('jeu');
-    const parSuivant = !!bandeauTouche && jeu && bandeauTouche.hash === '#' + id && bandeauTouche.closest('.ecran').id === avant;
+    const parSuivant = !!bandeauTouche && jeu && vers(bandeauTouche.href) === id && bandeauTouche.closest('.ecran').id === avant;
     bandeauTouche = null;
+    if (!debut && avant !== id) hauteurs[avant] = scrollY;       // « retour » ramène là où l'on était
     const changer = () => {
       racine.classList.remove('loin', 'par-suivant');
       for (const d of $$('dialog[open]')) { enPile = false; fermeture = null; d.close(); }   // une autre page demandée pendant qu'une image est en grand
@@ -4213,11 +4240,11 @@ void main(){
       for (const e of ecrans) e.classList.toggle('on', e === ecran);
       if (jeu) choisirJeu(id);
       saut.hidden = !jeu;
-      if (jeu) { saut.href = '#' + ecran.dataset.apres; $('b', saut).textContent = nomDe(ecran.dataset.apres); }
+      if (jeu) { saut.href = ecran.dataset.apres + '/'; $('b', saut).textContent = nomDe(ecran.dataset.apres); }
       const h = $('h2', ecran);
-      document.title = id === 'top' ? 'Cendres MC, serveur Minecraft gratuit, Java et Bedrock' : (jeu ? nomDe(id) : h.textContent) + ' · Cendres MC';
-      scrollTo({top: 0, behavior: 'instant'});
-      if (cible && cible !== ecran) {
+      document.title = ecran.dataset.titre || 'Cendres MC, serveur Minecraft gratuit, Java et Bedrock';
+      scrollTo({top: y || 0, behavior: 'instant'});
+      if (cible && cible !== ecran && !y) {
         const q = cible.tagName === 'DETAILS', t = cible.closest('.theme');
         if (q || t) viderRecherche();
         if (t) choisir(themes, $('#t-' + t.id));               // la page Questions s'ouvre sur le thème de cette réponse
@@ -4241,15 +4268,26 @@ void main(){
     t.ready.catch(() => {});
     if (!jeu) t.updateCallbackDone.then(() => rejouer(ecran, 'entre'), () => {});
   }
-  function route(debut) {
-    let id = '';
-    try { id = decodeURIComponent(location.hash.slice(1)); } catch (e) {}
-    id = ANCIENS[id] || id || 'top';
-    const cible = document.getElementById(id) || titre;
-    const ecran = cible.closest('.ecran') || titre;
-    if (!debut && ecran.id === ouvert && cible === ecran) { scrollTo({top: 0, behavior: 'instant'}); return; }
-    ouvrir(ecran, cible, debut);
+  let suivie = '';                                             // l'adresse déjà montrée
+  function route(debut, retour) {
+    const id = vers(location.href) || 'top', cible = document.getElementById(id), ecran = cible.closest('.ecran') || titre, dans = cible !== ecran && ecran !== titre ? id : '';
+    // « /#survie » devient « /survie/ » : c'est cette adresse-là qu'on copie et qu'on partage
+    try { if (location.href !== adresse(ecran.id, dans)) history.replaceState(history.state, '', adresse(ecran.id, dans)); } catch (e) {}
+    suivie = location.href;
+    if (!debut && ecran.id === ouvert && !dans) { if (!retour) scrollTo({top: 0, behavior: 'instant'}); return; }
+    ouvrir(ecran, cible, debut, retour ? hauteurs[ecran.id] : 0);
   }
+  function aller(id) {
+    const cible = document.getElementById(id) || titre, ecran = cible.closest('.ecran') || titre, page = adresse(ecran.id, cible !== ecran && ecran !== titre ? id : '');
+    try { if (page !== location.href) history.pushState(null, '', page); } catch (e) { location.hash = id; return; }
+    route(false);
+  }
+  document.addEventListener('click', e => {
+    const a = e.target.closest && e.target.closest('a[href]');
+    if (!a || a.target || e.defaultPrevented || e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    const id = vers(a.href);
+    if (id) { e.preventDefault(); aller(id); }
+  });
   // le bandeau des boutons du haut : seulement quand le texte de la page passe dessous
   const haut = $('.haut');
   function bandeau() {
@@ -4258,7 +4296,8 @@ void main(){
   }
   addEventListener('scroll', bandeau, {passive: true});
   addEventListener('resize', bandeau);
-  addEventListener('hashchange', () => route(false));
+  // « retour » et « suivant » du navigateur, ou une adresse modifiée à la main (pas quand « retour » ferme une image ouverte en grand)
+  for (const quoi of ['popstate', 'hashchange']) addEventListener(quoi, () => { if (!enPile && location.href !== suivie) route(false, true); });
   route(true);
 
   // ---------------------------------------------------------------- clavier et manette : haut, bas, valider, retour
@@ -4271,7 +4310,7 @@ void main(){
     const k = liens.indexOf(n);
     if (k >= 0) choisirJeu(rangs[k].dataset.jeu);
   }
-  const voisin = sens => { const e = $('.ecran.on'); if (e.dataset[sens]) location.hash = e.dataset[sens]; };
+  const voisin = sens => { const e = $('.ecran.on'); if (e.dataset[sens]) aller(e.dataset[sens]); };
   addEventListener('keydown', e => {
     if (e.ctrlKey || e.metaKey || e.altKey || e.defaultPrevented) return;
     if ($('dialog[open]')) {                                     // une image en grand : gauche, droite ; Échap la ferme
@@ -4280,7 +4319,7 @@ void main(){
       return;
     }
     const t = e.target, saisie = t.closest && t.closest('input,textarea,[role=tab],.leaflet-container');
-    if (e.key === 'Escape' && ouvert !== 'top') { location.hash = 'top'; return; }
+    if (e.key === 'Escape' && ouvert !== 'top') { aller('top'); return; }
     if (saisie) return;
     if (ouvert === 'top') {
       const bas = basMenu.includes(document.activeElement);
@@ -4317,9 +4356,9 @@ void main(){
     if (neuf('a', b(0))) {
       const a = document.activeElement;
       if (a && a !== document.body && a.matches('a,button,summary')) a.click();
-      else if (ouvert === 'top') location.hash = choisi;
+      else if (ouvert === 'top') aller(choisi);
     }
-    if (neuf('b', b(1)) && ouvert !== 'top') location.hash = 'top';
+    if (neuf('b', b(1)) && ouvert !== 'top') aller('top');
     if (neuf('g', b(4)) && ouvert !== 'top') voisin('avant');
     if (neuf('d', b(5)) && ouvert !== 'top') voisin('apres');
   }
@@ -4525,7 +4564,7 @@ void main(){
       const d = document.createElement('details'), s = document.createElement('summary'), q = document.createElement('span'), ou = document.createElement('i'), r = $('.reponse', f.d).cloneNode(true);
       d.className = 'question'; ou.className = 'd-ou'; ou.textContent = f.ou;
       q.textContent = $('summary', f.d).textContent; surligner(q, cles); q.prepend(ou); s.append(q); surligner(r, cles);
-      if (f.jeu) { const p = document.createElement('p'), a = document.createElement('a'); a.className = 'lien'; a.href = '#' + f.jeu; a.textContent = 'Voir ' + f.ou; p.append(a); r.append(p); }
+      if (f.jeu) { const p = document.createElement('p'), a = document.createElement('a'); a.className = 'lien'; a.href = f.jeu + '/'; a.textContent = 'Voir ' + f.ou; p.append(a); r.append(p); }
       d.append(s, r); trouvees.append(d);
     }
     if (l.length && (large.matches || l.length === 1)) montrer(trouvees.firstElementChild);
@@ -4611,17 +4650,18 @@ void main(){
     vues = boutons;
     vueDite = -1;
     bande.replaceChildren(...boutons.map((b, k) => {
-      const petite = $('img', b), f = document.createElement('figure'), g = new Image();
+      const petite = $('img', b), f = document.createElement('figure');
+      f.style.setProperty('--r', petite.getAttribute('width') / petite.getAttribute('height'));
+      if (k !== i) { f.append(enGrand(petite)); return f; }
+      const g = new Image();                                     // déjà là : l'image grandit sans attendre
       g.width = petite.getAttribute('width');
       g.height = petite.getAttribute('height');
       g.alt = petite.alt;
-      g.style.setProperty('--r', g.getAttribute('width') / g.getAttribute('height'));
-      if (k === i) g.src = petite.currentSrc || petite.src;      // déjà là : l'image grandit sans attendre
-      else { g.loading = 'lazy'; g.src = petite.getAttribute('src'); }
+      g.src = petite.currentSrc || petite.src;
       f.append(g);
       return f;
     }));
-    const entiere = new Image(), ici = $('img', bande.children[i]);
+    const ici = $('img', bande.children[i]);
     ouvrirDialogue(grand, $('img', boutons[i]), () => {
       grand.showModal();
       allerVue(i, false);
@@ -4633,17 +4673,18 @@ void main(){
       b.focus({preventScroll: true});
       return $('img', b);
     }).then(() => {
-      entiere.src = $('img', boutons[i]).getAttribute('src');
-      return entiere.decode();
-    }).then(() => { ici.src = entiere.src; }).catch(() => {});
+      const entiere = $('img', enGrand($('img', boutons[i])));
+      entiere.loading = 'eager';
+      return entiere.decode().then(() => { ici.src = entiere.currentSrc; });
+    }).catch(() => {});
   }
   for (const liste of $$('.vues-liste,.tuiles,.arrivee')) {
     const boutons = $$('img', liste).map(img => {
-      const b = document.createElement('button');
+      const b = document.createElement('button'), image = img.closest('picture');
       b.type = 'button';
       b.className = 'ouvre';
-      img.replaceWith(b);
-      b.append(img, Object.assign(document.createElement('span'), {className: 'vh', textContent: 'Voir en grand'}));
+      image.replaceWith(b);
+      b.append(image, Object.assign(document.createElement('span'), {className: 'vh', textContent: 'Voir en grand'}));
       return b;
     });
     boutons.forEach((b, i) => b.addEventListener('click', () => ouvrirVues(boutons, i)));
@@ -4805,7 +4846,7 @@ void main(){
     if (pseudoGarde && !p.value) p.value = pseudoGarde;
     const maj = () => {
       const {url, manque} = lienDe(f);
-      lien.href = manque.length ? '#participer' : url;
+      lien.href = manque.length ? 'participer/' : url;
       lien.classList.toggle('pas-pret', manque.length > 0);
       for (const el of $$('.manque', f)) if (!manque.includes(el)) el.classList.remove('manque');
     };
