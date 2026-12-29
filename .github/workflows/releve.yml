@@ -1,7 +1,7 @@
 # Relevé horaire du site Cendres MC, SANS Claude (GitHub Action gratuite : le dépôt est public).
 # Fichier FABRIQUÉ : la source est tools/site40/action/releve.yml dans le dépôt du serveur ; pages.py le recopie ici.
-# Toutes les heures : joueurs par jeu (donnees/etat.json) et tuiles de la carte de la survie qui ont changé.
-# Le planning (donnees/dispos.json) n'est pas fait ici : il vient de la feuille Google, lue par Claude.
+# Toutes les heures : joueurs par jeu (donnees/etat.json), planning de la semaine (donnees/dispos.json, depuis l'onglet publié que donne
+# .outils/site40/planning.json : des créneaux, jamais un pseudo) et tuiles de la carte de la survie qui ont changé.
 # Secret nécessaire (Settings > Secrets and variables > Actions) : ONEHEBERGE_API_KEY. Sans lui, l'Action ne fait rien.
 name: Releve horaire du site
 on:

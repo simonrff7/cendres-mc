@@ -1,0 +1,4 @@
+{
+ "mode d'emploi": "L'onglet « planning » de la feuille des réponses, publié seul, en CSV : une date, un moment, un nombre de joueurs. Aucun pseudo. Vide : le planning n'est lu que par --csv.",
+ "csv": "https://docs.google.com/spreadsheets/d/e/2PACX-1vTMIi5HZbHW1sKftiH_diP5zAJv0_NuQaqj-U-7Wv58ArdpRTYYu4CFbkGcRYyW9xBEvaNKO1ONyDSR/pub?gid=1417932371&single=true&output=csv"
+}

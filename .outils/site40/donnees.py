@@ -1,8 +1,8 @@
 # -*- coding: utf-8 -*-
 """Les données vivantes du site (site40/donnees/), refaites à chaque relevé. Aucun pseudo n'y est écrit : seulement des nombres.
 
-  python3 donnees.py dispos <réponses.csv> [sortie]   le planning de la semaine, depuis les réponses du formulaire Google
-                                                      (feuille « Cendres-HG - réponses du formulaire », exportée en CSV)
+  python3 donnees.py dispos <fichier.csv> [sortie]    le planning de la semaine : l'onglet publié « planning » de la feuille Google
+                                                      (Date, Moment, Joueurs : déjà compté), ou toutes les réponses exportées en CSV
   python3 donnees.py etat [sortie] [--carte AAAA-MM-JJTHH:MM]
                                                       le nombre de joueurs : fichier site/etat.json du plugin s'il existe
                                                       (joueurs par jeu), sinon la commande « list » (total seulement)
@@ -34,10 +34,25 @@ def creneau(texte):
     return None
 
 
-def dispos(chemin_csv, sortie=SORTIE, maintenant=None):
-    maintenant = maintenant or dt.datetime.now(PARIS)
-    lignes = list(csv.reader(open(chemin_csv, encoding='utf-8-sig')))
-    tete, lignes = lignes[0], lignes[1:]
+def est_publie(tete):
+    """Vrai si la première ligne est celle de l'onglet publié (et pas une page d'erreur de Google)."""
+    return [t.strip().lower() for t in tete[:3]] == ['date', 'moment', 'joueurs']
+
+
+def compte_publie(lignes):
+    """L'onglet publié : la feuille a déjà compté, on ne garde que ce qui a la bonne forme."""
+    compte = {}
+    for l in lignes:
+        if len(l) < 3 or not re.fullmatch(r'\d{4}-\d\d-\d\d', l[0].strip()) or not l[2].strip().isdigit():
+            continue
+        moment = {'après-midi': 'aprem', 'soir': 'soir'}.get(l[1].strip().lower())
+        if moment and int(l[2]) > 0:
+            compte[(l[0].strip(), moment)] = min(int(l[2]), 99)
+    return compte
+
+
+def compte_reponses(tete, lignes):
+    """Toutes les réponses du formulaire. La formule de l'onglet « planning » (PLANNING.md) fait exactement ce compte."""
     col = lambda mot: next(i for i, t in enumerate(tete) if mot in t.lower())
     c_quand, c_pseudo, c_dispo = col('horodateur'), col('pseudo minecraft'), col('dispo')
     derniere = {}
@@ -71,6 +86,14 @@ def dispos(chemin_csv, sortie=SORTIE, maintenant=None):
                     break
                 compte[(d.isoformat(), moment)] = compte.get((d.isoformat(), moment), 0) + 1
                 break
+    return compte
+
+
+def dispos(chemin_csv, sortie=SORTIE, maintenant=None):
+    maintenant = maintenant or dt.datetime.now(PARIS)
+    lignes = list(csv.reader(open(chemin_csv, encoding='utf-8-sig')))
+    tete, lignes = lignes[0], lignes[1:]
+    compte = compte_publie(lignes) if est_publie(tete) else compte_reponses(tete, lignes)
     auj = maintenant.date()
     semaine = {(auj + dt.timedelta(days=i)).isoformat() for i in range(7)}
     creneaux = [{'date': d, 'moment': m, 'n': n} for (d, m), n in sorted(compte.items()) if d in semaine]

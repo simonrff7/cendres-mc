@@ -9,7 +9,8 @@
    qui ont changé dans /mnt/project-files/site-carte/releves/, redessine les tuiles des régions touchées (carte d'origine
    /mnt/project-files/site-carte/colonnes/ + relevés) : toute tuile dont les pixels diffèrent de la dernière publication
    notée (releves/publie.json) est écrite dans la sortie. Tant que « --publie » n'a pas confirmé, elles sont refaites.
-2. Planning : si --csv est donné (feuille « Cendres-HG - réponses du formulaire » exportée en CSV), refait donnees/dispos.json.
+2. Planning : refait donnees/dispos.json. Sans Claude, il lit l'onglet publié de la feuille des réponses (planning.json : une
+   date, un moment, un nombre de joueurs, rien d'autre) ; --csv donne un fichier à la place. Pas lu : l'ancien planning reste.
 3. Joueurs : refait donnees/etat.json (site/etat.json du plugin, sinon « list »).
 
 Dernière ligne : MAJ_OK <json> avec la liste des fichiers à publier ({"as": chemin sur le site, "path": fichier local}),
@@ -21,6 +22,8 @@ import os
 import re
 import shutil
 import sys
+import time
+import urllib.request
 
 ICI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, ICI)
@@ -146,6 +149,30 @@ def noter_publie(origine=False):
     print('PUBLIE_OK %d tuile(s) notée(s)' % len(publie))
 
 
+def planning_publie(dossier, journal):
+    """L'onglet « planning » de la feuille des réponses, téléchargé en CSV ; None s'il n'est pas branché ou pas lisible (jamais une erreur)."""
+    try:
+        adresse = json.load(open(os.path.join(ICI, 'planning.json'), encoding='utf-8')).get('csv')
+    except (OSError, ValueError):
+        adresse = None
+    if not adresse:
+        return None
+    pourquoi = ''
+    for essai in range(3):
+        try:
+            texte = urllib.request.urlopen(urllib.request.Request(adresse, headers={'User-Agent': 'planning/1'}), timeout=30).read().decode('utf-8-sig')
+            if donnees.est_publie(texte.split('\n', 1)[0].split(',')):     # Google rend parfois une page d'excuses au lieu du fichier
+                f = os.path.join(dossier, 'planning.csv')
+                open(f, 'w', encoding='utf-8').write(texte)
+                return f
+            pourquoi = 'réponse inattendue'
+        except Exception as e:  # le planning ne doit jamais empêcher le reste
+            pourquoi = repr(e)[:120]
+        time.sleep(4 * (essai + 1))
+    journal.append('planning : pas lu (%s), l\'ancien reste' % pourquoi)
+    return None
+
+
 def main(a):
     sortie = a[a.index('--sortie') + 1] if '--sortie' in a else '/home/user/site-maj'
     csv = a[a.index('--csv') + 1] if '--csv' in a else None
@@ -169,6 +196,7 @@ def main(a):
             maj_carte = json.load(open(os.path.join(PERSO, 'releves', 'suivi.json'), encoding='utf-8')).get('carte')
         except (OSError, ValueError):
             pass
+    csv = csv or planning_publie(sortie, journal)
     if csv:
         d = donnees.dispos(csv, os.path.join(sortie, 'donnees'))
         fichiers.append({'as': 'donnees/dispos.json', 'path': os.path.join(sortie, 'donnees', 'dispos.json')})
