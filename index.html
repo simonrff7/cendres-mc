@@ -3502,7 +3502,7 @@ html.js .theme+.theme{margin-top:0}
   <!-- ====================================================================== REJOINDRE -->
   <section class="ecran" id="rejoindre" data-titre="Rejoindre le serveur en 3 étapes · Cendres MC" aria-labelledby="t-rejoindre">
     <div class="page">
-    <div class="tete"><h2 id="t-rejoindre" role="heading" aria-level="1" tabindex="-1">Rejoindre en <em>3</em> étapes</h2><p>Il te faut juste Minecraft et un compte officiel. Pas d'inscription : tu ajoutes l'adresse et tu joues.</p></div>
+    <div class="tete"><h2 id="t-rejoindre" role="heading" aria-level="1" tabindex="-1">Rejoindre en <em>3</em> étapes</h2><p><b>La 1.0 ouvre mercredi à 18 h</b> (serveur fermé dès midi, tout est remis à neuf). Ajoute déjà l'adresse : il te faut juste Minecraft et un compte officiel.</p></div>
     <div class="venir">
       <div>
         <div class="choix" role="group" aria-label="Ton appareil"><button type="button" data-choix="java" aria-pressed="true"><b>PC</b><span><i class="large">Minecraft </i>Java</span></button><button type="button" data-choix="bedrock" aria-pressed="false"><b>Téléphone</b><span>ou tablette<i class="large"> · Bedrock</i></span></button></div>
@@ -3717,7 +3717,7 @@ html.js .theme+.theme{margin-top:0}
 <aside class="serveur" id="serveur" aria-label="L'adresse du serveur">
   <div class="fissure" aria-hidden="true"></div>
   <img class="px icone" src="img/logo-icone.svg" width="74" height="74" alt="">
-  <div class="fiche-serveur"><p><b>Cendres MC</b><span class="enligne" data-total hidden></span></p><p class="devise-serveur">Seul ou <em>entre potes</em> !<span> Java et Bedrock, gratuit.</span></p></div>
+  <div class="fiche-serveur"><p><b>Cendres MC</b><span class="enligne" data-total hidden></span></p><p class="devise-serveur">La 1.0, <em>mercredi à 18 h</em><span> : tout le monde part de zéro.</span></p></div>
   <div class="choix" role="group" aria-label="Ton appareil"><button type="button" data-choix="java" aria-pressed="true">PC <span>Java</span></button><button type="button" data-choix="bedrock" aria-pressed="false">Téléphone</button></div>
   <div class="adresse pour-j"><code>jouer.cendresmc.fr</code><button type="button" class="btn braise" data-copie="jouer.cendresmc.fr" data-quoi="Adresse copiée : colle-la dans Multijoueur">Copier <span>l'adresse</span></button></div>
   <div class="adresse pour-b"><code>jouer.cendresmc.fr</code><button type="button" class="port" data-copie="2716" data-quoi="Port copié" aria-label="Copier le port 2716">port <b>2716</b></button><button type="button" class="btn braise" data-copie="jouer.cendresmc.fr" data-quoi="Adresse copiée : colle-la dans Jouer, Serveurs, avec le port 2716">Copier <span>l'adresse</span></button></div>
@@ -4524,13 +4524,14 @@ void main(){
       if (cm && !isNaN(d)) cm.textContent = fr('Dernière construction vue ' + heure(d));
     }
     const pastille = $('[data-total]'), vieux = age > 4 * 3600 * 1000, arrete = e.en_ligne === false;      // trop ancien : on n'affiche rien plutôt qu'un chiffre faux
+    const t = Date.now(), ferme = t >= Date.parse('2026-12-30T12:00:00+01:00') && t < Date.parse('2026-12-30T18:00:00+01:00');      // le 30/12, fermé de midi à 18 h avant la 1.0
     if (pastille) {
-      pastille.hidden = vieux;
-      pastille.classList.toggle('calme', arrete);
-      pastille.textContent = arrete ? 'Serveur en pause' : fr(e.total ? joueurs(e.total) + ' en ligne' : 'Serveur ouvert');
+      pastille.hidden = vieux && !ferme;
+      pastille.classList.toggle('calme', arrete || ferme);
+      pastille.textContent = ferme ? fr('Ouvre à 18 h') : arrete ? 'Serveur en pause' : fr(e.total ? joueurs(e.total) + ' en ligne' : 'Serveur ouvert');
       pastille.title = fr(releve);
     }
-    if (!e.modes || vieux || arrete) {
+    if (!e.modes || vieux || arrete || ferme) {
       for (const c of $$('.compte[data-mode]')) c.hidden = true;
       for (const d of $$('.direct[data-mode-texte]')) d.textContent = '';                // vide, mais sa ligne reste : rien ne bouge dans la page
       return;
