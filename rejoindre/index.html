@@ -7,14 +7,14 @@
 <title>Rejoindre le serveur en 3 étapes · Cendres MC</title>
 <meta name="description" content="L'adresse du serveur Minecraft Cendres MC et comment y entrer, sur PC, téléphone et tablette, Java et Bedrock. Gratuit, sans inscription.">
 <meta name="theme-color" content="#0e0c0b">
-<link rel="canonical" href="https://simonrff7.github.io/cendres-mc/rejoindre/">
+<link rel="canonical" href="https://cendresmc.fr/rejoindre/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:site_name" content="Cendres MC">
 <meta property="og:title" content="Rejoindre le serveur en 3 étapes">
 <meta property="og:description" content="L'adresse du serveur Minecraft Cendres MC et comment y entrer, sur PC, téléphone et tablette, Java et Bedrock. Gratuit, sans inscription.">
-<meta property="og:url" content="https://simonrff7.github.io/cendres-mc/rejoindre/">
-<meta property="og:image" content="https://simonrff7.github.io/cendres-mc/img/partage.jpg">
+<meta property="og:url" content="https://cendresmc.fr/rejoindre/">
+<meta property="og:image" content="https://cendresmc.fr/img/partage.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Le centre d'une arène des H Games au soleil couchant, fendu par une veine de braise, et le titre Cendres MC">
@@ -280,7 +280,7 @@ p,li{text-wrap:pretty}
 .champ{background:none;border:0;box-shadow:inset 0 -2px 0 var(--basalte-trait);padding:6px 0 10px}
 .champ code{min-width:0}
 @media (max-width:760px){
-  .champ code,.etapes .champ code{font-size:clamp(18px,5.2vw,25px)}
+  .champ code,.etapes .champ code{font-size:clamp(15px,5vw,25px)}
 }
 .titre-blocs .grand{width:min(100%,640px)}
 .titre-blocs .mc{width:88px}
@@ -796,6 +796,7 @@ html.js body[data-ecran="top"] .pied{display:none}
   .adresse code,.port b{font-size:clamp(20px,6.2vw,25px)}
   .adresse .btn,body:not([data-ecran="top"]) .adresse .btn{min-height:46px;padding:0 20px;font-size:17px}
   .port{font-size:20px;margin-right:auto}
+  .serveur .adresse.pour-b code{font-size:clamp(17px,5vw,25px)}   /* l'adresse, le port et « Copier » tiennent sur une ligne (contrôlé par la partie « petits ») */
   body:not([data-ecran="top"]) .serveur .icone,body:not([data-ecran="top"]) .fiche-serveur,body:not([data-ecran="top"]) .serveur .choix{display:none}
   html.js body:not([data-ecran="top"]) .haut{top:12px;left:12px;right:12px}
   .haut a{height:46px;font-size:20px}
@@ -961,6 +962,7 @@ html.js .theme+.theme{margin-top:0}
   body[data-ecran="top"]{--barre:118px}
   .serveur .icone{width:36px;height:36px}
   .serveur .adresse code{font-size:17px}
+  .serveur .adresse.pour-b code{font-size:4.7vw}.serveur .adresse.pour-b .btn{padding:0 12px}
   .menu-bas a{font-size:15px}
 }
 @media (max-width:365px) and (max-height:600px){.titre .quoi{display:none}}
@@ -3390,7 +3392,7 @@ html.js .theme+.theme{margin-top:0}
           <details class="question"><summary>Comment avoir des animaux ?</summary><div class="reponse"><ul><li>Par les défis, deux d'un coup : 16 blés donnent des moutons, 16 cannes à sucre des vaches, 16 tranches de pastèque des poules, 8 citrouilles des cochons.</li><li>Ou chez l'éleveuse, contre 32 blés pour une poule, 48 pour un mouton, 64 pour une vache. Elle prend aussi des pièces.</li><li>Plus loin, d'autres défis donnent des abeilles, des chats, des loups, des perroquets et des chevaux.</li><li>Nourris-en deux de la même espèce : un petit naît, comme dans Minecraft.</li><li>La nuit, des monstres naissent dans le noir. Pose des torches, et garde ce qu'ils laissent : leur chair et leurs os servent à deux défis.</li></ul></div></details>
           <details class="question"><summary>Quel lien avec la survie ?</summary><div class="reponse"><ul><li>Tes pièces et ton niveau de joueur sont les mêmes des deux côtés. Jouer aux deux le fait monter plus vite.</li><li>L'alchimiste te vend un minerai (fer, or, diamant…) dès que tu en as miné un en survie.</li><li>Tes objets, eux, ne passent jamais d'un monde à l'autre. Pour y aller tout droit : /survie, puis /ile pour revenir.</li></ul></div></details>
           <details class="question"><summary>Combien coûte une île plus grande ?</summary><div class="reponse"><dl class="liste courte"><div><dt>24 × 24</dt><dd>2 500 pièces</dd></div><div><dt>32 × 32</dt><dd>7 500 pièces</dd></div><div><dt>48 × 48</dt><dd>20 000 pièces</dd></div><div><dt>64 × 64</dt><dd>50 000 pièces</dd></div></dl><p>Le <b>niveau</b> de l'île, c'est autre chose : il monte avec les blocs que tu poses. C'est lui qui compte au classement.</p><p>Pour l'agrandir : la pierre de l'île, puis « Taille et niveau ».</p></div></details>
-          <details class="question"><summary>Comment jouer à plusieurs ?</summary><div class="reponse"><ul><li>Menu de l'île, « Amis et visites » : invite un joueur connecté. Il a 2 minutes pour accepter, au même endroit ou avec /ile accepter. Vous partagez alors l'île, le coffre et les défis.</li><li>Tu as déjà ton île ? Si tu en rejoins une autre, la tienne disparaît, avec ses coffres. Ce que tu portes te suit, tes pièces aussi.</li><li>Tu pars un jour de l'île d'un ami ? Une île neuve t'attend. Les coffres restent sur la sienne.</li><li>Pour agrandir l'île ensemble : « Taille et niveau », puis « Payer à plusieurs ». Chacun met ce qu'il veut, et ces pièces restent à l'île.</li><li>Tu peux aussi visiter les îles ouvertes, ou fermer la tienne aux visites.</li></ul></div></details>
+          <details class="question"><summary>Comment jouer à plusieurs ?</summary><div class="reponse"><ul><li>Menu de l'île, « Amis et visites » : invite un joueur connecté. Il a 2 minutes pour accepter, au même endroit ou avec /ile accepter. Vous partagez alors l'île, le coffre et les défis.</li><li>Tu as déjà ton île ? Si tu en rejoins une autre, la tienne disparaît, avec ses coffres et les pièces mises en commun. Ce que tu portes te suit, tes pièces aussi.</li><li>Tu pars un jour de l'île d'un ami ? Une île neuve t'attend. Les coffres restent sur la sienne.</li><li>Pour agrandir l'île ensemble : « Taille et niveau », puis « Payer à plusieurs ». Chacun met ce qu'il veut, et ces pièces restent à l'île.</li><li>Tu peux aussi visiter les îles ouvertes, ou fermer la tienne aux visites.</li></ul></div></details>
           <details class="question"><summary>Est-ce que je perds mes affaires en mourant ?</summary><div class="reponse"><p>Non, sur les îles tu gardes tout. Si tu tombes dans le vide, le jeu te rattrape, ta monture aussi, et te ramène sur ton île. Tes affaires de survie restent à part.</p></div></details>
           <details class="question"><summary>J'ai perdu ma lave, ma glace ou mes graines : que faire ?</summary><div class="reponse"><ul><li>La lave est devenue de l'obsidienne ? Clique dessus avec un seau vide, dans les 10 minutes : tu la reprends.</li><li>Sinon, l'alchimiste vend un seau de lave (500 pièces ou 64 pierres taillées) et de la glace (120 pièces ou 32 roches).</li><li>Plus rien à vendre pour racheter de la lave ? « Recommencer », dans « Taille et niveau », te donne une île neuve et un coffre plein. Tout repart de zéro, sauf tes pièces.</li><li>Ta canne à sucre, ton cactus ou tes graines de pastèque et de citrouille sont tombés dans le vide ? Le terrassier les revend : 60 pièces ou 32 pierres.</li><li>Une bête ou une pousse gagnée à un défi est perdue ? L'éleveuse te la revend, dans « Retrouver ».</li></ul></div></details>
           <details class="question"><summary>Un visiteur peut-il abîmer mon île ?</summary><div class="reponse"><ul><li>Non : il regarde, mais ne casse rien et ne prend rien. Tu peux aussi fermer ton île aux visites.</li><li>Un ami que tu invites à vivre sur l'île, lui, peut tout faire : choisis-le bien.</li></ul></div></details>
@@ -3507,13 +3509,13 @@ html.js .theme+.theme{margin-top:0}
         <ol class="etapes pour-j" aria-label="Rejoindre sur PC avec Minecraft Java">
           <li><b>1</b><div><h3 aria-level="2">Lance Minecraft Java</h3><p>Dans sa dernière version, sans rien installer d'autre. Les versions récentes marchent aussi.</p></div></li>
           <li><b>2</b><div><h3 aria-level="2">Clique sur Multijoueur, puis Nouveau serveur</h3><p>Dans une version plus ancienne : Ajouter un serveur.</p></div></li>
-          <li><b>3</b><div><h3 aria-level="2">Colle l'adresse et rejoins</h3><div class="champ"><code>cendres-hg.one-mc.com</code><button type="button" class="btn braise petit" data-copie="cendres-hg.one-mc.com" data-quoi="Adresse copiée">Copier</button></div></div></li>
+          <li><b>3</b><div><h3 aria-level="2">Colle l'adresse et rejoins</h3><div class="champ"><code>jouer.cendresmc.fr</code><button type="button" class="btn braise petit" data-copie="jouer.cendresmc.fr" data-quoi="Adresse copiée">Copier</button></div></div></li>
         </ol>
-        <div class="ouvrir pour-b" data-ouvrir="109.238.10.59" hidden><a class="btn braise" href="minecraft://connect?serverUrl=109.238.10.59&amp;serverPort=2716">Ouvrir dans Minecraft</a><p role="status">Un appui, et Minecraft s'ouvre sur le serveur.</p></div>
+        <div class="ouvrir pour-b" data-ouvrir="jouer.cendresmc.fr" hidden><a class="btn braise" href="minecraft://connect?serverUrl=jouer.cendresmc.fr&amp;serverPort=2716">Ouvrir dans Minecraft</a><p role="status">Un appui, et Minecraft s'ouvre sur le serveur.</p></div>
         <ol class="etapes pour-b" aria-label="Rejoindre sur téléphone ou tablette avec Minecraft Bedrock">
           <li><b>1</b><div><h3 aria-level="2">Lance Minecraft</h3><p>Mis à jour, sur téléphone, tablette ou Windows.</p></div></li>
           <li><b>2</b><div><h3 aria-level="2">Touche Jouer, onglet Serveurs, puis Ajouter un serveur</h3><p>Le bouton est tout en bas de la liste.</p></div></li>
-          <li><b>3</b><div><h3 aria-level="2">Entre l'adresse et le port, puis rejoins</h3><p>Le nom du serveur : ce que tu veux.</p><div class="champ"><code>109.238.10.59</code><button type="button" class="btn braise petit" data-copie="109.238.10.59" data-quoi="Adresse copiée">Copier</button></div><div class="champ le-port"><span class="etq">Port</span><code>2716</code><button type="button" class="btn braise petit" data-copie="2716" data-quoi="Port copié">Copier</button></div><p>Le port affiche déjà 19132 : remplace-le.</p></div></li>
+          <li><b>3</b><div><h3 aria-level="2">Entre l'adresse et le port, puis rejoins</h3><p>Le nom du serveur : ce que tu veux.</p><div class="champ"><code>jouer.cendresmc.fr</code><button type="button" class="btn braise petit" data-copie="jouer.cendresmc.fr" data-quoi="Adresse copiée">Copier</button></div><div class="champ le-port"><span class="etq">Port</span><code>2716</code><button type="button" class="btn braise petit" data-copie="2716" data-quoi="Port copié">Copier</button></div><p>Le port affiche déjà 19132 : remplace-le.</p></div></li>
         </ol>
         <details class="question panne pour-j"><summary>Ça ne marche pas ?</summary><div class="reponse"><dl class="liste"><div><dt>Pas de bouton Multijoueur</dt><dd>Tu as Minecraft pour Windows, la version Bedrock. Choisis « Téléphone » en haut de la page : les étapes sont les mêmes.</dd></div><div><dt>« Hôte inconnu »</dt><dd>L'adresse est mal écrite. Recopie-la avec le bouton, sans espace.</dd></div><div><dt>« Client incompatible »</dt><dd>Lance la dernière version officielle de Minecraft, pas une version d'essai.</dd></div><div><dt>« Session non valide »</dt><dd>Ferme le jeu et le Launcher, puis relance.</dd></div><div><dt>« Le mode multijoueur est désactivé »</dt><dd>C'est un réglage du compte Microsoft. Compte d'enfant : un parent autorise le multijoueur sur account.xbox.com.</dd></div><div><dt>« Délai de connexion expiré »</dt><dd>Attends deux minutes et réessaie : le serveur redémarre peut-être. Sinon, essaie un autre réseau.</dd></div></dl><p>Toujours bloqué ? <a href="https://discord.gg/XNAFCwQxMy" rel="noopener" target="_blank">Dis-le sur le Discord</a>, avec le message affiché.</p></div></details>
         <details class="question panne pour-b"><summary>Ça ne marche pas ?</summary><div class="reponse"><dl class="liste"><div><dt>On te demande un compte</dt><dd>Connecte-toi à Minecraft avec un compte Microsoft : c'est gratuit.</dd></div><div><dt>« Impossible de se connecter au monde »</dt><dd>Vérifie l'adresse et le port 2716, sans espace. Mets Minecraft à jour, puis relance-le.</dd></div><div><dt>Le multijoueur est bloqué</dt><dd>Compte d'enfant : un parent autorise le multijoueur sur account.xbox.com.</dd></div><div><dt>Rien ne se passe</dt><dd>Passe du Wi-Fi à la 4G, ou l'inverse : certains réseaux bloquent les jeux.</dd></div></dl><p>Toujours bloqué ? <a href="https://discord.gg/XNAFCwQxMy" rel="noopener" target="_blank">Dis-le sur le Discord</a>, avec le message affiché.</p></div></details>
@@ -3654,7 +3656,7 @@ html.js .theme+.theme{margin-top:0}
         <h3 aria-level="2">Débuter</h3>
         <div class="questions">
           <details class="question" open><summary>C'est ma première fois, par quel jeu commencer ?</summary><div class="reponse"><ul><li>Par un mini-jeu, ou par les H Games en Facile avec le kit Guerrier.</li><li>Tu arrives dans le hall. Une petite visite te le montre : bouge pour la couper.</li><li>Devant toi, les trois grands jeux : H Games, Brez Wars et Capture the Flame. Derrière le grand arbre, le Village mène au Skyblock, à la survie et aux mini-jeux.</li><li>Entre dans un portail, ou choisis dans le Menu (la boussole, dernière case).</li><li>Dans la salle d'attente, clique sur Prêt. Même seul, la partie démarre.</li><li>Dans le Menu, « Guide et réglages » explique chaque jeu en une page.</li></ul></div></details>
-          <details class="question" id="adresse"><summary>Quelle est l'adresse du serveur ?</summary><div class="reponse"><dl class="liste"><div><dt>PC, avec Java</dt><dd>cendres-hg.one-mc.com</dd></div><div><dt>Téléphone, tablette ou Windows, avec Bedrock</dt><dd>109.238.10.59, port 2716</dd></div></dl><p><a class="lien" href="rejoindre/">Rejoindre en 3 étapes</a></p></div></details>
+          <details class="question" id="adresse"><summary>Quelle est l'adresse du serveur ?</summary><div class="reponse"><dl class="liste"><div><dt>PC, avec Java</dt><dd>jouer.cendresmc.fr</dd></div><div><dt>Téléphone, tablette ou Windows, avec Bedrock</dt><dd>jouer.cendresmc.fr, port 2716</dd></div></dl><p><a class="lien" href="rejoindre/">Rejoindre en 3 étapes</a></p></div></details>
           <details class="question"><summary>C'est gratuit ? Faut-il s'inscrire ?</summary><div class="reponse"><p>Oui, c'est gratuit : rien à acheter, aucun avantage payant. Et non, pas d'inscription. Il te faut seulement Minecraft et un compte officiel. Le Discord aide à trouver des joueurs, mais il n'est pas obligatoire.</p></div></details>
           <details class="question"><summary>Quelle version de Minecraft faut-il ?</summary><div class="reponse"><p>La dernière version officielle, sur Java comme sur Bedrock. Sur Java, les versions récentes marchent aussi. Il te faut aussi un compte officiel.</p></div></details>
           <details class="question"><summary>Faut-il installer un mod ou un pack ?</summary><div class="reponse"><p>Non. Minecraft suffit, sur Java comme sur Bedrock : ni mod, ni pack de textures. Sur PC, les shaders et les mods contre le lag sont permis.</p></div></details>
@@ -3717,8 +3719,8 @@ html.js .theme+.theme{margin-top:0}
   <img class="px icone" src="img/logo-icone.svg" width="74" height="74" alt="">
   <div class="fiche-serveur"><p><b>Cendres MC</b><span class="enligne" data-total hidden></span></p><p class="devise-serveur">Seul ou <em>entre potes</em> !<span> Java et Bedrock, gratuit.</span></p></div>
   <div class="choix" role="group" aria-label="Ton appareil"><button type="button" data-choix="java" aria-pressed="true">PC <span>Java</span></button><button type="button" data-choix="bedrock" aria-pressed="false">Téléphone</button></div>
-  <div class="adresse pour-j"><code>cendres-hg.one-mc.com</code><button type="button" class="btn braise" data-copie="cendres-hg.one-mc.com" data-quoi="Adresse copiée : colle-la dans Multijoueur">Copier <span>l'adresse</span></button></div>
-  <div class="adresse pour-b"><code>109.238.10.59</code><button type="button" class="port" data-copie="2716" data-quoi="Port copié" aria-label="Copier le port 2716">port <b>2716</b></button><button type="button" class="btn braise" data-copie="109.238.10.59" data-quoi="Adresse copiée : colle-la dans Jouer, Serveurs, avec le port 2716">Copier <span>l'adresse</span></button></div>
+  <div class="adresse pour-j"><code>jouer.cendresmc.fr</code><button type="button" class="btn braise" data-copie="jouer.cendresmc.fr" data-quoi="Adresse copiée : colle-la dans Multijoueur">Copier <span>l'adresse</span></button></div>
+  <div class="adresse pour-b"><code>jouer.cendresmc.fr</code><button type="button" class="port" data-copie="2716" data-quoi="Port copié" aria-label="Copier le port 2716">port <b>2716</b></button><button type="button" class="btn braise" data-copie="jouer.cendresmc.fr" data-quoi="Adresse copiée : colle-la dans Jouer, Serveurs, avec le port 2716">Copier <span>l'adresse</span></button></div>
 </aside>
 
 <!-- en grand : les images du jeu, l'une après l'autre ; et la carte de la survie -->
@@ -3966,6 +3968,8 @@ void main(){
     ecrire(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
   };
   racine.classList.add('anime');
+  // notre nom de domaine ouvert en http : dès que la version sûre répond, on y passe (GitHub Pages ne le fait seul qu'une fois « Enforce HTTPS » coché)
+  if (location.protocol === 'http:' && /[a-z]\.[a-z]+$/.test(location.hostname)) fetch('https://' + location.host + '/cendres.webmanifest', { mode: 'no-cors', cache: 'no-store' }).then(() => location.replace('https:' + location.href.slice(5)), () => {});
   // les liens vers d'autres sites (Discord, réseaux, formulaires) s'ouvrent à côté : le site reste ouvert
   for (const a of $$('a[href^="http"]')) if (!a.target) { a.target = '_blank'; a.rel = 'noopener'; }
 

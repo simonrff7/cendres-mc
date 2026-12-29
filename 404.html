@@ -6,12 +6,12 @@
 <title>Page introuvable · Cendres MC</title>
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#0e0c0b">
-<link rel="icon" type="image/png" href="/cendres-mc/img/icone-180.png">
+<link rel="icon" type="image/png" href="/img/icone-180.png">
 <script>
-/* Une adresse devinée, ancienne ou mal tapée mène à la bonne page : /cendres-mc/Skyblock, /bedwars, /regles, /suvie…
+/* Une adresse devinée, ancienne ou mal tapée mène à la bonne page : /Skyblock, /bedwars, /regles, /suvie…
    Un mot = une page. Contrôlé par verifier-titre.js (partie « perdu »). */
 (function(){
-var R='/cendres-mc/',P={
+var R='/',P={
 'h-games':'hgames hgame ashgames ashgame ash hungergames hungergame hunger hg tributs kits arene battleroyale',
 'brez-wars':'brezwars brezwar brez bedwars bedwar',
 'capture-the-flame':'capturetheflame capturetheflag captureflame capture flame flamme flameraid raid ctf',
@@ -33,7 +33,7 @@ function trouver(m){if(!m)return null;var k,l=[];
 for(k in P)if((' '+P[k]+' ').indexOf(' '+m+' ')>=0)return k;
 if(m.length>3)for(k in P)if(P[k].split(' ').some(function(x){return x.length>3&&(presque(m,x)||(m.length>4&&x.indexOf(m)===0))}))l.push(k);
 return l.length===1?l[0]:null}
-var morceaux=location.pathname.replace(/^\/cendres-mc\//,'').split('/').map(net).filter(function(m){return m&&m!=='index'}),page,i;
+var morceaux=location.pathname.slice(R.length).split('/').map(net).filter(function(m){return m&&m!=='index'}),page,i;
 page=morceaux.length?null:'';
 for(i=morceaux.length;i--&&page===null;)page=trouver(morceaux[i]);
 if(page&&page.indexOf('/')<0)page+='/';
@@ -41,11 +41,11 @@ if(page!==null&&R+page.split('#')[0]!==location.pathname)location.replace(R+page
 })();
 </script>
 <style>
-@font-face{font-family:Anton;src:url(/cendres-mc/fonts/Anton.woff2) format("woff2");font-display:swap}
-@font-face{font-family:Outfit;src:url(/cendres-mc/fonts/Outfit.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:Anton;src:url(/fonts/Anton.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Outfit;src:url(/fonts/Outfit.woff2) format("woff2");font-weight:100 900;font-display:swap}
 *{box-sizing:border-box;margin:0}
 main{display:contents}
-body{min-height:100vh;min-height:100svh;display:grid;align-content:center;justify-items:start;gap:20px;padding:40px max(24px,calc(50vw - 420px));background:linear-gradient(rgba(14,12,11,.55),#0e0c0b 72%),url(/cendres-mc/img/hall-iles.webp) center/cover #0e0c0b;color:#F1E9DC;font:400 19px/1.5 Outfit,system-ui,sans-serif}
+body{min-height:100vh;min-height:100svh;display:grid;align-content:center;justify-items:start;gap:20px;padding:40px max(24px,calc(50vw - 420px));background:linear-gradient(rgba(14,12,11,.55),#0e0c0b 72%),url(/img/hall-iles.webp) center/cover #0e0c0b;color:#F1E9DC;font:400 19px/1.5 Outfit,system-ui,sans-serif}
 img{width:72px;height:72px;image-rendering:pixelated}
 h1{font:400 clamp(48px,10vw,96px)/1.2 Anton,Impact,sans-serif;text-transform:uppercase;text-wrap:balance}
 p{max-width:460px;color:#D9CFC1}
@@ -59,21 +59,21 @@ a:focus-visible{outline:3px solid #FBE08A;outline-offset:3px}
 </head>
 <body>
 <main>
-<img src="/cendres-mc/img/logo-icone.svg" width="72" height="72" alt="">
+<img src="/img/logo-icone.svg" width="72" height="72" alt="">
 <h1>Cette page a brûlé</h1>
 <p>L'adresse est peut-être mal écrite. Où voulais-tu aller ?</p>
-<a class="menu" href="/cendres-mc/">Aller au menu</a>
+<a class="menu" href="/">Aller au menu</a>
 <ul>
-<li><a href="/cendres-mc/h-games/">H Games</a></li>
-<li><a href="/cendres-mc/brez-wars/">Brez Wars</a></li>
-<li><a href="/cendres-mc/capture-the-flame/">Capture the Flame</a></li>
-<li><a href="/cendres-mc/skyblock/">Skyblock</a></li>
-<li><a href="/cendres-mc/mini-jeux/">Mini-jeux</a></li>
-<li><a href="/cendres-mc/survie/">Survie</a></li>
-<li><a href="/cendres-mc/rejoindre/">Rejoindre</a></li>
-<li><a href="/cendres-mc/participer/">Participer</a></li>
-<li><a href="/cendres-mc/nouveautes/">Nouveautés</a></li>
-<li><a href="/cendres-mc/questions/">Questions</a></li>
+<li><a href="/h-games/">H Games</a></li>
+<li><a href="/brez-wars/">Brez Wars</a></li>
+<li><a href="/capture-the-flame/">Capture the Flame</a></li>
+<li><a href="/skyblock/">Skyblock</a></li>
+<li><a href="/mini-jeux/">Mini-jeux</a></li>
+<li><a href="/survie/">Survie</a></li>
+<li><a href="/rejoindre/">Rejoindre</a></li>
+<li><a href="/participer/">Participer</a></li>
+<li><a href="/nouveautes/">Nouveautés</a></li>
+<li><a href="/questions/">Questions</a></li>
 </ul>
 </main>
 </body>
