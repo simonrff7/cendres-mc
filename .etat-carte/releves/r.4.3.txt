@@ -1,0 +1,2 @@
+# Cendres-HG 1.0.2 : dessus des morceaux changés de la survie (cx cz t noms base64)
+129 127 1798670872 tuff,pale_garden,cobbled_deepslate,basalt,gravel,coal_ore,pale_moss_block,pale_moss_carpet eJztUEEShDAIK0tYfJ7+/zMmUD+ghx40OJ3GQICOfXxxN47lEzwOc3N+gEOHhZEDKEaIEkVhjdKBP69RXLpcLlkJKo2Ism8zpQemI/8xn9xmE2t9lpV1xhaAePVJz0zNWBmU0z27MHpscg1m5eU9eK/Bfn3DtepceHx4NX4vx+r3X40TrGZVBg==
