@@ -1,9 +1,6 @@
 {
- "fichiers": {
-  "r.4.4.txt": "2026-12-28T17:11:08+01:00",
-  "r.3.4.txt": "2026-12-28T17:11:08+01:00"
- },
- "carte": "2026-12-28T17:11+01:00",
- "en_attente": {},
- "a_publier": false
+"fichiers": {},
+"carte": null,
+"en_attente": {},
+"a_publier": false
 }
