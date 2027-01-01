@@ -1009,7 +1009,8 @@ html.js .theme+.theme{margin-top:0}
   .menu>li{padding-block:5px}.menu>.on{padding-bottom:20px}
   .menu .on>a,.question[open]>summary{outline:2px solid Highlight;outline-offset:-2px}
 }
-@media(max-height:700px){.quoi .soir{display:none}}      /* petit téléphone : les liens du bas passent avant le rendez-vous */
+/* petit téléphone, ou Safari avec ses barres : le rendez-vous du soir prend la ligne de « sur PC, téléphone et tablette » (la barre du bas le dit déjà) */
+@media (max-width:820px) and (max-height:700px){.quoi .sur{display:none}.quoi .soir{white-space:nowrap;margin-top:0}}
 </style>
 </head>
 <body>
@@ -3196,7 +3197,7 @@ html.js .theme+.theme{margin-top:0}
 <rect x="81.8" y="66.0" width="1.7" height="10.5" fill="#AC371B"/>
 </g>
 </svg></span></h1>
-      <p class="quoi">Serveur Minecraft <b>gratuit</b>, sur PC, téléphone et tablette.<span class="soir" data-soir></span></p>
+      <p class="quoi">Serveur Minecraft <b>gratuit</b><span class="sur">, sur PC, téléphone et tablette</span>.<span class="soir" data-soir></span></p>
       <nav aria-label="Les jeux"><ul class="menu">
         <li class="on" data-jeu="h-games"><a href="h-games/"><img class="px" src="img/icones/ash.svg" width="64" height="64" alt=""><b>H Games</b><i class="compte" data-mode="ash" hidden></i></a>
           <div class="fiche"><p>Un terrain, des coffres, une zone de cendres qui avance.</p><p class="qui">Seul contre des tributs, chacun pour soi ou en équipe</p><a class="voir" href="h-games/" tabindex="-1" aria-label="Voir le jeu : H Games">Voir le jeu</a></div></li>
