@@ -1,0 +1,4 @@
+# Cendres-HG 1.11.0 : dessus des morceaux changés de la survie (cx cz t noms base64)
+129 4 1798826709 sand,water,cold_ocean,grass_block,snow,snowy_beach eJzlkEEOhCAMAFtFniX2/58SC0orhY26icnu9OJkCFphBmsCLHmsVmrdw9GJx6rhqNR4a6+TmvPd1Oih29M31ZWMjfT0K1X72L1V6UN9PMOAiI7BKbJ5MtapaHLndpXOz3jy0vfD2VF7FHFeNL5U69dBBEXl8Nv8+/6jwEfuus/ccS+46k95+/+/zQo6vkkP
+130 10 1798826700 snow,snowy_taiga,spruce_leaves,grass_block eJztkdEOgyAMRevmrykdjsL2/x8zuBRExx725BLXEzDk3EapJORJyNFEAcwRo9iIg3VwD02YJuHABPtEovUmmkyvn+OaK+HNJma6g5LaWobzNbGA1TKsR8LACXbu9BtYj0SxNi4B3PTnOzPmI9ojyC9qA/Y8PR9PXn3C6U1dpz/7kljfIHRrWGeZE7YaVl/+Rfoiu8ts+offquvu+OV53J2H8cOzevrXqety8jp6/kfXCwsrTgI=
+132 2 1798826670 sand,water,cold_ocean,gravel eJztyzEKACAMQ9Fqqsfy/sfSzbbgoAgO8XfKg0qTf8SXydNRMZ1sA1U9LLb6fwMIAMTtAQEwYW4DCJDuppv7eSBPyOvK5Uh2
