@@ -1,0 +1,2 @@
+# Cendres-HG 1.17.0 : dessus des morceaux changés de la survie (cx cz t noms base64)
+63 33 1798863718 sand,water,cold_ocean,oak_leaves,grass_block,beach eJzdUFsSgjAMTJB6rMKP2vK4/3VMltKHFmeYkRl0QwOb3aQtZOkscf+geRok38TjKuoo6rJ8VfeiTMiWZvl677fonoNDs3tx6PwZ3WPY0Wf6Ayd0cGi2OEs+wYnHhgmTsAE3StEh9Jwd9vDyTvU1BtGWGV01Rujjpt6LojN6CVSab6AtWStPm1Gg5E0qwK2Jl5IJDayrMWblWmA2KEQPODMHe0RQN3l0V+/zUo9NJUugkpE8lFGg5JwKcIeU+Yli+UhUbrMfP3z/yx/gmmEvP/r/nh1PNCJJBw==
