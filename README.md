@@ -5,7 +5,7 @@ Le site, pour tout savoir et nous rejoindre : **[cendresmc.fr](https://cendresmc
 - **Java** : `jouer.cendresmc.fr`, de la 1.21.1 à la dernière version, sans mod.
 - **Bedrock** (téléphone, tablette, Windows) : `jouer.cendresmc.fr`, port `2716`.
 
-On y joue seul ou à plusieurs : survie permanente, Skyblock, H Games façon Hunger Games, Brez Wars, Capture the Flame et mini-jeux.
+On y joue seul ou à plusieurs : survie permanente, Skyblock, Ash Games façon Hunger Games, Brez Wars, Capture the Flame et mini-jeux.
 Chaque soir à 20 h 30, tout le monde se retrouve sur le même jeu.
 
 ---
