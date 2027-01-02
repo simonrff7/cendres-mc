@@ -1,0 +1,2 @@
+# Cendres-HG 1.18.0 : dessus des morceaux changés de la survie (cx cz t noms base64)
+160 101 1798879937 birch_leaves,forest,oak_leaves,grass_block,birch_log eJztkFsSgyAMRUlp96ZCQPe/mUIehqgz/fTD5s6IyYG8wha6VlIJ80lro7Wp0xIySdnUVEVFhMQ7QZJlynIjE2VeHUd5r7w6Pkv1aeflwKeDfP0zz8PES0ikxXGbtTOk75njoOSqY8vHcxY68865+0KveYOaPUmtKvPbe54+0aY4iq56kQpjPzq5bZ+zZ84DALHZWw0koCHna/SXrz9jYolf+Vbuyo/WTjs+MY7txB27E+Dow5AGbKgY/vZoez3c7t7/3fYF9eFQdw==
